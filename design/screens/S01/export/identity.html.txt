@@ -1,0 +1,117 @@
+<body class="bg-surface-panel text-on-surface font-body min-h-[1024px] flex items-center justify-center p-gutter-xl relative">
+
+  
+  <div aria-hidden="true" class="fixed inset-0 flex flex-col opacity-40 blur-sm pointer-events-none select-none">
+    <div class="h-14 bg-surface border-b border-outline-variant"></div>
+    <div class="h-32 bg-tertiary"></div>
+    <div class="flex-1 bg-background"></div>
+    <div class="h-24 bg-on-surface"></div>
+  </div>
+
+  
+  <main class="relative z-10 w-full max-w-[880px] bg-surface shadow-2xl grid grid-cols-1 md:grid-cols-2 min-h-[540px] overflow-hidden">
+    
+    <section class="p-gutter-xl flex flex-col justify-between gap-gutter-lg bg-surface">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-sm text-on-surface-variant tabular-nums">1/3</span>
+          <div class="flex items-center gap-gutter-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="14" height="14" rx="2" fill="#4A14D4"></rect>
+              <rect x="8" y="8" width="14" height="14" rx="2" fill="#••••••••"></rect>
+              <path d="M11 12H16C17.6569 12 19 13.3431 19 15C19 16.6569 17.6569 18 16 18H11V12Z" fill="#FFFFFF"></path>
+            </svg>
+            <span class="font-headline text-label-md text-primary">docusign</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-display-lg text-primary">
+            Try DocuSign free
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant">
+            No credit card required. Start sending and signing agreements in minutes.
+          </p>
+        </div>
+
+        <form class="flex flex-col gap-gutter-md pt-gutter-xs">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">First Name</span>
+              <input type="text" class="w-full px-gutter-md py-gutter-sm rounded-sm border border-outline bg-surface font-body text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Last Name</span>
+              <input type="text" class="w-full px-gutter-md py-gutter-sm rounded-sm border border-outline bg-surface font-body text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Work Email</span>
+            <input type="email" class="w-full px-gutter-md py-gutter-sm rounded-sm border border-secondary bg-surface font-body text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Company Name</span>
+            <input type="text" placeholder="Optional" class="w-full px-gutter-md py-gutter-sm rounded-sm border border-outline bg-surface font-body text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">
+          </label>
+
+          <label class="flex items-center gap-gutter-sm cursor-pointer">
+            <input type="checkbox" checked class="rounded-sm border-outline text-secondary focus:ring-secondary">
+            <span class="font-body text-body-sm text-on-surface-variant">
+              I agree to receive product updates and tips from DocuSign. You can opt out at any time.
+            </span>
+          </label>
+        </form>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <a data-component- class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-11 rounded-sm bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change">
+          <span class="font-label text-label-lg">Get Started</span>
+        </a>
+
+        <p class="font-body text-body-sm text-on-surface-variant text-center">
+          Already have an account? <a class="text-secondary hover:underline font-semibold">Log In</a>
+        </p>
+      </div>
+    </section>
+
+    
+    <aside class="bg-primary-container p-gutter-xl flex flex-col items-center justify-center gap-gutter-lg relative overflow-hidden">
+      <div class="w-full max-w-[300px] bg-surface rounded-md shadow-xl border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-secondary">verified_user</span>
+            <span class="font-label text-label-md text-on-surface">Master Agreement.pdf</span>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Ready</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="h-2.5 w-3/4 rounded-full bg-surface-container"></div>
+          <div class="h-2.5 w-full rounded-full bg-surface-container"></div>
+          <div class="h-2.5 w-5/6 rounded-full bg-surface-container"></div>
+        </div>
+
+        <div class="mt-gutter-sm p-gutter-md rounded-sm bg-amber-action/20 border-2 border-amber-action flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-on-amber-action">draw</span>
+            <span class="font-label text-label-md text-on-amber-action">Sign Here</span>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-on-amber-action">arrow_forward</span>
+        </div>
+      </div>
+
+      <div class="text-center max-w-[280px] flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-title-md text-primary">
+          Send, sign, and track anywhere
+        </h2>
+        <p class="font-body text-body-sm text-on-surface-variant">
+          Trusted by over 1 million customers worldwide for legally binding eSignatures.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+
+</body>

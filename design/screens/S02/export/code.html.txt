@@ -1,0 +1,108 @@
+<body class="bg-surface-panel text-on-surface font-body min-h-[1024px] flex items-center justify-center p-gutter-xl relative">
+
+  
+  <div aria-hidden="true" class="fixed inset-0 flex flex-col opacity-40 blur-sm pointer-events-none select-none">
+    <div class="h-14 bg-surface border-b border-outline-variant"></div>
+    <div class="h-32 bg-tertiary"></div>
+    <div class="flex-1 bg-background"></div>
+    <div class="h-24 bg-on-surface"></div>
+  </div>
+
+  
+  <main class="relative z-10 w-full max-w-[880px] bg-surface shadow-2xl grid grid-cols-1 md:grid-cols-2 min-h-[540px] overflow-hidden">
+    
+    <section class="p-gutter-xl flex flex-col justify-between gap-gutter-xl bg-surface">
+      <div class="flex flex-col gap-gutter-lg pt-gutter-sm">
+        <span class="font-body text-body-sm text-on-surface-variant tabular-nums">2/3</span>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 class="font-headline text-display-lg text-primary">
+            Check your email
+          </h1>
+          <p class="font-body text-body-lg text-primary">
+            A temporary confirmation code was sent to <strong class="font-semibold">demo@example.test</strong>
+          </p>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs pt-gutter-sm">
+          <input type="text" aria-label="Temporary confirmation code" class="w-full px-gutter-md py-gutter-sm rounded-sm border border-secondary bg-surface font-body text-body-lg text-on-surface tabular-nums focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md pb-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-sm text-body-sm">
+          <a class="font-body text-body-sm text-secondary hover:underline">
+            <span>Send my code again</span>
+          </a>
+          <span class="text-outline">|</span>
+          <a class="font-body text-body-sm text-secondary hover:underline">
+            <span>Use a different email address</span>
+          </a>
+        </div>
+
+        <a data-component- class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change">
+          <span class="font-label text-label-lg">Next</span>
+        </a>
+      </div>
+    </section>
+
+    
+    <aside class="bg-surface-panel p-gutter-xl flex items-center justify-center relative overflow-hidden">
+      
+      <div class="absolute right-0 bottom-0 w-44 h-64 bg-surface/80 rounded-tl-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex gap-gutter-xs">
+          <span class="w-2.5 h-2.5 rounded-sm bg-surface-panel"></span>
+          <span class="w-2.5 h-2.5 rounded-sm bg-surface-panel"></span>
+        </div>
+        <div class="h-2 w-24 rounded-full bg-surface-panel"></div>
+        <div class="h-2 w-28 rounded-full bg-surface-panel"></div>
+        <div class="h-2 w-20 rounded-full bg-surface-panel"></div>
+        <div class="h-2 w-28 rounded-full bg-surface-panel"></div>
+        <div class="h-2 w-24 rounded-full bg-surface-panel"></div>
+      </div>
+
+      
+      <div class="relative z-10 w-72 bg-surface rounded-md shadow-xl border border-outline-variant overflow-hidden">
+        <div class="px-gutter-md py-gutter-sm border-b border-outline-variant flex items-center gap-gutter-xs">
+          <span class="w-2.5 h-2.5 rounded-full bg-stamp-red"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-action"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-on-success-container"></span>
+        </div>
+
+        <div class="p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-5 h-5 rounded-full bg-surface-panel"></span>
+              <span class="h-2 w-20 rounded-full bg-surface-panel"></span>
+            </div>
+            <span class="h-2 w-8 rounded-full bg-surface-panel"></span>
+          </div>
+
+          
+          <div class="flex items-center gap-gutter-xs">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="14" height="14" rx="2" fill="#4A14D4"></rect>
+              <rect x="8" y="8" width="14" height="14" rx="2" fill="#••••••••"></rect>
+            </svg>
+            <span class="font-headline text-label-sm text-on-surface">docusign</span>
+          </div>
+
+          
+          <div class="bg-surface-subtle rounded-sm p-gutter-lg flex flex-col items-center gap-gutter-md">
+            <span class="w-7 h-7 rounded-full border-2 border-outline-variant"></span>
+            <span class="w-16 h-4 rounded-sm bg-secondary"></span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="h-2 w-full rounded-full bg-surface-panel"></span>
+            <span class="h-2 w-4/5 rounded-full bg-surface-panel"></span>
+            <span class="h-2 w-2/5 rounded-full bg-surface-panel"></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+
+
+</body>

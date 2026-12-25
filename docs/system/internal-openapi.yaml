@@ -1,0 +1,8 @@
+openapi: 3.1.1
+info:
+  title: TrustSign S01 internal HTTP API
+  version: 0.1.0
+  description: No internal HTTP endpoints in S01. Email worker uses same application
+    command/lease transaction, not public route. Later signing/verifier boundaries
+    frozen only before relevant slice.
+paths: {}

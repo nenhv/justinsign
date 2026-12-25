@@ -1,0 +1,1971 @@
+openapi: 3.1.1
+info:
+  title: TrustSign Current Slice S01 API
+  version: 0.1.0-s01-candidate
+  description: Current S01 contract, NOT_RUN; future physical APIs not mounted.
+servers:
+- url: /api/v1
+  description: First-party API base, not live
+paths:
+  /auth/register:
+    post:
+      operationId: registerAccount
+      summary: Đăng ký tài khoản và gửi email proof
+      description: 'Actor: Visitor; permission: public.register. Scope: Enumeration-safe generic response; server
+        normalization; IP + account hashed rate-limit and bounded attempts. Public browser POST requires exact trusted
+        Origin, application/json (no simple form), CORS deny credentialed other origins, fail absent/mismatch Origin
+        for browser. Requests never receive auth cookies from untrusted origins. Session mutation still requires
+        live session CSRF token; avoid account enumeration. Rate policy synthetic tests before activation.; no real
+        account credentials in test traces. Set __Host-ts-register Secure; HttpOnly; SameSite=Strict; Path=/; no
+        Domain; random high-entropy, TTL no longer than challenge. Store hash only; never in response body/logs.
+        Trim displayName and reject empty/whitespace-only or over-limit after normalization; store only final chosen
+        name as authoritative. Email input canonical ASCII dot-atom local preserved exactly; ASCII DNS domain lowercase;
+        max 254 bytes, local max64; no alias folding; server validation authoritative. See IAM protocol. State:
+        Atomically create PENDING_EMAIL user (pending display name is untrusted), EMAIL_VERIFY challenge with PRF/verifier
+        versions and registration nonce hash, exactly one scoped ACCOUNT typed QUEUED delivery intent (transactional
+        outbox) and audit. No password credential, workspace, membership or session. Duplicate account generic ACK
+        with same-shaped random decoy registration cookie; no silent rotation, credential or mail change. Worker
+        claim only after commit. Intent binds exact challenge/account, EMAIL_VERIFY template/channel and target_scope_key=scope_ref=account:<user
+        UUID>, logical_key=email-verify:<challenge UUID>; canonical lower-case UUIDs and UNIQUE(auth_challenge_id)
+        prevent duplicate intent. No materialized event row, event_id or independent relay.'
+      tags:
+      - iam
+      security: []
+      responses:
+        '202':
+          description: Proposed response; implementation and result NOT_RUN.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - ACCEPTED
+                  next:
+                    type: string
+                    enum:
+                    - VERIFY_EMAIL
+                required:
+                - status
+                - next
+                additionalProperties: false
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+            Set-Cookie:
+              description: Rotate/create same-shaped registration cookie (real or decoy) with Secure, HttpOnly,
+                SameSite=Strict, Path=/, no Domain; TTL bounded by challenge. Emit multiple cookies as separate
+                Set-Cookie header lines, never comma-join.
+              schema:
+                type: string
+        '422':
+          description: VALIDATION_ERROR
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '429':
+          description: RATE_LIMITED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+            Retry-After:
+              description: Optional safe bounded seconds; never a resource-existence oracle.
+              schema:
+                type: integer
+                minimum: 1
+                maximum: 900
+        '403':
+          description: Origin/CSRF/scope rejected
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '503':
+          description: SERVICE_UNAVAILABLE
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/error responses
+              schema:
+                type: string
+                const: no-store
+      x-feature-ids:
+      - F01-01
+      x-phase: P0
+      x-actor: Visitor
+      x-permission: public.register
+      x-scope-guard: Enumeration-safe generic response; server normalization; IP + account hashed rate-limit and
+        bounded attempts. Public browser POST requires exact trusted Origin, application/json (no simple form),
+        CORS deny credentialed other origins, fail absent/mismatch Origin for browser. Requests never receive auth
+        cookies from untrusted origins. Session mutation still requires live session CSRF token; avoid account enumeration.
+        Rate policy synthetic tests before activation.; no real account credentials in test traces. Set __Host-ts-register
+        Secure; HttpOnly; SameSite=Strict; Path=/; no Domain; random high-entropy, TTL no longer than challenge.
+        Store hash only; never in response body/logs. Trim displayName and reject empty/whitespace-only or over-limit
+        after normalization; store only final chosen name as authoritative. Email input canonical ASCII dot-atom
+        local preserved exactly; ASCII DNS domain lowercase; max 254 bytes, local max64; no alias folding; server
+        validation authoritative. See IAM protocol.
+      x-state-effect: Atomically create PENDING_EMAIL user (pending display name is untrusted), EMAIL_VERIFY challenge
+        with PRF/verifier versions and registration nonce hash, exactly one scoped ACCOUNT typed QUEUED delivery
+        intent (transactional outbox) and audit. No password credential, workspace, membership or session. Duplicate
+        account generic ACK with same-shaped random decoy registration cookie; no silent rotation, credential or
+        mail change. Worker claim only after commit. Intent binds exact challenge/account, EMAIL_VERIFY template/channel
+        and target_scope_key=scope_ref=account:<user UUID>, logical_key=email-verify:<challenge UUID>; canonical
+        lower-case UUIDs and UNIQUE(auth_challenge_id) prevent duplicate intent. No materialized event row, event_id
+        or independent relay.
+      x-idempotency: No generic replay cache or credential material in request hash/response. Use account uniqueness,
+        bounded challenge rotation/one-use, session/factor state CAS and durable delivery fence as applicable; logout/current
+        revoke idempotent state transition (subsequent revoked session denied).
+      x-error-codes:
+      - VALIDATION_ERROR
+      - RATE_LIMITED
+      - FORBIDDEN
+      - SERVICE_UNAVAILABLE
+      x-implementation-status: CURRENT_S01_CONTRACT_NOT_EXECUTED
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Must exactly equal configured first-party origin; absent/null/cross-origin denied. No wildcard
+          credentialed CORS.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 254
+                displayName:
+                  type: string
+                  maxLength: 120
+                  minLength: 1
+              required:
+              - email
+              - displayName
+              additionalProperties: false
+      x-implementation-slice: S01
+  /auth/verification/resend:
+    post:
+      operationId: resendEmailVerification
+      summary: Resend email proof invalidating prior challenge
+      description: 'Actor: Visitor; permission: public.verifyEmail. Scope: Enumeration-safe generic response; server
+        normalization; IP + account hashed rate-limit and bounded attempts. Public browser POST requires exact trusted
+        Origin, application/json (no simple form), CORS deny credentialed other origins, fail absent/mismatch Origin
+        for browser. Requests never receive auth cookies from untrusted origins. Session mutation still requires
+        live session CSRF token; avoid account enumeration. Rate policy synthetic tests before activation.; no real
+        account credentials in test traces. Set __Host-ts-register Secure; HttpOnly; SameSite=Strict; Path=/; no
+        Domain; random high-entropy, TTL no longer than challenge. Store hash only; never in response body/logs.
+        Email input canonical ASCII dot-atom local preserved exactly; ASCII DNS domain lowercase; max 254 bytes,
+        local max64; no alias folding; server validation authoritative. See IAM protocol. State: Lock pending account
+        and current challenge subject to account/IP rate limits and cooldown; revoke old challenge/nonce and cancel
+        old QUEUED intent; atomically mint new challenge, nonce hash, exactly one scoped ACCOUNT typed QUEUED intent
+        (transactional outbox) and audit. Rotate browser registration cookie, including when legitimate owner restarts
+        in a new browser. Unknown/active/disabled generic ACK with same-shaped decoy cookie, no challenge or email.
+        No credentials or session; stale/ambiguous delivery cannot resurrect prior proof. Intent binds exact new
+        challenge/account, EMAIL_VERIFY template/channel and target_scope_key=scope_ref=account:<user UUID>, logical_key=email-verify:<challenge
+        UUID>; canonical lower-case UUIDs and UNIQUE(auth_challenge_id) prevent duplicate intent. No materialized
+        event row, event_id or independent relay.'
+      tags:
+      - iam
+      security: []
+      responses:
+        '202':
+          description: Proposed response; implementation and result NOT_RUN.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - ACCEPTED
+                required:
+                - status
+                additionalProperties: false
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+            Set-Cookie:
+              description: Rotate/create same-shaped registration cookie (real or decoy) with Secure, HttpOnly,
+                SameSite=Strict, Path=/, no Domain; TTL bounded by challenge. Emit multiple cookies as separate
+                Set-Cookie header lines, never comma-join.
+              schema:
+                type: string
+        '429':
+          description: RATE_LIMITED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+            Retry-After:
+              description: Optional safe bounded seconds; never a resource-existence oracle.
+              schema:
+                type: integer
+                minimum: 1
+                maximum: 900
+        '422':
+          description: VALIDATION_ERROR
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '403':
+          description: Origin/CSRF/scope rejected
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '503':
+          description: SERVICE_UNAVAILABLE
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/error responses
+              schema:
+                type: string
+                const: no-store
+      x-feature-ids:
+      - F01-01
+      x-phase: P0
+      x-actor: Visitor
+      x-permission: public.verifyEmail
+      x-scope-guard: Enumeration-safe generic response; server normalization; IP + account hashed rate-limit and
+        bounded attempts. Public browser POST requires exact trusted Origin, application/json (no simple form),
+        CORS deny credentialed other origins, fail absent/mismatch Origin for browser. Requests never receive auth
+        cookies from untrusted origins. Session mutation still requires live session CSRF token; avoid account enumeration.
+        Rate policy synthetic tests before activation.; no real account credentials in test traces. Set __Host-ts-register
+        Secure; HttpOnly; SameSite=Strict; Path=/; no Domain; random high-entropy, TTL no longer than challenge.
+        Store hash only; never in response body/logs. Email input canonical ASCII dot-atom local preserved exactly;
+        ASCII DNS domain lowercase; max 254 bytes, local max64; no alias folding; server validation authoritative.
+        See IAM protocol.
+      x-state-effect: Lock pending account and current challenge subject to account/IP rate limits and cooldown;
+        revoke old challenge/nonce and cancel old QUEUED intent; atomically mint new challenge, nonce hash, exactly
+        one scoped ACCOUNT typed QUEUED intent (transactional outbox) and audit. Rotate browser registration cookie,
+        including when legitimate owner restarts in a new browser. Unknown/active/disabled generic ACK with same-shaped
+        decoy cookie, no challenge or email. No credentials or session; stale/ambiguous delivery cannot resurrect
+        prior proof. Intent binds exact new challenge/account, EMAIL_VERIFY template/channel and target_scope_key=scope_ref=account:<user
+        UUID>, logical_key=email-verify:<challenge UUID>; canonical lower-case UUIDs and UNIQUE(auth_challenge_id)
+        prevent duplicate intent. No materialized event row, event_id or independent relay.
+      x-idempotency: No generic replay cache or credential material in request hash/response. Use account uniqueness,
+        bounded challenge rotation/one-use, session/factor state CAS and durable delivery fence as applicable; logout/current
+        revoke idempotent state transition (subsequent revoked session denied).
+      x-error-codes:
+      - RATE_LIMITED
+      - VALIDATION_ERROR
+      - FORBIDDEN
+      - SERVICE_UNAVAILABLE
+      x-implementation-status: CURRENT_S01_CONTRACT_NOT_EXECUTED
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Must exactly equal configured first-party origin; absent/null/cross-origin denied. No wildcard
+          credentialed CORS.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 254
+              required:
+              - email
+              additionalProperties: false
+      x-implementation-slice: S01
+  /auth/verification/complete:
+    post:
+      operationId: verifyEmailProof
+      summary: Complete email proof and credential setup, provision personal workspace
+      description: 'Actor: Pending account; permission: public.verifyEmail. Scope: Enumeration-safe generic response;
+        server normalization; IP + account hashed rate-limit and bounded attempts. OTP tied to target account, active
+        challenge and purpose, constant-time check; expiry. Public browser POST requires exact trusted Origin, application/json
+        (no simple form), CORS deny credentialed other origins, fail absent/mismatch Origin for browser. Requests
+        never receive auth cookies from untrusted origins. Session mutation still requires live session CSRF token;
+        avoid account enumeration. Rate policy synthetic tests before activation.; no real account credentials in
+        test traces. Require current __Host-ts-register cookie matching nonce_hash, email, purpose, account auth_version
+        and TTL; code is not authenticated session. Validate fresh password and final displayName; do not reuse
+        a pending credential or trust pending display name. Trim displayName and reject empty/whitespace-only or
+        over-limit after normalization; store only final chosen name as authoritative. Generic 422 same Problem
+        code/message when unknown/ACTIVE/DISABLED or missing/wrong browser binding; 410 only when matching binding
+        proves expiry; 409 only binding-proven conflict; no such distinction after nonce scrub. Email input canonical
+        ASCII dot-atom local preserved exactly; ASCII DNS domain lowercase; max 254 bytes, local max64; no alias
+        folding; server validation authoritative. See IAM protocol. Unbound/otherwise failed verification subject-specific
+        quota remains generic 422; public 429 only uniform preadmission quota. Bound KDF against oversized/concurrent
+        requests. State: Resolve pending user; lock user/challenge and compare registration nonce hash + OTP HMAC
+        constant-time, check state/TTL/attempts/auth_version; consume exactly once, insert Argon2id credential from
+        this request only, set final display name and ACTIVE/email_verified_at, create PERSONAL workspace and OWNER,
+        audit account verified fact atomically. Any failure rolls back consume, credential, activation and workspace.
+        No session/certificate; clear registration cookie on success. Wrong proof increments bounded attempt count
+        when matching pending challenge under lock; commit before denial; unknown/mismatched nonce generic denial
+        with edge/account rate limit. No proof-only password-less activation. Attempt exhaustion -> REVOKED before
+        denial.'
+      tags:
+      - iam
+      security: []
+      responses:
+        '200':
+          description: Proposed response; implementation and result NOT_RUN.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - VERIFIED
+                  next:
+                    type: string
+                    enum:
+                    - LOGIN
+                required:
+                - status
+                - next
+                additionalProperties: false
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+            Set-Cookie:
+              description: Clear __Host-ts-register on success, no session or preauth cookie issued. Emit multiple
+                cookies as separate Set-Cookie header lines, never comma-join.
+              schema:
+                type: string
+        '422':
+          description: VALIDATION_ERROR
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '410':
+          description: EXPIRED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '429':
+          description: RATE_LIMITED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+            Retry-After:
+              description: Optional safe bounded seconds; never a resource-existence oracle.
+              schema:
+                type: integer
+                minimum: 1
+                maximum: 900
+        '409':
+          description: CONFLICT
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '403':
+          description: Origin/CSRF/scope rejected
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '503':
+          description: SERVICE_UNAVAILABLE
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/error responses
+              schema:
+                type: string
+                const: no-store
+      x-feature-ids:
+      - F01-01
+      - F03-01
+      x-phase: P0
+      x-actor: Pending account
+      x-permission: public.verifyEmail
+      x-scope-guard: Enumeration-safe generic response; server normalization; IP + account hashed rate-limit and
+        bounded attempts. OTP tied to target account, active challenge and purpose, constant-time check; expiry.
+        Public browser POST requires exact trusted Origin, application/json (no simple form), CORS deny credentialed
+        other origins, fail absent/mismatch Origin for browser. Requests never receive auth cookies from untrusted
+        origins. Session mutation still requires live session CSRF token; avoid account enumeration. Rate policy
+        synthetic tests before activation.; no real account credentials in test traces. Require current __Host-ts-register
+        cookie matching nonce_hash, email, purpose, account auth_version and TTL; code is not authenticated session.
+        Validate fresh password and final displayName; do not reuse a pending credential or trust pending display
+        name. Trim displayName and reject empty/whitespace-only or over-limit after normalization; store only final
+        chosen name as authoritative. Generic 422 same Problem code/message when unknown/ACTIVE/DISABLED or missing/wrong
+        browser binding; 410 only when matching binding proves expiry; 409 only binding-proven conflict; no such
+        distinction after nonce scrub. Email input canonical ASCII dot-atom local preserved exactly; ASCII DNS domain
+        lowercase; max 254 bytes, local max64; no alias folding; server validation authoritative. See IAM protocol.
+        Unbound/otherwise failed verification subject-specific quota remains generic 422; public 429 only uniform
+        preadmission quota. Bound KDF against oversized/concurrent requests.
+      x-state-effect: Resolve pending user; lock user/challenge and compare registration nonce hash + OTP HMAC constant-time,
+        check state/TTL/attempts/auth_version; consume exactly once, insert Argon2id credential from this request
+        only, set final display name and ACTIVE/email_verified_at, create PERSONAL workspace and OWNER, audit account
+        verified fact atomically. Any failure rolls back consume, credential, activation and workspace. No session/certificate;
+        clear registration cookie on success. Wrong proof increments bounded attempt count when matching pending
+        challenge under lock; commit before denial; unknown/mismatched nonce generic denial with edge/account rate
+        limit. No proof-only password-less activation. Attempt exhaustion -> REVOKED before denial.
+      x-idempotency: No generic replay cache or credential material in request hash/response. Use account uniqueness,
+        bounded challenge rotation/one-use, session/factor state CAS and durable delivery fence as applicable; logout/current
+        revoke idempotent state transition (subsequent revoked session denied).
+      x-error-codes:
+      - VALIDATION_ERROR
+      - EXPIRED
+      - RATE_LIMITED
+      - CONFLICT
+      - FORBIDDEN
+      - SERVICE_UNAVAILABLE
+      x-implementation-status: CURRENT_S01_CONTRACT_NOT_EXECUTED
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Must exactly equal configured first-party origin; absent/null/cross-origin denied. No wildcard
+          credentialed CORS.
+      - name: __Host-ts-register
+        in: cookie
+        required: true
+        description: Opaque high-entropy browser registration nonce; stored hash only. Exact pending EMAIL_VERIFY
+          proof binding required.
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 254
+                code:
+                  type: string
+                  pattern: ^[0-9]{8}$
+                  writeOnly: true
+                password:
+                  type: string
+                  format: password
+                  minLength: 15
+                  maxLength: 128
+                  writeOnly: true
+                displayName:
+                  type: string
+                  maxLength: 120
+                  minLength: 1
+              required:
+              - email
+              - code
+              - password
+              - displayName
+              additionalProperties: false
+      x-implementation-slice: S01
+  /auth/login:
+    post:
+      operationId: loginPassword
+      summary: Password login and separate MFA challenge
+      description: 'Actor: Visitor; permission: public.login. Scope: Enumeration-safe generic response; server normalization;
+        IP + account hashed rate-limit and bounded attempts. User ACTIVE; generic invalid credentials, verified
+        email; risk policy requires MFA when enrolled/required. Public browser POST requires exact trusted Origin,
+        application/json (no simple form), CORS deny credentialed other origins, fail absent/mismatch Origin for
+        browser. Requests never receive auth cookies from untrusted origins. Session mutation still requires live
+        session CSRF token; avoid account enumeration. Rate policy synthetic tests before activation.; no real account
+        credentials in test traces. Password KDF may run outside lock but recheck exact credential version/hash,
+        ACTIVE/auth_version and ACTIVE TOTP existence under user lock before session/challenge insert. Cross-challenge
+        attempt/issue budgets enforced; ACTIVE TOTP always requires challenge. Email input canonical ASCII dot-atom
+        local preserved exactly; ASCII DNS domain lowercase; max 254 bytes, local max64; no alias folding; server
+        validation authoritative. See IAM protocol. A credential-only blocked state returns generic 401 indistinguishable
+        from wrong/unknown password; public 429 only for uniform input/IP admission quota, never an account-existence
+        oracle. Bound KDF concurrency before work. State: Verify password, if MFA needed only transient challenge
+        with prior password proof; otherwise session PASSWORD acceptable non-sensitive routes; HttpOnly cookie not
+        JSON token; required MFA enrollment path allowed only own setup. Browser uses credentialed requests; sessionId
+        is non-secret reference only; Set-Cookie on authenticated success/rotation, not MFA-pending branch. Unknown
+        account dummy Argon2 verification/timing controls. Correct password + enrolled MFA creates LOGIN_MFA challenge/auth_version
+        snapshot and high-entropy preauth token in Secure HttpOnly SameSite=Strict __Host-ts-preauth cookie, Path=/
+        no Domain; only hash stored. No app auth session/cookie on pending branch; invalidate old preauth binding
+        as specified. Successful password-only branch rotates auth cookie; no MFA/PKI authority. If previous preauth
+        cookie present, revoke only its pending challenge when issuing new cookie; other device flows retain independent
+        binding. On authenticated success/rotation set separate session and signed CSRF cookies; MFA-pending sets
+        only short-lived preauth cookie, clears previous session/CSRF cookies for that browser to avoid confused
+        identity (no new session).'
+      tags:
+      - iam
+      security: []
+      responses:
+        '200':
+          description: Proposed response; implementation and result NOT_RUN.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  properties:
+                    sessionId:
+                      type: string
+                      format: uuid
+                    user:
+                      type: object
+                      properties:
+                        userId:
+                          type: string
+                          format: uuid
+                        displayName:
+                          type: string
+                          maxLength: 120
+                        email:
+                          type: string
+                          format: email
+                          maxLength: 254
+                        status:
+                          type: string
+                          enum:
+                          - ACTIVE
+                        emailVerified:
+                          type: boolean
+                          const: true
+                      required:
+                      - userId
+                      - displayName
+                      - email
+                      - status
+                      - emailVerified
+                      additionalProperties: false
+                    authenticationLevel:
+                      type: string
+                      enum:
+                      - PASSWORD
+                    expiresAt:
+                      type: string
+                      format: date-time
+                  required:
+                  - sessionId
+                  - user
+                  - authenticationLevel
+                  - expiresAt
+                  additionalProperties: false
+                - type: object
+                  properties:
+                    challengeId:
+                      type: string
+                      format: uuid
+                    expiresAt:
+                      type: string
+                      format: date-time
+                    status:
+                      type: string
+                      enum:
+                      - CHALLENGE
+                  required:
+                  - challengeId
+                  - expiresAt
+                  - status
+                  additionalProperties: false
+          headers:
+            Set-Cookie:
+              description: 'Separate HTTP Set-Cookie headers as applicable: authenticated success/rotation __Host-ts-session
+                + __Host-ts-csrf; pending login only __Host-ts-preauth (clear prior session/CSRF cookies); verify
+                clears preauth; logout/current revoke clears cookies. No raw credential in JSON/log. Emit multiple
+                cookies as separate Set-Cookie header lines, never comma-join.'
+              schema:
+                type: string
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '401':
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '429':
+          description: RATE_LIMITED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+            Retry-After:
+              description: Optional safe bounded seconds; never a resource-existence oracle.
+              schema:
+                type: integer
+                minimum: 1
+                maximum: 900
+        '422':
+          description: VALIDATION_ERROR
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '403':
+          description: Origin/CSRF/scope rejected
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '503':
+          description: SERVICE_UNAVAILABLE
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/error responses
+              schema:
+                type: string
+                const: no-store
+      x-feature-ids:
+      - F01-02
+      - F01-04
+      x-phase: P0
+      x-actor: Visitor
+      x-permission: public.login
+      x-scope-guard: Enumeration-safe generic response; server normalization; IP + account hashed rate-limit and
+        bounded attempts. User ACTIVE; generic invalid credentials, verified email; risk policy requires MFA when
+        enrolled/required. Public browser POST requires exact trusted Origin, application/json (no simple form),
+        CORS deny credentialed other origins, fail absent/mismatch Origin for browser. Requests never receive auth
+        cookies from untrusted origins. Session mutation still requires live session CSRF token; avoid account enumeration.
+        Rate policy synthetic tests before activation.; no real account credentials in test traces. Password KDF
+        may run outside lock but recheck exact credential version/hash, ACTIVE/auth_version and ACTIVE TOTP existence
+        under user lock before session/challenge insert. Cross-challenge attempt/issue budgets enforced; ACTIVE
+        TOTP always requires challenge. Email input canonical ASCII dot-atom local preserved exactly; ASCII DNS
+        domain lowercase; max 254 bytes, local max64; no alias folding; server validation authoritative. See IAM
+        protocol. A credential-only blocked state returns generic 401 indistinguishable from wrong/unknown password;
+        public 429 only for uniform input/IP admission quota, never an account-existence oracle. Bound KDF concurrency
+        before work.
+      x-state-effect: Verify password, if MFA needed only transient challenge with prior password proof; otherwise
+        session PASSWORD acceptable non-sensitive routes; HttpOnly cookie not JSON token; required MFA enrollment
+        path allowed only own setup. Browser uses credentialed requests; sessionId is non-secret reference only;
+        Set-Cookie on authenticated success/rotation, not MFA-pending branch. Unknown account dummy Argon2 verification/timing
+        controls. Correct password + enrolled MFA creates LOGIN_MFA challenge/auth_version snapshot and high-entropy
+        preauth token in Secure HttpOnly SameSite=Strict __Host-ts-preauth cookie, Path=/ no Domain; only hash stored.
+        No app auth session/cookie on pending branch; invalidate old preauth binding as specified. Successful password-only
+        branch rotates auth cookie; no MFA/PKI authority. If previous preauth cookie present, revoke only its pending
+        challenge when issuing new cookie; other device flows retain independent binding. On authenticated success/rotation
+        set separate session and signed CSRF cookies; MFA-pending sets only short-lived preauth cookie, clears previous
+        session/CSRF cookies for that browser to avoid confused identity (no new session).
+      x-idempotency: No generic replay cache or credential material in request hash/response. Use account uniqueness,
+        bounded challenge rotation/one-use, session/factor state CAS and durable delivery fence as applicable; logout/current
+        revoke idempotent state transition (subsequent revoked session denied).
+      x-error-codes:
+      - UNAUTHENTICATED
+      - RATE_LIMITED
+      - VALIDATION_ERROR
+      - FORBIDDEN
+      - SERVICE_UNAVAILABLE
+      x-implementation-status: CURRENT_S01_CONTRACT_NOT_EXECUTED
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Must exactly equal configured first-party origin; absent/null/cross-origin denied. No wildcard
+          credentialed CORS.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 254
+                password:
+                  type: string
+                  format: password
+                  minLength: 15
+                  maxLength: 128
+                  writeOnly: true
+              required:
+              - email
+              - password
+              additionalProperties: false
+      x-implementation-slice: S01
+  /auth/mfa/challenges/{challengeId}/verify:
+    post:
+      operationId: verifyLoginMfa
+      summary: Complete pending login TOTP
+      description: 'Actor: Password-proven visitor; permission: public.completeMfa. Scope: Enumeration-safe generic
+        response; server normalization; IP + account hashed rate-limit and bounded attempts. challenge LOGIN_MFA
+        unconsumed and bound preauth user; TOTP valid counter, not reused. Public browser POST requires exact trusted
+        Origin, application/json (no simple form), CORS deny credentialed other origins, fail absent/mismatch Origin
+        for browser. Requests never receive auth cookies from untrusted origins. Session mutation still requires
+        live session CSRF token; avoid account enumeration. Rate policy synthetic tests before activation.; no real
+        account credentials in test traces. User lock first, recheck current factor and account version, challenge
+        attempts and aggregate account quota under lock; wrong-browser 401 generic, no capability; malformed code
+        422; matching bound expired challenge 410 only. State: Atomic challenge and counter consumption, create
+        new MFA session/cookie; not sign permission. Browser uses credentialed requests; sessionId is non-secret
+        reference only; Set-Cookie on authenticated success/rotation, not MFA-pending branch. Require path challengeId
+        + matching __Host-ts-preauth cookie hash, exact user and current auth_version, TTL/attempt limit; consume
+        challenge + monotonically accepted factor TOTP counter + mint new MFA session auth cookie in one transaction;
+        clear preauth cookie. Generic auth fail for wrong browser, wrong factor, expired/replayed challenge; no
+        app auth cookie before success. Invalid TOTP attempts increment+commit before generic refusal; existing
+        live session unaffected. On authenticated success/rotation set separate session and signed CSRF cookies;
+        MFA-pending sets only short-lived preauth cookie, clears previous session/CSRF cookies for that browser
+        to avoid confused identity (no new session). Consume and clear preauth cookie.'
+      tags:
+      - iam
+      security:
+      - preauthCookie: []
+      responses:
+        '200':
+          description: Proposed response; implementation and result NOT_RUN.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sessionId:
+                    type: string
+                    format: uuid
+                  user:
+                    type: object
+                    properties:
+                      userId:
+                        type: string
+                        format: uuid
+                      displayName:
+                        type: string
+                        maxLength: 120
+                      email:
+                        type: string
+                        format: email
+                        maxLength: 254
+                      status:
+                        type: string
+                        enum:
+                        - ACTIVE
+                      emailVerified:
+                        type: boolean
+                        const: true
+                    required:
+                    - userId
+                    - displayName
+                    - email
+                    - status
+                    - emailVerified
+                    additionalProperties: false
+                  authenticationLevel:
+                    type: string
+                    enum:
+                    - MFA
+                  expiresAt:
+                    type: string
+                    format: date-time
+                required:
+                - sessionId
+                - user
+                - authenticationLevel
+                - expiresAt
+                additionalProperties: false
+          headers:
+            Set-Cookie:
+              description: 'Separate HTTP Set-Cookie headers as applicable: authenticated success/rotation __Host-ts-session
+                + __Host-ts-csrf; pending login only __Host-ts-preauth (clear prior session/CSRF cookies); verify
+                clears preauth; logout/current revoke clears cookies. No raw credential in JSON/log. Emit multiple
+                cookies as separate Set-Cookie header lines, never comma-join.'
+              schema:
+                type: string
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '401':
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '410':
+          description: EXPIRED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '429':
+          description: RATE_LIMITED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+            Retry-After:
+              description: Optional safe bounded seconds; never a resource-existence oracle.
+              schema:
+                type: integer
+                minimum: 1
+                maximum: 900
+        '403':
+          description: Origin/CSRF/scope rejected
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '503':
+          description: SERVICE_UNAVAILABLE
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/error responses
+              schema:
+                type: string
+                const: no-store
+        '422':
+          description: VALIDATION_ERROR
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/error responses
+              schema:
+                type: string
+                const: no-store
+      x-feature-ids:
+      - F01-02
+      x-phase: P0
+      x-actor: Password-proven visitor
+      x-permission: public.completeMfa
+      x-scope-guard: Enumeration-safe generic response; server normalization; IP + account hashed rate-limit and
+        bounded attempts. challenge LOGIN_MFA unconsumed and bound preauth user; TOTP valid counter, not reused.
+        Public browser POST requires exact trusted Origin, application/json (no simple form), CORS deny credentialed
+        other origins, fail absent/mismatch Origin for browser. Requests never receive auth cookies from untrusted
+        origins. Session mutation still requires live session CSRF token; avoid account enumeration. Rate policy
+        synthetic tests before activation.; no real account credentials in test traces. User lock first, recheck
+        current factor and account version, challenge attempts and aggregate account quota under lock; wrong-browser
+        401 generic, no capability; malformed code 422; matching bound expired challenge 410 only.
+      x-state-effect: Atomic challenge and counter consumption, create new MFA session/cookie; not sign permission.
+        Browser uses credentialed requests; sessionId is non-secret reference only; Set-Cookie on authenticated
+        success/rotation, not MFA-pending branch. Require path challengeId + matching __Host-ts-preauth cookie hash,
+        exact user and current auth_version, TTL/attempt limit; consume challenge + monotonically accepted factor
+        TOTP counter + mint new MFA session auth cookie in one transaction; clear preauth cookie. Generic auth fail
+        for wrong browser, wrong factor, expired/replayed challenge; no app auth cookie before success. Invalid
+        TOTP attempts increment+commit before generic refusal; existing live session unaffected. On authenticated
+        success/rotation set separate session and signed CSRF cookies; MFA-pending sets only short-lived preauth
+        cookie, clears previous session/CSRF cookies for that browser to avoid confused identity (no new session).
+        Consume and clear preauth cookie.
+      x-idempotency: No generic replay cache or credential material in request hash/response. Use account uniqueness,
+        bounded challenge rotation/one-use, session/factor state CAS and durable delivery fence as applicable; logout/current
+        revoke idempotent state transition (subsequent revoked session denied).
+      x-error-codes:
+      - UNAUTHENTICATED
+      - EXPIRED
+      - RATE_LIMITED
+      - FORBIDDEN
+      - SERVICE_UNAVAILABLE
+      - VALIDATION_ERROR
+      x-implementation-status: CURRENT_S01_CONTRACT_NOT_EXECUTED
+      parameters:
+      - name: challengeId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Opaque validated resource identifier; not authorization.
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Must exactly equal configured first-party origin; absent/null/cross-origin denied. No wildcard
+          credentialed CORS.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                  pattern: ^[0-9]{6}$
+                  writeOnly: true
+              required:
+              - code
+              additionalProperties: false
+      x-implementation-slice: S01
+  /auth/mfa/enrollment:
+    post:
+      operationId: beginMfaEnrollment
+      summary: Enroll TOTP (one-time provisioning material)
+      description: 'Actor: Account self; permission: self.mfa.enroll. Scope: Authenticated ACTIVE account; subject
+        derived from live nonrevoked session, same auth_version/expiry; CSRF on mutation; no cross-user IDs. fresh
+        password reauth/verified account; no pending factor takeover; reset existing factor separate controlled
+        policy.; exact Origin, live session cookie __Host-ts-session and X-CSRF-Token equals separately set __Host-ts-csrf
+        cookie, verify signed HMAC bound to session token hash+auth_version; CSRF cookie Secure SameSite=Strict
+        Path=/ readable by same-origin JS, no Domain. No credential via CSRF.; no real account credentials in test
+        traces. Share currentPassword failed-attempt counter/lock with password login; rate-limit per account across
+        pending/revoked factors (3 begins/15 min) and IP; no active replacement. Incorrect password uses generic
+        403, capped requests 429. State: Create pending factor vault ref, one-time provisioning secret or QR response
+        with no-store, log redaction; factor not ACTIVE until verify. Fresh password reauth, valid PASSWORD session,
+        no current ACTIVE factor replacement through this endpoint. Vault staging + pending factor bound to initiating
+        session and short enrollment expiry. Failed DB commit/expired record revokes staged secret; one-time URI
+        no-store. At most one pending factor under user lock.'
+      tags:
+      - iam
+      security:
+      - sessionCookie: []
+        csrfHeader: []
+      responses:
+        '201':
+          description: Proposed response; implementation and result NOT_RUN.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  factorId:
+                    type: string
+                    format: uuid
+                  provisioningUri:
+                    type: string
+                    description: One-time TOTP URI (sensitive; no-store, response/log redaction). Not returned by
+                      GET/profile, no examples.
+                  expiresAt:
+                    type: string
+                    format: date-time
+                required:
+                - factorId
+                - provisioningUri
+                - expiresAt
+                additionalProperties: false
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '403':
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '409':
+          description: CONFLICT
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '401':
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '503':
+          description: SERVICE_UNAVAILABLE
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/error responses
+              schema:
+                type: string
+                const: no-store
+        '422':
+          description: VALIDATION_ERROR
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/error responses
+              schema:
+                type: string
+                const: no-store
+        '429':
+          description: RATE_LIMITED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/error responses
+              schema:
+                type: string
+                const: no-store
+            Retry-After:
+              description: Optional safe bounded seconds; never a resource-existence oracle.
+              schema:
+                type: integer
+                minimum: 1
+                maximum: 900
+      x-feature-ids:
+      - F01-02
+      x-phase: P0
+      x-actor: Account self
+      x-permission: self.mfa.enroll
+      x-scope-guard: Authenticated ACTIVE account; subject derived from live nonrevoked session, same auth_version/expiry;
+        CSRF on mutation; no cross-user IDs. fresh password reauth/verified account; no pending factor takeover;
+        reset existing factor separate controlled policy.; exact Origin, live session cookie __Host-ts-session and
+        X-CSRF-Token equals separately set __Host-ts-csrf cookie, verify signed HMAC bound to session token hash+auth_version;
+        CSRF cookie Secure SameSite=Strict Path=/ readable by same-origin JS, no Domain. No credential via CSRF.;
+        no real account credentials in test traces. Share currentPassword failed-attempt counter/lock with password
+        login; rate-limit per account across pending/revoked factors (3 begins/15 min) and IP; no active replacement.
+        Incorrect password uses generic 403, capped requests 429.
+      x-state-effect: Create pending factor vault ref, one-time provisioning secret or QR response with no-store,
+        log redaction; factor not ACTIVE until verify. Fresh password reauth, valid PASSWORD session, no current
+        ACTIVE factor replacement through this endpoint. Vault staging + pending factor bound to initiating session
+        and short enrollment expiry. Failed DB commit/expired record revokes staged secret; one-time URI no-store.
+        At most one pending factor under user lock.
+      x-idempotency: No generic replay cache or credential material in request hash/response. Use account uniqueness,
+        bounded challenge rotation/one-use, session/factor state CAS and durable delivery fence as applicable; logout/current
+        revoke idempotent state transition (subsequent revoked session denied).
+      x-error-codes:
+      - FORBIDDEN
+      - CONFLICT
+      - UNAUTHENTICATED
+      - SERVICE_UNAVAILABLE
+      - VALIDATION_ERROR
+      - RATE_LIMITED
+      x-implementation-status: CURRENT_S01_CONTRACT_NOT_EXECUTED
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Must exactly equal configured first-party origin; absent/null/cross-origin denied. No wildcard
+          credentialed CORS.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                currentPassword:
+                  type: string
+                  format: password
+                  minLength: 15
+                  maxLength: 128
+                  writeOnly: true
+              required:
+              - currentPassword
+              additionalProperties: false
+      x-implementation-slice: S01
+  /auth/mfa/enrollment/{factorId}/confirm:
+    post:
+      operationId: confirmMfaEnrollment
+      summary: Validate and activate enrolled factor
+      description: 'Actor: Account self; permission: self.mfa.enroll. Scope: Authenticated ACTIVE account; subject
+        derived from live nonrevoked session, same auth_version/expiry; CSRF on mutation; no cross-user IDs. factor
+        pending owned by self, short enrollment TTL, valid TOTP.; exact Origin, live session cookie __Host-ts-session
+        and X-CSRF-Token equals separately set __Host-ts-csrf cookie, verify signed HMAC bound to session token
+        hash+auth_version; CSRF cookie Secure SameSite=Strict Path=/ readable by same-origin JS, no Domain. No credential
+        via CSRF.; no real account credentials in test traces. Pending failed_attempt_count bounded to five valid-shaped
+        bad codes under user+factor lock; commit counter and revoke exhausted factor before denial; no secret replay.
+        Account/IP quota across sessions; malformed 422, cap 429. Foreign/unknown factor generic denial before any
+        counter mutation. State: Activate factor and rotate/mint MFA session. Recovery codes not generated in P0
+        unless explicit P1 operation. A recovery session remains restricted until valid factor activation; factor
+        change/revoke requires notification and session invalidation. Browser uses credentialed requests; sessionId
+        is non-secret reference only; Set-Cookie on authenticated success/rotation, not MFA-pending branch. Same
+        initiating live session and unexpired pending factor; verify TOTP, consume counter, atomically activate
+        factor and rotate session/auth_version as required; old session invalidated. Repeated confirmation never
+        mints duplicate capability. On authenticated success/rotation set separate session and signed CSRF cookies;
+        MFA-pending sets only short-lived preauth cookie, clears previous session/CSRF cookies for that browser
+        to avoid confused identity (no new session). On five eligible invalid codes, terminal REVOKED factor and
+        retire staged secret; no session elevation. Valid confirmation bumps auth_version and revokes other stale
+        sessions in same transaction.'
+      tags:
+      - iam
+      security:
+      - sessionCookie: []
+        csrfHeader: []
+      responses:
+        '200':
+          description: Proposed response; implementation and result NOT_RUN.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sessionId:
+                    type: string
+                    format: uuid
+                  user:
+                    type: object
+                    properties:
+                      userId:
+                        type: string
+                        format: uuid
+                      displayName:
+                        type: string
+                        maxLength: 120
+                      email:
+                        type: string
+                        format: email
+                        maxLength: 254
+                      status:
+                        type: string
+                        enum:
+                        - ACTIVE
+                      emailVerified:
+                        type: boolean
+                        const: true
+                    required:
+                    - userId
+                    - displayName
+                    - email
+                    - status
+                    - emailVerified
+                    additionalProperties: false
+                  authenticationLevel:
+                    type: string
+                    enum:
+                    - MFA
+                  expiresAt:
+                    type: string
+                    format: date-time
+                required:
+                - sessionId
+                - user
+                - authenticationLevel
+                - expiresAt
+                additionalProperties: false
+          headers:
+            Set-Cookie:
+              description: 'Separate HTTP Set-Cookie headers as applicable: authenticated success/rotation __Host-ts-session
+                + __Host-ts-csrf; pending login only __Host-ts-preauth (clear prior session/CSRF cookies); verify
+                clears preauth; logout/current revoke clears cookies. No raw credential in JSON/log. Emit multiple
+                cookies as separate Set-Cookie header lines, never comma-join.'
+              schema:
+                type: string
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '403':
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '410':
+          description: EXPIRED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '409':
+          description: CONFLICT
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '422':
+          description: VALIDATION_ERROR
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '401':
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/OTP/provisioning responses
+              schema:
+                type: string
+                const: no-store
+        '503':
+          description: SERVICE_UNAVAILABLE
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/error responses
+              schema:
+                type: string
+                const: no-store
+        '429':
+          description: RATE_LIMITED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/error responses
+              schema:
+                type: string
+                const: no-store
+            Retry-After:
+              description: Optional safe bounded seconds; never a resource-existence oracle.
+              schema:
+                type: integer
+                minimum: 1
+                maximum: 900
+      x-feature-ids:
+      - F01-02
+      x-phase: P0
+      x-actor: Account self
+      x-permission: self.mfa.enroll
+      x-scope-guard: Authenticated ACTIVE account; subject derived from live nonrevoked session, same auth_version/expiry;
+        CSRF on mutation; no cross-user IDs. factor pending owned by self, short enrollment TTL, valid TOTP.; exact
+        Origin, live session cookie __Host-ts-session and X-CSRF-Token equals separately set __Host-ts-csrf cookie,
+        verify signed HMAC bound to session token hash+auth_version; CSRF cookie Secure SameSite=Strict Path=/ readable
+        by same-origin JS, no Domain. No credential via CSRF.; no real account credentials in test traces. Pending
+        failed_attempt_count bounded to five valid-shaped bad codes under user+factor lock; commit counter and revoke
+        exhausted factor before denial; no secret replay. Account/IP quota across sessions; malformed 422, cap 429.
+        Foreign/unknown factor generic denial before any counter mutation.
+      x-state-effect: Activate factor and rotate/mint MFA session. Recovery codes not generated in P0 unless explicit
+        P1 operation. A recovery session remains restricted until valid factor activation; factor change/revoke
+        requires notification and session invalidation. Browser uses credentialed requests; sessionId is non-secret
+        reference only; Set-Cookie on authenticated success/rotation, not MFA-pending branch. Same initiating live
+        session and unexpired pending factor; verify TOTP, consume counter, atomically activate factor and rotate
+        session/auth_version as required; old session invalidated. Repeated confirmation never mints duplicate capability.
+        On authenticated success/rotation set separate session and signed CSRF cookies; MFA-pending sets only short-lived
+        preauth cookie, clears previous session/CSRF cookies for that browser to avoid confused identity (no new
+        session). On five eligible invalid codes, terminal REVOKED factor and retire staged secret; no session elevation.
+        Valid confirmation bumps auth_version and revokes other stale sessions in same transaction.
+      x-idempotency: No generic replay cache or credential material in request hash/response. Use account uniqueness,
+        bounded challenge rotation/one-use, session/factor state CAS and durable delivery fence as applicable; logout/current
+        revoke idempotent state transition (subsequent revoked session denied).
+      x-error-codes:
+      - FORBIDDEN
+      - EXPIRED
+      - CONFLICT
+      - VALIDATION_ERROR
+      - UNAUTHENTICATED
+      - SERVICE_UNAVAILABLE
+      - RATE_LIMITED
+      x-implementation-status: CURRENT_S01_CONTRACT_NOT_EXECUTED
+      parameters:
+      - name: factorId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Opaque validated resource identifier; not authorization.
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Must exactly equal configured first-party origin; absent/null/cross-origin denied. No wildcard
+          credentialed CORS.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                  pattern: ^[0-9]{6}$
+                  writeOnly: true
+              required:
+              - code
+              additionalProperties: false
+      x-implementation-slice: S01
+  /auth/sessions:
+    get:
+      operationId: getAccountSessions
+      summary: Read current account security snapshot and own safe session metadata
+      description: 'Actor: Account self; permission: self.session.read. Scope: Authenticated ACTIVE account; subject
+        derived from live nonrevoked session, same auth_version/expiry; CSRF on mutation; no cross-user IDs.; no
+        real account credentials in test traces. State: Read authorized user and currentSession independently of
+        pagination; mfaEnrolled = existence of ACTIVE TOTP for self under consistent live snapshot; active/recent
+        revoked session items. No factor IDs/secrets, user scope derived only from live session, no token/IP beyond
+        safe device label.'
+      tags:
+      - iam
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          description: Proposed response; implementation and result NOT_RUN.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        sessionId:
+                          type: string
+                          format: uuid
+                        deviceLabel:
+                          type:
+                          - string
+                          - 'null'
+                        lastSeenAt:
+                          type: string
+                          format: date-time
+                        expiresAt:
+                          type: string
+                          format: date-time
+                        active:
+                          type: boolean
+                        current:
+                          type: boolean
+                      required:
+                      - sessionId
+                      - deviceLabel
+                      - lastSeenAt
+                      - expiresAt
+                      - active
+                      - current
+                      additionalProperties: false
+                  nextCursor:
+                    type:
+                    - string
+                    - 'null'
+                  currentSession:
+                    type: object
+                    properties:
+                      sessionId:
+                        type: string
+                        format: uuid
+                      authenticationLevel:
+                        type: string
+                        enum:
+                        - PASSWORD
+                        - MFA
+                      expiresAt:
+                        type: string
+                        format: date-time
+                    required:
+                    - sessionId
+                    - authenticationLevel
+                    - expiresAt
+                    additionalProperties: false
+                  user:
+                    type: object
+                    properties:
+                      userId:
+                        type: string
+                        format: uuid
+                      displayName:
+                        type: string
+                        maxLength: 120
+                      email:
+                        type: string
+                        format: email
+                        maxLength: 254
+                      status:
+                        type: string
+                        enum:
+                        - ACTIVE
+                      emailVerified:
+                        type: boolean
+                        const: true
+                    required:
+                    - userId
+                    - displayName
+                    - email
+                    - status
+                    - emailVerified
+                    additionalProperties: false
+                  mfaEnrolled:
+                    type: boolean
+                required:
+                - items
+                - nextCursor
+                - currentSession
+                - user
+                - mfaEnrolled
+                additionalProperties: false
+        '403':
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: VALIDATION_ERROR
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: CONFLICT
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: SERVICE_UNAVAILABLE
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/error responses
+              schema:
+                type: string
+                const: no-store
+      x-feature-ids:
+      - F01-02
+      - F01-04
+      x-phase: P0
+      x-actor: Account self
+      x-permission: self.session.read
+      x-scope-guard: Authenticated ACTIVE account; subject derived from live nonrevoked session, same auth_version/expiry;
+        CSRF on mutation; no cross-user IDs.; no real account credentials in test traces.
+      x-state-effect: Read authorized user and currentSession independently of pagination; mfaEnrolled = existence
+        of ACTIVE TOTP for self under consistent live snapshot; active/recent revoked session items. No factor IDs/secrets,
+        user scope derived only from live session, no token/IP beyond safe device label.
+      x-idempotency: No generic replay cache or credential material in request hash/response. Use account uniqueness,
+        bounded challenge rotation/one-use, session/factor state CAS and durable delivery fence as applicable; logout/current
+        revoke idempotent state transition (subsequent revoked session denied).
+      x-error-codes:
+      - FORBIDDEN
+      - NOT_FOUND
+      - VALIDATION_ERROR
+      - CONFLICT
+      - UNAUTHENTICATED
+      - SERVICE_UNAVAILABLE
+      x-implementation-status: CURRENT_S01_CONTRACT_NOT_EXECUTED
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 256
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      x-implementation-slice: S01
+  /auth/sessions/{sessionId}:
+    delete:
+      operationId: revokeAccountSession
+      summary: Revoke a selected own session
+      description: 'Actor: Account self; permission: self.session.revoke. Scope: Authenticated ACTIVE account; subject
+        derived from live nonrevoked session, same auth_version/expiry; CSRF on mutation; no cross-user IDs. target
+        session user_id equals actor.; exact Origin, live session cookie __Host-ts-session and X-CSRF-Token equals
+        separately set __Host-ts-csrf cookie, verify signed HMAC bound to session token hash+auth_version; CSRF
+        cookie Secure SameSite=Strict Path=/ readable by same-origin JS, no Domain. No credential via CSRF.; no
+        real account credentials in test traces. State: Set revoked_at idempotently; checked every subsequent request;
+        other sessions unchanged; current cookie cleared if targeted. If revoking current session, clear session/CSRF
+        cookies; no logout of other browser cookie.'
+      tags:
+      - iam
+      security:
+      - sessionCookie: []
+        csrfHeader: []
+      responses:
+        '200':
+          description: Proposed response; implementation and result NOT_RUN.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - REVOKED
+                required:
+                - status
+                additionalProperties: false
+          headers:
+            Set-Cookie:
+              description: 'Separate HTTP Set-Cookie headers as applicable: authenticated success/rotation __Host-ts-session
+                + __Host-ts-csrf; pending login only __Host-ts-preauth (clear prior session/CSRF cookies); verify
+                clears preauth; logout/current revoke clears cookies. No raw credential in JSON/log. Emit multiple
+                cookies as separate Set-Cookie header lines, never comma-join.'
+              schema:
+                type: string
+        '403':
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: VALIDATION_ERROR
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: CONFLICT
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: SERVICE_UNAVAILABLE
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/error responses
+              schema:
+                type: string
+                const: no-store
+      x-feature-ids:
+      - F01-04
+      x-phase: P0
+      x-actor: Account self
+      x-permission: self.session.revoke
+      x-scope-guard: Authenticated ACTIVE account; subject derived from live nonrevoked session, same auth_version/expiry;
+        CSRF on mutation; no cross-user IDs. target session user_id equals actor.; exact Origin, live session cookie
+        __Host-ts-session and X-CSRF-Token equals separately set __Host-ts-csrf cookie, verify signed HMAC bound
+        to session token hash+auth_version; CSRF cookie Secure SameSite=Strict Path=/ readable by same-origin JS,
+        no Domain. No credential via CSRF.; no real account credentials in test traces.
+      x-state-effect: Set revoked_at idempotently; checked every subsequent request; other sessions unchanged; current
+        cookie cleared if targeted. If revoking current session, clear session/CSRF cookies; no logout of other
+        browser cookie.
+      x-idempotency: No generic replay cache or credential material in request hash/response. Use account uniqueness,
+        bounded challenge rotation/one-use, session/factor state CAS and durable delivery fence as applicable; logout/current
+        revoke idempotent state transition (subsequent revoked session denied).
+      x-error-codes:
+      - FORBIDDEN
+      - NOT_FOUND
+      - VALIDATION_ERROR
+      - CONFLICT
+      - UNAUTHENTICATED
+      - SERVICE_UNAVAILABLE
+      x-implementation-status: CURRENT_S01_CONTRACT_NOT_EXECUTED
+      parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Opaque validated resource identifier; not authorization.
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Must exactly equal configured first-party origin; absent/null/cross-origin denied. No wildcard
+          credentialed CORS.
+      x-implementation-slice: S01
+  /auth/logout:
+    post:
+      operationId: logout
+      summary: Revoke current or all own sessions
+      description: 'Actor: Account self; permission: self.session.revoke. Scope: Authenticated ACTIVE account; subject
+        derived from live nonrevoked session, same auth_version/expiry; CSRF on mutation; no cross-user IDs.; exact
+        Origin, live session cookie __Host-ts-session and X-CSRF-Token equals separately set __Host-ts-csrf cookie,
+        verify signed HMAC bound to session token hash+auth_version; CSRF cookie Secure SameSite=Strict Path=/ readable
+        by same-origin JS, no Domain. No credential via CSRF.; no real account credentials in test traces. State:
+        Current revoke; if all=true bump auth_version + revoke sessions under lock. Clear cookie. Clear current
+        session, CSRF and preauth cookies (separate Set-Cookie headers), no secrets in JSON.'
+      tags:
+      - iam
+      security:
+      - sessionCookie: []
+        csrfHeader: []
+      responses:
+        '200':
+          description: Proposed response; implementation and result NOT_RUN.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - LOGGED_OUT
+                required:
+                - status
+                additionalProperties: false
+          headers:
+            Set-Cookie:
+              description: 'Separate HTTP Set-Cookie headers as applicable: authenticated success/rotation __Host-ts-session
+                + __Host-ts-csrf; pending login only __Host-ts-preauth (clear prior session/CSRF cookies); verify
+                clears preauth; logout/current revoke clears cookies. No raw credential in JSON/log. Emit multiple
+                cookies as separate Set-Cookie header lines, never comma-join.'
+              schema:
+                type: string
+        '403':
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: VALIDATION_ERROR
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: CONFLICT
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: SERVICE_UNAVAILABLE
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            Cache-Control:
+              description: No caching of auth/error responses
+              schema:
+                type: string
+                const: no-store
+      x-feature-ids:
+      - F01-04
+      x-phase: P0
+      x-actor: Account self
+      x-permission: self.session.revoke
+      x-scope-guard: Authenticated ACTIVE account; subject derived from live nonrevoked session, same auth_version/expiry;
+        CSRF on mutation; no cross-user IDs.; exact Origin, live session cookie __Host-ts-session and X-CSRF-Token
+        equals separately set __Host-ts-csrf cookie, verify signed HMAC bound to session token hash+auth_version;
+        CSRF cookie Secure SameSite=Strict Path=/ readable by same-origin JS, no Domain. No credential via CSRF.;
+        no real account credentials in test traces.
+      x-state-effect: Current revoke; if all=true bump auth_version + revoke sessions under lock. Clear cookie.
+        Clear current session, CSRF and preauth cookies (separate Set-Cookie headers), no secrets in JSON.
+      x-idempotency: No generic replay cache or credential material in request hash/response. Use account uniqueness,
+        bounded challenge rotation/one-use, session/factor state CAS and durable delivery fence as applicable; logout/current
+        revoke idempotent state transition (subsequent revoked session denied).
+      x-error-codes:
+      - FORBIDDEN
+      - NOT_FOUND
+      - VALIDATION_ERROR
+      - CONFLICT
+      - UNAUTHENTICATED
+      - SERVICE_UNAVAILABLE
+      x-implementation-status: CURRENT_S01_CONTRACT_NOT_EXECUTED
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Must exactly equal configured first-party origin; absent/null/cross-origin denied. No wildcard
+          credentialed CORS.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                all:
+                  type: boolean
+              required:
+              - all
+              additionalProperties: false
+      x-implementation-slice: S01
+components:
+  schemas:
+    Problem:
+      type: object
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        code:
+          type: string
+        detail:
+          type: string
+        correlationId:
+          type: string
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              code:
+                type: string
+              message:
+                type: string
+            required:
+            - code
+            additionalProperties: false
+      required:
+      - type
+      - title
+      - status
+      - code
+      - correlationId
+      additionalProperties: false
+  securitySchemes:
+    csrfHeader:
+      type: apiKey
+      in: header
+      name: X-CSRF-Token
+      description: X-CSRF-Token matches separately set __Host-ts-csrf cookie and server HMAC bound to current session
+        token hash/auth_version; exact trusted Origin; not authentication alone.
+    preauthCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-ts-preauth
+      description: Short-lived random browser proof after password validation, HttpOnly Secure SameSite=Strict Path=/
+        no Domain. Hash bound to exact login challenge and account auth version; not session.
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-ts-session
+      description: Opaque HttpOnly Secure SameSite=Strict Path=/ no Domain; live account version & expiry checked;
+        no JSON bearer.

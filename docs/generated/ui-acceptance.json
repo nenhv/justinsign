@@ -1,0 +1,1349 @@
+{
+  "status": "NOT_RUN",
+  "acceptance": [
+    {
+      "id": "UIAC-S00-01",
+      "screen_id": "S00",
+      "criterion": "Open / in logged-out browser on desktop and 390px; page renders meaningful content and no horizontal overflow.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S00-02",
+      "screen_id": "S00",
+      "criterion": "Keyboard CTA navigates only to implemented auth route; unavailable route is noninteractive, no dead link.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S00-03",
+      "screen_id": "S00",
+      "criterion": "No fabricated status or legal claims; no remote dependency required for content.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S01-01",
+      "screen_id": "S01",
+      "criterion": "Valid synthetic email gửi request không có mật khẩu; ACK chung sang S02, không phân biệt duplicate.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S01-02",
+      "screen_id": "S01",
+      "criterion": "Invalid input không gửi request; retry không tạo active credential/session/workspace.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S01-03",
+      "screen_id": "S01",
+      "criterion": "Keyboard hoàn thành và responsive 390px khi có approved visual.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S02-01",
+      "screen_id": "S02",
+      "criterion": "Valid OTP from same registration browser + freshly chosen credential verifies and activates exactly once, then shows confirmed next login; S03 only when route available; invalid/expired/replayed/old/cross-browser OTP cannot activate.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S02-02",
+      "screen_id": "S02",
+      "criterion": "Lost context or change email clears old secret; resend generic rotates challenge; attacker pending displayName/password never adopted.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S02-03",
+      "screen_id": "S02",
+      "criterion": "Keyboard+paste and 390px responsive, confirmation mismatch blocks local request; no “verified” styling before final server ACK.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S03-01",
+      "screen_id": "S03",
+      "criterion": "MFA pending cannot render private shell; valid server session routes S09, no fake workspace.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S03-02",
+      "screen_id": "S03",
+      "criterion": "External return URL denied; refresh/expiry or revoked session guarded by server.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S03-03",
+      "screen_id": "S03",
+      "criterion": "Generic error no account enumeration, keyboard/mobile usable.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S04-01",
+      "screen_id": "S04",
+      "criterion": "Invalid/foreign/replayed TOTP fails with no workspace or live session; valid bound TOTP → authenticated S09.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S04-02",
+      "screen_id": "S04",
+      "criterion": "No P1 recovery control or signing proof from login.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S04-03",
+      "screen_id": "S04",
+      "criterion": "Expired/lost challenge routes S03; keyboard paste works.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S05-01",
+      "screen_id": "S05",
+      "criterion": "Generic ACK đồng nhất tồn tại/không tồn tại",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S05-02",
+      "screen_id": "S05",
+      "criterion": "Token dùng lại không thành công",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S05-03",
+      "screen_id": "S05",
+      "criterion": "P0 không hiển thị recover route nếu chưa triển khai.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S06-01",
+      "screen_id": "S06",
+      "criterion": "Switch workspace đồng thời response cũ không flash",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S06-02",
+      "screen_id": "S06",
+      "criterion": "P0 không có fake dashboard count",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S06-03",
+      "screen_id": "S06",
+      "criterion": "P1 partial failure giữ navigation, metrics có asOf.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S07-01",
+      "screen_id": "S07",
+      "criterion": "WAITING không open sign; expired grant không đọc tài liệu",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S07-02",
+      "screen_id": "S07",
+      "criterion": "Workspace users không xem task người khác",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S07-03",
+      "screen_id": "S07",
+      "criterion": "Known assignment → S22/S23 correct scope.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S08-01",
+      "screen_id": "S08",
+      "criterion": "When revision mismatch server denial shown, no overwrite",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S08-02",
+      "screen_id": "S08",
+      "criterion": "Default appearance missing does not block login",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S08-03",
+      "screen_id": "S08",
+      "criterion": "Security channel preference cannot bypass mandatory.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S09-01",
+      "screen_id": "S09",
+      "criterion": "Live getAccountSessions guard on entry/refresh denies unauthenticated user. MFA becomes active only after valid server confirm, no secret persisted; wrong/expired denied.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S09-02",
+      "screen_id": "S09",
+      "criterion": "After F01-04: other/current revoke and logout invalidate server session; UI re-fetch/return S03, no stale private data.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S09-03",
+      "screen_id": "S09",
+      "criterion": "Recovery/step-up/factor disable/federation absent in current S01; no signing authority. Keyboard/dialog focus and 390px sessions list.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S10-01",
+      "screen_id": "S10",
+      "criterion": "Member denied admin action; workspace scope verified after switch",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S10-02",
+      "screen_id": "S10",
+      "criterion": "Last admin removal rejected",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S10-03",
+      "screen_id": "S10",
+      "criterion": "Invite acceptance never exposes unrelated organization/member data.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S11-01",
+      "screen_id": "S11",
+      "criterion": "Uploading unsupported PDF fails without selectable doc",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S11-02",
+      "screen_id": "S11",
+      "criterion": "Cancel upload stops pending not committed source; poll then reload state",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S11-03",
+      "screen_id": "S11",
+      "criterion": "Semantic search P2 never enabled in P0; denied workspace shows no counts.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S12-01",
+      "screen_id": "S12",
+      "criterion": "Switched version cancels old AI result; citations open correct page/source",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S12-02",
+      "screen_id": "S12",
+      "criterion": "canDownload false hides/disallows download",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S12-03",
+      "screen_id": "S12",
+      "criterion": "Revoked access clears viewer, page text and AI content",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S12-04",
+      "screen_id": "S12",
+      "criterion": "Upload immutable new version and preserves older version.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S13-01",
+      "screen_id": "S13",
+      "criterion": "Comparing same version disabled",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S13-02",
+      "screen_id": "S13",
+      "criterion": "Revocation of one removes result tied to both",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S13-03",
+      "screen_id": "S13",
+      "criterion": "Every displayed diff has source and uncertainty fallback.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S14-01",
+      "screen_id": "S14",
+      "criterion": "Draft click goes edit route; SENT cannot modify normal draft",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S14-02",
+      "screen_id": "S14",
+      "criterion": "Terminal status explicit, no misleading \"complete\" when cancelled",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S14-03",
+      "screen_id": "S14",
+      "criterion": "Unauthorized API no display.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S15-01",
+      "screen_id": "S15",
+      "criterion": "P0 single-source setup persists itemID then reload; invalid/stale request leaves current draft unchanged",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S15-02",
+      "screen_id": "S15",
+      "criterion": "Removing item with dependent field requires explicit discard confirmation",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S15-03",
+      "screen_id": "S15",
+      "criterion": "All steps share returned draftRevision; unauthorized version cannot attach",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S15-04",
+      "screen_id": "S15",
+      "criterion": "Supplemental no signing field; P1 multi-doc distinct sort preserved.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S16-01",
+      "screen_id": "S16",
+      "criterion": "Changing role from SIGNER to viewer with assigned signature cannot silently remove field",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S16-02",
+      "screen_id": "S16",
+      "criterion": "Each recipient itemIds exact; CC/viewer does not sign",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S16-03",
+      "screen_id": "S16",
+      "criterion": "Stale draftRevision blocked; response routes S17 only when success",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S16-04",
+      "screen_id": "S16",
+      "criterion": "UI marks same routingOrder parallel only when feature enabled.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S17-01",
+      "screen_id": "S17",
+      "criterion": "Drag at two zoom levels yields same normalized geometry within defined rounding; rotate viewer then move maps correct canonical position; wrong page dimensions or out-of-range blocked",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S17-02",
+      "screen_id": "S17",
+      "criterion": "Two recipients A/B on same item: selecting A exposes only A editable fields and B marked; cross-item field denied",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S17-03",
+      "screen_id": "S17",
+      "criterion": "Stale expectedDraftRevision rejected and local buffer not erased silently",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S17-04",
+      "screen_id": "S17",
+      "criterion": "Preview scoped to exact current revision and invalidated on edit; required fields missing focus issue",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S17-05",
+      "screen_id": "S17",
+      "criterion": "P0 disabled advanced types; AI suggestions cannot create fields until explicit acceptance and server validation.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S18-01",
+      "screen_id": "S18",
+      "criterion": "Changing email subject invalidates candidate",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S18-02",
+      "screen_id": "S18",
+      "criterion": " send same key once gives same result",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S18-03",
+      "screen_id": "S18",
+      "criterion": " expired item ACL denies send",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S18-04",
+      "screen_id": "S18",
+      "criterion": " notification queue distinct from completion",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S19-01",
+      "screen_id": "S19",
+      "criterion": "Out-of-turn recipient not falsely READY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S19-02",
+      "screen_id": "S19",
+      "criterion": " resend conflict requests refresh",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S19-03",
+      "screen_id": "S19",
+      "criterion": " cancellation preserves prior signed artifact",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S19-04",
+      "screen_id": "S19",
+      "criterion": " COMPLETED alone does not imply all download grants",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S20-01",
+      "screen_id": "S20",
+      "criterion": "Archived version use denied by server",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S20-02",
+      "screen_id": "S20",
+      "criterion": " same template version instantiates explicit draft",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S20-03",
+      "screen_id": "S20",
+      "criterion": " denied grant no template title leak",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S21-01",
+      "screen_id": "S21",
+      "criterion": "Publish invalid role field fails",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S21-02",
+      "screen_id": "S21",
+      "criterion": " editing published creates new draft",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S21-03",
+      "screen_id": "S21",
+      "criterion": " preview never commits signing",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S22-01",
+      "screen_id": "S22",
+      "criterion": "GET preview cannot consume",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S22-02",
+      "screen_id": "S22",
+      "criterion": " wrong verified email denied without metadata",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S22-03",
+      "screen_id": "S22",
+      "criterion": " already redeemed same session only idempotent",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S22-04",
+      "screen_id": "S22",
+      "criterion": " signer awaiting cert cannot bypass via URL",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S22-05",
+      "screen_id": "S22",
+      "criterion": " token absent after redeem",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S23-01",
+      "screen_id": "S23",
+      "criterion": "Editing appearance invalidates prior review and AI result",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S23-02",
+      "screen_id": "S23",
+      "criterion": " parallel routing head advances makes review stale",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S23-03",
+      "screen_id": "S23",
+      "criterion": " missing mandatory field blocks signing",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S23-04",
+      "screen_id": "S23",
+      "criterion": " approver never sees sign CTA",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S23-05",
+      "screen_id": "S23",
+      "criterion": " revoked grant clears content",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S23-06",
+      "screen_id": "S23",
+      "criterion": " AI disabled still allows read/sign",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S23-07",
+      "screen_id": "S23",
+      "criterion": " AI citation same hash/page",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S24-01",
+      "screen_id": "S24",
+      "criterion": "Consent unchecked on open and on revision change",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S24-02",
+      "screen_id": "S24",
+      "criterion": " proof from another review fails",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S24-03",
+      "screen_id": "S24",
+      "criterion": " network lost after POST does not double-sign",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S24-04",
+      "screen_id": "S24",
+      "criterion": " expired review cannot use previous authorization",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S24-05",
+      "screen_id": "S24",
+      "criterion": " recovery code never accepted for signature MFA",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S24-06",
+      "screen_id": "S24",
+      "criterion": " approval role cannot access",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S25-01",
+      "screen_id": "S25",
+      "criterion": "After timeout no retry CTA",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S25-02",
+      "screen_id": "S25",
+      "criterion": " own SIGNED with envelope IN_PROGRESS shows waiting",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S25-03",
+      "screen_id": "S25",
+      "criterion": " declined/cancelled/expired are distinct",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S25-04",
+      "screen_id": "S25",
+      "criterion": " cross-assignment download denied",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S25-05",
+      "screen_id": "S25",
+      "criterion": " allowed final item bytes only",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S26-01",
+      "screen_id": "S26",
+      "criterion": "Nonapproved enrollment cannot request cert",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S26-02",
+      "screen_id": "S26",
+      "criterion": " key never in response",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S26-03",
+      "screen_id": "S26",
+      "criterion": " revoked cert blocks new signing",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S26-04",
+      "screen_id": "S26",
+      "criterion": " approval not equated to accredited CA",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S26-05",
+      "screen_id": "S26",
+      "criterion": " old evidence remains",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S27-01",
+      "screen_id": "S27",
+      "criterion": "Unsigned file not valid",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S27-02",
+      "screen_id": "S27",
+      "criterion": " malformed file handled bounded",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S27-03",
+      "screen_id": "S27",
+      "criterion": " naked verification ID cannot read report",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S27-04",
+      "screen_id": "S27",
+      "criterion": " no hash search for tenant metadata",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S27-05",
+      "screen_id": "S27",
+      "criterion": " receipt expiry requires new upload",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S28-01",
+      "screen_id": "S28",
+      "criterion": "VALID crypto with UNKNOWN trust renders both and no legal claim",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S28-02",
+      "screen_id": "S28",
+      "criterion": " stale revocation not GOOD",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S28-03",
+      "screen_id": "S28",
+      "criterion": " unsigned is distinct",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S28-04",
+      "screen_id": "S28",
+      "criterion": " claimedTime not trustedTime",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S28-05",
+      "screen_id": "S28",
+      "criterion": " receipt for one report cannot fetch another",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S29-01",
+      "screen_id": "S29",
+      "criterion": "Manifest incomplete not completed proof",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S29-02",
+      "screen_id": "S29",
+      "criterion": " audit append does not alter old event",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S29-03",
+      "screen_id": "S29",
+      "criterion": " hold denies purge",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S29-04",
+      "screen_id": "S29",
+      "criterion": " unauthorized selected entry rejected",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S29-05",
+      "screen_id": "S29",
+      "criterion": " report comparison result not legal validity",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S30-01",
+      "screen_id": "S30",
+      "criterion": "Switch version discards old answer",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S30-02",
+      "screen_id": "S30",
+      "criterion": " inaccessible source cannot be inferred via search",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S30-03",
+      "screen_id": "S30",
+      "criterion": " no citation means clear insufficient evidence",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S30-04",
+      "screen_id": "S30",
+      "criterion": " proposal cannot send/sign",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S30-05",
+      "screen_id": "S30",
+      "criterion": " AI down no impact on document operations",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S31-01",
+      "screen_id": "S31",
+      "criterion": "Unreviewed extraction not shown as authoritative",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S31-02",
+      "screen_id": "S31",
+      "criterion": " relation to inaccessible record blocked",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S31-03",
+      "screen_id": "S31",
+      "criterion": " date revision history preserved",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S31-04",
+      "screen_id": "S31",
+      "criterion": " update metadata leaves signed PDF unchanged",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S32-01",
+      "screen_id": "S32",
+      "criterion": "Revoked document click denied",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S32-02",
+      "screen_id": "S32",
+      "criterion": " queued not delivered",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S32-03",
+      "screen_id": "S32",
+      "criterion": " resend bounded",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S32-04",
+      "screen_id": "S32",
+      "criterion": " read state own account only",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S33-01",
+      "screen_id": "S33",
+      "criterion": "Org admin denied endpoint",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S33-02",
+      "screen_id": "S33",
+      "criterion": " account state change cannot alter historical evidence",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S33-03",
+      "screen_id": "S33",
+      "criterion": " stale batch preview rejected",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S33-04",
+      "screen_id": "S33",
+      "criterion": " no optimistic status update",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S34-01",
+      "screen_id": "S34",
+      "criterion": "Health unavailable shown unknown",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S34-02",
+      "screen_id": "S34",
+      "criterion": " self-approved enrollment refused",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S34-03",
+      "screen_id": "S34",
+      "criterion": " revoked cert cannot be reactivated via recovery",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S34-04",
+      "screen_id": "S34",
+      "criterion": " uncurated trust anchor denied",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S34-05",
+      "screen_id": "S34",
+      "criterion": " policy publish cannot force sign",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S35-01",
+      "screen_id": "S35",
+      "criterion": "Simulation no actual send",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S35-02",
+      "screen_id": "S35",
+      "criterion": " invalid graph cannot publish",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S35-03",
+      "screen_id": "S35",
+      "criterion": " starting draft denied",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S35-04",
+      "screen_id": "S35",
+      "criterion": " no node signs without human review and MFA",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S35-05",
+      "screen_id": "S35",
+      "criterion": " paused workflow no implicit bypass",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S36-01",
+      "screen_id": "S36",
+      "criterion": "Unauthorized shared create denied",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S36-02",
+      "screen_id": "S36",
+      "criterion": "Import invalid row not committed as valid; stale preview needs revalidate",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S36-03",
+      "screen_id": "S36",
+      "criterion": "Choosing contact never sends request.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S37-01",
+      "screen_id": "S37",
+      "criterion": "Changing role beyond grantor ceiling rejected",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S37-02",
+      "screen_id": "S37",
+      "criterion": "Revoked delegation causes hidden action after refresh and backend denies",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S37-03",
+      "screen_id": "S37",
+      "criterion": "Admin batch confirmation bound exact digest/selected rows",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S37-04",
+      "screen_id": "S37",
+      "criterion": "Custody does not change signed bytes; P3 SSO gated.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S38-01",
+      "screen_id": "S38",
+      "criterion": "Invalid manifest blocks dispatch",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S38-02",
+      "screen_id": "S38",
+      "criterion": "Confirm displays exact count and digest; duplicate dispatch not duplicate children",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S38-03",
+      "screen_id": "S38",
+      "criterion": "UNKNOWN disables retry; FAILED retry requires allowed status",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S38-04",
+      "screen_id": "S38",
+      "criterion": "FINISHED label never \"all signed\".",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S39-01",
+      "screen_id": "S39",
+      "criterion": "Concurrent stale lease denied",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S39-02",
+      "screen_id": "S39",
+      "criterion": " signed item lock remains",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S39-03",
+      "screen_id": "S39",
+      "criterion": " confirmation uses exact hash",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S39-04",
+      "screen_id": "S39",
+      "criterion": " change requiring replacement opens returned new envelope",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S39-05",
+      "screen_id": "S39",
+      "criterion": " no prior recipient grant usable after revocation",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S40-01",
+      "screen_id": "S40",
+      "criterion": "Revoked ACL download fails",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S40-02",
+      "screen_id": "S40",
+      "criterion": " jobs pending not ready",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S40-03",
+      "screen_id": "S40",
+      "criterion": " evidence package not report substitute",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S40-04",
+      "screen_id": "S40",
+      "criterion": " filter other tenant rejected",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S41-01",
+      "screen_id": "S41",
+      "criterion": "Given two published versions with available grants, validation renders actual returned role slots and composition digest.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S41-02",
+      "screen_id": "S41",
+      "criterion": "Changing source invalidates confirmation until revalidated.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S41-03",
+      "screen_id": "S41",
+      "criterion": "Given inaccessible source, no title/role disclosure or confirm; only generic failure.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S41-04",
+      "screen_id": "S41",
+      "criterion": "Confirm returns draft only; no sending control.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S42-01",
+      "screen_id": "S42",
+      "criterion": "On suggestion response show candidate state, no field mutation before accept.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S42-02",
+      "screen_id": "S42",
+      "criterion": "Rule cycle or stale binding error prevents save.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S42-03",
+      "screen_id": "S42",
+      "criterion": "Signed envelope never enables save even if local UI manipulated.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S43-01",
+      "screen_id": "S43",
+      "criterion": "In parallel route, timeline distinguishes stages and recipients; no implied independent PDF writes.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S43-02",
+      "screen_id": "S43",
+      "criterion": "Pause confirmation only calls pauseEnvelopeRoute when enabled.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S43-03",
+      "screen_id": "S43",
+      "criterion": "Recipient action not callable through management mode.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S43-04",
+      "screen_id": "S43",
+      "criterion": "After delegation decision, read server state rather than infer recipient change.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S44-01",
+      "screen_id": "S44",
+      "criterion": "Member without policy grant cannot open or mutate policy.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S44-02",
+      "screen_id": "S44",
+      "criterion": "Hold prevents purge even if preview was generated before hold.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S44-03",
+      "screen_id": "S44",
+      "criterion": "Batch/retention confirmation operates on server-bound preview, not client count.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S44-04",
+      "screen_id": "S44",
+      "criterion": "Queued evidence integrity remains pending; report unknown distinct from pass.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S44-05",
+      "screen_id": "S44",
+      "criterion": "P3 archive disabled by default and no callback button.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S45-01",
+      "screen_id": "S45",
+      "criterion": "Unknown component rendered gray/text unknown not green.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S45-02",
+      "screen_id": "S45",
+      "criterion": "Public screen never exposes publishing controls.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S45-03",
+      "screen_id": "S45",
+      "criterion": "Unavailable response cannot show stale all-up without explicit stale warning.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S60-01",
+      "screen_id": "S60",
+      "criterion": "Candidate cannot become accepted merely after AI completion.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S60-02",
+      "screen_id": "S60",
+      "criterion": "Changing source version requires current context; stale review rejected.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S60-03",
+      "screen_id": "S60",
+      "criterion": "Unauthorized batch or candidate read exposes no document/citation content.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S61-01",
+      "screen_id": "S61",
+      "criterion": "Proposal is visually distinct from original text.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S61-02",
+      "screen_id": "S61",
+      "criterion": "Dismiss does not alter PDF; source remains unchanged.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S61-03",
+      "screen_id": "S61",
+      "criterion": "Signed revision never displays apply-to-document control.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S62-01",
+      "screen_id": "S62",
+      "criterion": "Imported agreement shows external provenance, not valid signature by default.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S62-02",
+      "screen_id": "S62",
+      "criterion": "Set preview cannot expose denied agreement data.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S62-03",
+      "screen_id": "S62",
+      "criterion": "Unauthorized relations/grants cannot be inferred from hidden item names.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S63-01",
+      "screen_id": "S63",
+      "criterion": "Candidate date never presented as confirmed calendar event.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S63-02",
+      "screen_id": "S63",
+      "criterion": "Worksheet failed cell can be retried independently only where permitted.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S63-03",
+      "screen_id": "S63",
+      "criterion": "A revoked viewer cannot download prior export through stale link.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S64-01",
+      "screen_id": "S64",
+      "criterion": "Requester sees only requests within scope.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S64-02",
+      "screen_id": "S64",
+      "criterion": "Approver action binds exact revision; stale approval rejected and latest status shown.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S64-03",
+      "screen_id": "S64",
+      "criterion": "Finalize/envelope creation never sends or signs document.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S65-01",
+      "screen_id": "S65",
+      "criterion": "Approver viewing v2 cannot approve v3 by stale control.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S65-02",
+      "screen_id": "S65",
+      "criterion": "AI redline/handoff suggestion never mutates negotiation or creates external communication.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S65-03",
+      "screen_id": "S65",
+      "criterion": "Only finalized eligible request can create draft; no auto-send.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S66-01",
+      "screen_id": "S66",
+      "criterion": "Publishing a playbook does not mutate an existing analysis reference.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S66-02",
+      "screen_id": "S66",
+      "criterion": "Unauthorized curator cannot create/publish.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S66-03",
+      "screen_id": "S66",
+      "criterion": "Missing clause list API leads to explicit unavailable region, not invented data.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S67-01",
+      "screen_id": "S67",
+      "criterion": "AI proposal remains preview until explicit version/publish.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S67-02",
+      "screen_id": "S67",
+      "criterion": "Invalid or unpublished schema cannot generate instance.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S67-03",
+      "screen_id": "S67",
+      "criterion": "Creator cannot see submissions without proper grant.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S68-01",
+      "screen_id": "S68",
+      "criterion": "Invite exchange removes token from persistent route.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S68-02",
+      "screen_id": "S68",
+      "criterion": "Filler cannot call mapping/draft feature via UI; backend denies if attempted.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S68-03",
+      "screen_id": "S68",
+      "criterion": "Submitting does not create signed artifact or account; status receipt truthful.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S69-01",
+      "screen_id": "S69",
+      "criterion": "Generation with wrong/denied template rejected.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S69-02",
+      "screen_id": "S69",
+      "criterion": "Completed job exposes draft artifact only if actual returned ID and viewer permission.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S69-03",
+      "screen_id": "S69",
+      "criterion": "No sign or send controls in generation action.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S70-01",
+      "screen_id": "S70",
+      "criterion": "Simulation returns issue state without creating real workflow instance.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S70-02",
+      "screen_id": "S70",
+      "criterion": "Editing after simulation invalidates publish preview.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S70-03",
+      "screen_id": "S70",
+      "criterion": "No arbitrary tools or signing node available.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S71-01",
+      "screen_id": "S71",
+      "criterion": "Unknown/failed run not marked successful.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S71-02",
+      "screen_id": "S71",
+      "criterion": "Terminal instance command disabled and server denies invalid transition.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S71-03",
+      "screen_id": "S71",
+      "criterion": "Analytics labels only returned fields and applicable scope.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S72-01",
+      "screen_id": "S72",
+      "criterion": "Unverified config cannot activate.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S72-02",
+      "screen_id": "S72",
+      "criterion": "Revoked client cannot access resources and stale UI clears; no secret leakage.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S72-03",
+      "screen_id": "S72",
+      "criterion": "No provider callback or external machine manifest operation available as user browser action.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S73-01",
+      "screen_id": "S73",
+      "criterion": "Agent output remains proposal until human review; no mutation during run.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S73-02",
+      "screen_id": "S73",
+      "criterion": "Human review receipt is not signing authorization or automatic execution.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "UIAC-S73-03",
+      "screen_id": "S73",
+      "criterion": "Revoked resource prevents proposal review and hides cached data.",
+      "result": "NOT_RUN"
+    }
+  ]
+}

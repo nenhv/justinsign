@@ -1,0 +1,23 @@
+{
+  "name": "trustsign",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev:api": "npm run dev -w @trustsign/api",
+    "setup:registration": "node apps/api/scripts/setup-registration.mjs",
+    "dev:web": "npm run dev -w @trustsign/web",
+    "dev:web:https": "npm run dev -w @trustsign/web -- --mode https",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "npm run lint --workspaces",
+    "db:migrate": "npm run db:migrate -w @trustsign/api",
+    "db:rollback": "npm run db:rollback -w @trustsign/api",
+    "test:p01a": "npm run test:p01a -w @trustsign/api"
+  }
+}

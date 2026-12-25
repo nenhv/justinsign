@@ -1,0 +1,410 @@
+{
+  "name": "TrustSign",
+  "version": "D04-user-reference-2.0",
+  "status": "USER_REFERENCE_ADOPTED_NOT_RENDERED",
+  "palette": {
+    "primary": "#260559",
+    "onPrimary": "#FFFFFF",
+    "primaryContainer": "#EDE8F7",
+    "onPrimaryContainer": "#260559",
+    "secondary": "#4A14D4",
+    "onSecondary": "#FFFFFF",
+    "secondaryContainer": "#EFEAFF",
+    "onSecondaryContainer": "#2B009E",
+    "tertiary": "#0053DB",
+    "onTertiary": "#FFFFFF",
+    "tertiaryContainer": "#EEF0FF",
+    "onTertiaryContainer": "#002A78",
+    "amberAction": "#FFC82C",
+    "onAmberAction": "#1E1B2E",
+    "stampRed": "#E03E2D",
+    "successContainer": "#D1FAE5",
+    "onSuccessContainer": "#065F46",
+    "error": "#BA1A1A",
+    "onError": "#FFFFFF",
+    "background": "#F4F4F6",
+    "onBackground": "#1E1B2E",
+    "surface": "#FFFFFF",
+    "surfaceSubtle": "#F7F7F9",
+    "surfacePanel": "#E4E5EC",
+    "surfaceContainer": "#ECECF1",
+    "onSurface": "#1E1B2E",
+    "onSurfaceVariant": "#5B586B",
+    "outline": "#8C899C",
+    "outlineVariant": "#D9DBE4",
+    "overlay": "rgba(24,15,51,0.48)",
+    "primaryHover": "#4A14D4",
+    "primaryForeground": "#FFFFFF",
+    "primarySubtle": "#EDE8F7",
+    "focus": "#4A14D4",
+    "focusOnPrimary": "#FFFFFF",
+    "text": "#1E1B2E",
+    "mutedText": "#5B586B",
+    "border": "#D9DBE4",
+    "controlBorder": "#8C899C",
+    "controlBorderOnPanel": "#5B586B",
+    "success": "#065F46",
+    "successSurface": "#D1FAE5",
+    "warning": "#1E1B2E",
+    "warningSurface": "#FFC82C",
+    "errorSurface": "#FFFFFF",
+    "info": "#002A78",
+    "infoSurface": "#EEF0FF",
+    "unknown": "#5B586B",
+    "unknownSurface": "#ECECF1",
+    "aiAccent": "#4A14D4",
+    "aiSurface": "#EFEAFF",
+    "disabledSurface": "#E4E5EC",
+    "disabledText": "#5B586B"
+  },
+  "fontFamily": {
+    "headline": [
+      "Red Hat Text",
+      "Be Vietnam Pro",
+      "Inter",
+      "system-ui",
+      "Segoe UI",
+      "sans-serif"
+    ],
+    "ui": [
+      "Instrument Sans",
+      "Be Vietnam Pro",
+      "Inter",
+      "system-ui",
+      "Segoe UI",
+      "sans-serif"
+    ],
+    "mono": [
+      "Source Code Pro",
+      "ui-monospace",
+      "SFMono-Regular",
+      "Consolas",
+      "monospace"
+    ]
+  },
+  "typography": {
+    "display-lg": {
+      "fontRole": "headline",
+      "size": 36,
+      "lineHeight": 44,
+      "weight": 600,
+      "letterSpacing": -0.5
+    },
+    "display-lg-mobile": {
+      "fontRole": "headline",
+      "size": 28,
+      "lineHeight": 36,
+      "weight": 600,
+      "letterSpacing": -0.25
+    },
+    "headline-lg": {
+      "fontRole": "headline",
+      "size": 28,
+      "lineHeight": 36,
+      "weight": 600,
+      "letterSpacing": -0.25
+    },
+    "headline-md": {
+      "fontRole": "headline",
+      "size": 22,
+      "lineHeight": 28,
+      "weight": 600,
+      "letterSpacing": -0.15
+    },
+    "title-lg": {
+      "fontRole": "ui",
+      "size": 18,
+      "lineHeight": 24,
+      "weight": 600,
+      "letterSpacing": 0
+    },
+    "title-md": {
+      "fontRole": "ui",
+      "size": 16,
+      "lineHeight": 22,
+      "weight": 600,
+      "letterSpacing": 0
+    },
+    "body-lg": {
+      "fontRole": "ui",
+      "size": 15,
+      "lineHeight": 22,
+      "weight": 400,
+      "letterSpacing": 0
+    },
+    "body-md": {
+      "fontRole": "ui",
+      "size": 14,
+      "lineHeight": 20,
+      "weight": 400,
+      "letterSpacing": 0
+    },
+    "body-sm": {
+      "fontRole": "ui",
+      "size": 12,
+      "lineHeight": 18,
+      "weight": 400,
+      "letterSpacing": 0
+    },
+    "label-lg": {
+      "fontRole": "ui",
+      "size": 14,
+      "lineHeight": 20,
+      "weight": 600,
+      "letterSpacing": 0.1
+    },
+    "label-md": {
+      "fontRole": "ui",
+      "size": 13,
+      "lineHeight": 18,
+      "weight": 600,
+      "letterSpacing": 0.1
+    },
+    "label-sm": {
+      "fontRole": "ui",
+      "size": 12,
+      "lineHeight": 16,
+      "weight": 600,
+      "letterSpacing": 0.4
+    },
+    "mono-md": {
+      "fontRole": "mono",
+      "size": 13,
+      "lineHeight": 20,
+      "weight": 400,
+      "letterSpacing": 0
+    },
+    "admin-header": {
+      "fontRole": "headline",
+      "size": 24,
+      "lineHeight": 32,
+      "weight": 600,
+      "letterSpacing": 0
+    },
+    "touch-form": {
+      "fontRole": "ui",
+      "size": 16,
+      "lineHeight": 24,
+      "weight": 400,
+      "letterSpacing": 0
+    },
+    "caption": {
+      "fontRole": "ui",
+      "size": 12,
+      "lineHeight": 18,
+      "weight": 400,
+      "letterSpacing": 0
+    },
+    "body": {
+      "fontRole": "ui",
+      "size": 14,
+      "lineHeight": 20,
+      "weight": 400,
+      "letterSpacing": 0
+    },
+    "form": {
+      "fontRole": "ui",
+      "size": 16,
+      "lineHeight": 24,
+      "weight": 400,
+      "letterSpacing": 0
+    },
+    "label": {
+      "fontRole": "ui",
+      "size": 14,
+      "lineHeight": 20,
+      "weight": 600,
+      "letterSpacing": 0.1
+    },
+    "titleSmall": {
+      "fontRole": "ui",
+      "size": 16,
+      "lineHeight": 22,
+      "weight": 600,
+      "letterSpacing": 0
+    },
+    "title": {
+      "fontRole": "ui",
+      "size": 18,
+      "lineHeight": 24,
+      "weight": 600,
+      "letterSpacing": 0
+    },
+    "pageTitle": {
+      "fontRole": "headline",
+      "size": 28,
+      "lineHeight": 36,
+      "weight": 600,
+      "letterSpacing": -0.25
+    },
+    "display": {
+      "fontRole": "headline",
+      "size": 36,
+      "lineHeight": 44,
+      "weight": 600,
+      "letterSpacing": -0.5
+    },
+    "mono": {
+      "fontRole": "mono",
+      "size": 13,
+      "lineHeight": 20,
+      "weight": 400,
+      "letterSpacing": 0
+    }
+  },
+  "spacingPx": {
+    "0": 0,
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "8": 32,
+    "10": 40,
+    "12": 48,
+    "16": 64
+  },
+  "radiusPx": {
+    "sm": 4,
+    "default": 6,
+    "md": 8,
+    "lg": 12,
+    "xl": 16,
+    "full": 9999,
+    "small": 4,
+    "medium": 8,
+    "large": 12,
+    "pill": 9999
+  },
+  "shadow": {
+    "none": "none",
+    "floating": "0 12px 32px rgba(24,15,51,0.12)"
+  },
+  "breakpointsPx": {
+    "sm": 640,
+    "md": 768,
+    "lg": 1024,
+    "xl": 1280,
+    "2xl": 1536
+  },
+  "layoutPx": {
+    "sidebar": 248,
+    "sidebarCollapsed": 64,
+    "topbar": 64,
+    "mainMax": 1280,
+    "editorLeft": 240,
+    "editorRight": 320,
+    "aiPanel": 360,
+    "aiPanelWide": 400,
+    "minimumTouchTarget": 44,
+    "inputHeight": 40,
+    "tableRow": 48,
+    "focusWidth": 2,
+    "focusOffset": 2,
+    "signingInstructionBar": 56,
+    "adminMax": 1280,
+    "onboardingModalMinPreferredWidth": 720,
+    "onboardingModalMaxWidth": 860,
+    "compactInputHeight": 36,
+    "desktopFormInputMin": 40,
+    "mobileInputHeight": 44,
+    "adminColumnGap": 32,
+    "adminCardPadding": 24
+  },
+  "grid": {
+    "desktop": 12,
+    "tablet": 8,
+    "mobile": 4,
+    "gapDesktop": 24,
+    "gapMobile": 16,
+    "adminLeftSpan": 7,
+    "adminRightSpan": 5,
+    "gapAdminDesktop": 32
+  },
+  "motionMs": {
+    "instant": 0,
+    "stateChange": 120,
+    "surfaceEnter": 220,
+    "surfaceExit": 150,
+    "reducedMotion": 0
+  },
+  "theme": {
+    "default": "light",
+    "dark": "deferred_requires_own_contrast_and_pdf_canvas_review"
+  },
+  "implementation": {
+    "stack": "React TypeScript Tailwind CSS shadcn/ui Lucide Icons",
+    "cssVariableNames": "semantic kebab-case names; palette/typography aliases derived from canonical values",
+    "rendered": false,
+    "accessibilityTarget": "WCAG 2.2 AA (not conformance claim)"
+  },
+  "source": {
+    "designAuthority": "DESIGN.md",
+    "userReferences": [
+      "DocuSign Agreement Cloud UI style (204 lines)",
+      "AdminView React/Tailwind pattern (434 lines)"
+    ],
+    "scope": "visual language only; not source/API/roadmap/approval of every rendered screen"
+  },
+  "paletteAliases": {
+    "primaryHover": "secondary",
+    "primaryForeground": "onPrimary",
+    "primarySubtle": "primaryContainer",
+    "focus": "secondary",
+    "focusOnPrimary": "onPrimary",
+    "text": "onSurface",
+    "mutedText": "onSurfaceVariant",
+    "border": "outlineVariant",
+    "controlBorder": "outline",
+    "controlBorderOnPanel": "onSurfaceVariant",
+    "success": "onSuccessContainer",
+    "successSurface": "successContainer",
+    "warning": "onAmberAction",
+    "warningSurface": "amberAction",
+    "errorSurface": "surface",
+    "info": "onTertiaryContainer",
+    "infoSurface": "tertiaryContainer",
+    "unknown": "onSurfaceVariant",
+    "unknownSurface": "surfaceContainer",
+    "aiAccent": "secondary",
+    "aiSurface": "secondaryContainer",
+    "disabledSurface": "surfacePanel",
+    "disabledText": "onSurfaceVariant"
+  },
+  "paletteRules": {
+    "outlineVariant": "decorative border only; not sole input/focus boundary",
+    "controlBorder": "3.40 on surface; on surfacePanel use controlBorderOnPanel",
+    "focus": "secondary on light surfaces; focusOnPrimary on indigo",
+    "stampRed": "decorative nonessential ink or large text; 4.29 on white, use error for required small red text",
+    "status": "text and icon; no false trust or signing/AI completion",
+    "amberAction": "limited highlighted action/attention, no plan tier or billing"
+  },
+  "typographyAliases": {
+    "caption": "body-sm",
+    "body": "body-md",
+    "form": "touch-form",
+    "label": "label-lg",
+    "titleSmall": "title-md",
+    "title": "title-lg",
+    "pageTitle": "headline-lg",
+    "display": "display-lg",
+    "mono": "mono-md"
+  },
+  "spacing": {
+    "gutter-xs": 4,
+    "gutter-sm": 8,
+    "gutter-md": 16,
+    "gutter-lg": 24,
+    "gutter-xl": 32,
+    "section": 48,
+    "page-margin": 32,
+    "page-margin-mobile": 16
+  },
+  "motionTiming": {
+    "stateChange": "ease-out",
+    "surfaceEnter": "cubic-bezier(0.2, 0, 0, 1)",
+    "surfaceExit": "cubic-bezier(0.3, 0, 1, 1)",
+    "delayMs": 0
+  }
+}

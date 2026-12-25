@@ -1,0 +1,5402 @@
+{
+  "artifact": "TrustSign catalog D01 v1.0+D02 proposed",
+  "user_approved_direction": [
+    "DEC-01",
+    "DEC-03",
+    "DEC-07",
+    "DEC-05 target"
+  ],
+  "features": [
+    {
+      "id": "F01-01",
+      "name": "Đăng ký và xác minh email bằng OTP",
+      "module": "M01",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "A",
+      "screens": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "flows": [
+        "WF-01"
+      ],
+      "rules": [
+        "BR-01",
+        "BR-02",
+        "BR-11"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "S01_PERSONAL_WORKSPACE_ATOMIC_SUPPORT_NOT_F03_01_FULL_FEATURE",
+      "dir": "features/F01-01_dang-ky-va-xac-minh-email-bang-otp",
+      "acceptance_ids": [
+        "AC-F01-01-01",
+        "AC-F01-01-02",
+        "AC-F01-01-03",
+        "AC-F01-01-04"
+      ],
+      "activation_slice": "S01"
+    },
+    {
+      "id": "F01-02",
+      "name": "Đăng nhập và MFA/TOTP",
+      "module": "M01",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "A",
+      "screens": [
+        "S03",
+        "S04",
+        "S09",
+        "S24"
+      ],
+      "flows": [
+        "WF-02",
+        "WF-09"
+      ],
+      "rules": [
+        "BR-02",
+        "BR-10"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F01-01",
+        "F01-04"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "S01_SESSIONS_INTERNAL_SUPPORT; SIGN_STEP_UP_AND_RECOVERY_DEFERRED",
+      "dir": "features/F01-02_dang-nhap-va-mfa-totp",
+      "acceptance_ids": [
+        "AC-F01-02-01",
+        "AC-F01-02-02",
+        "AC-F01-02-03",
+        "AC-F01-02-04"
+      ],
+      "activation_slice": "S01"
+    },
+    {
+      "id": "F01-03",
+      "name": "Khôi phục mật khẩu / quản lý credential",
+      "module": "M01",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S05",
+        "S09"
+      ],
+      "flows": [
+        "WF-02",
+        "WF-23"
+      ],
+      "rules": [
+        "BR-01",
+        "BR-02"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Recovery UI SHOULD; if reset/disable occurs, mandatory secure invalidation/no bypass.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F01-01",
+        "F01-02",
+        "F01-04"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F01-03_khoi-phuc-mat-khau-quan-ly-credential",
+      "acceptance_ids": [
+        "AC-F01-03-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F01-04",
+      "name": "Quản lý phiên đăng nhập và đăng xuất",
+      "module": "M01",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "A",
+      "screens": [
+        "S09"
+      ],
+      "flows": [
+        "WF-02",
+        "WF-23"
+      ],
+      "rules": [
+        "BR-02"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 backend logout, revoke/expiry/disable, controlled recovery invariants; full session list and admin UI P1. Hard F01-02 + account lifecycle; F01-03/F19-01 full UI soft.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F01-02",
+        "F01-03",
+        "F19-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "S01_SESSION_FOUNDATION",
+      "dir": "features/F01-04_quan-ly-phien-dang-nhap-va-dang-xuat",
+      "acceptance_ids": [
+        "AC-F01-04-01"
+      ],
+      "activation_slice": "S01"
+    },
+    {
+      "id": "F01-05",
+      "name": "Đăng nhập federated/SSO tổ chức",
+      "module": "M01",
+      "phase": "P3",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S03",
+        "S09",
+        "S37"
+      ],
+      "flows": [
+        "WF-02",
+        "WF-34"
+      ],
+      "rules": [
+        "BR-01",
+        "BR-02",
+        "BR-41"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P3 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F01-01",
+        "F01-02",
+        "F01-04",
+        "F03-03",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F01-05_dang-nhap-federated-sso-to-chuc",
+      "acceptance_ids": [
+        "AC-F01-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F02-01",
+      "name": "Hồ sơ cá nhân và ảnh đại diện",
+      "module": "M02",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S08"
+      ],
+      "flows": [
+        "WF-23"
+      ],
+      "rules": [
+        "BR-02",
+        "BR-11"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Hồ sơ/ảnh đại diện UI SHOULD; tên hiển thị tối thiểu lưu từ F01-01, avatar COULD.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F01-01",
+        "F01-04"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F02-01_ho-so-ca-nhan-va-anh-dai-dien",
+      "acceptance_ids": [
+        "AC-F02-01-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F02-02",
+      "name": "Thiết lập chữ ký hiển thị",
+      "module": "M02",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S08",
+        "S23"
+      ],
+      "flows": [
+        "WF-23",
+        "WF-09"
+      ],
+      "rules": [
+        "BR-12",
+        "BR-28"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F02-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F02-02_thiet-lap-chu-ky-hien-thi",
+      "acceptance_ids": [
+        "AC-F02-02-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F02-03",
+      "name": "Tùy chọn cá nhân và truy cập bảo mật",
+      "module": "M02",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S08",
+        "S09",
+        "S32"
+      ],
+      "flows": [
+        "WF-23",
+        "WF-26"
+      ],
+      "rules": [
+        "BR-02",
+        "BR-18"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F02-03_tuy-chon-ca-nhan-va-truy-cap-bao-mat",
+      "acceptance_ids": [
+        "AC-F02-03-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F02-04",
+      "name": "Sổ địa chỉ và nhóm liên hệ",
+      "module": "M02",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S36",
+        "S16"
+      ],
+      "flows": [
+        "WF-07",
+        "WF-23"
+      ],
+      "rules": [
+        "BR-02",
+        "BR-03",
+        "BR-12"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F02-01",
+        "F03-03",
+        "F06-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F02-04_so-dia-chi-va-nhom-lien-he",
+      "acceptance_ids": [
+        "AC-F02-04-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F03-01",
+      "name": "Workspace cá nhân, tạo tổ chức và chuyển ngữ cảnh",
+      "module": "M03",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "A",
+      "screens": [
+        "S06",
+        "S10"
+      ],
+      "flows": [
+        "WF-03",
+        "WF-28"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-04"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 personal workspace + org fixture, backend membership/tenant/ACL and last-admin; F03-03 admin membership/role UX P1.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F01-01",
+        "F03-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F03-01_workspace-ca-nhan-tao-to-chuc-va-chuyen-ngu-canh",
+      "acceptance_ids": [
+        "AC-F03-01-01"
+      ],
+      "activation_slice": "S02",
+      "support_slice": "S01_ONLY_PARTIAL_ENABLEMENT"
+    },
+    {
+      "id": "F03-02",
+      "name": "Mời và chấp nhận thành viên",
+      "module": "M03",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S10"
+      ],
+      "flows": [
+        "WF-03"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-04"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Invite quản thành viên tự phục vụ SHOULD; P0 có fixture membership và kiểm quyền backend.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F01-01",
+        "F01-02",
+        "F03-01",
+        "F03-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F03-02_moi-va-chap-nhan-thanh-vien",
+      "acceptance_ids": [
+        "AC-F03-02-01"
+      ],
+      "activation_slice": "S02"
+    },
+    {
+      "id": "F03-03",
+      "name": "Quản lý membership, RBAC và lifecycle",
+      "module": "M03",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S10"
+      ],
+      "flows": [
+        "WF-03",
+        "WF-28"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-04",
+        "BR-26"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Backend RBAC/membership lifecycle/last-admin invariant required P0; full role management and self-service membership P1.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F03-01",
+        "F03-02",
+        "F03-04"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F03-03_quan-ly-membership-rbac-va-lifecycle",
+      "acceptance_ids": [
+        "AC-F03-03-01"
+      ],
+      "activation_slice": "S02"
+    },
+    {
+      "id": "F03-04",
+      "name": "ACL tài liệu và kiểm soát quyền chia sẻ",
+      "module": "M03",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "A",
+      "screens": [
+        "S12"
+      ],
+      "flows": [
+        "WF-28",
+        "WF-05"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-25"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "ACL tối thiểu P0; UI grant chi tiết SHOULD, thống nhất owner permission với M05.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F03-04_acl-tai-lieu-va-kiem-soat-quyen-chia-se",
+      "acceptance_ids": [
+        "AC-F03-04-01"
+      ],
+      "activation_slice": "S03"
+    },
+    {
+      "id": "F03-05",
+      "name": "Nhóm người dùng, permission profile và phân quyền linh hoạt",
+      "module": "M03",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S10",
+        "S37"
+      ],
+      "flows": [
+        "WF-03",
+        "WF-34"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-04",
+        "BR-34",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F03-02",
+        "F03-03",
+        "F03-04",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F03-05_nhom-nguoi-dung-permission-profile-va-phan-quyen-linh-hoat",
+      "acceptance_ids": [
+        "AC-F03-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F03-06",
+      "name": "Shared access quản lý/gửi envelope thay owner (không ký thay)",
+      "module": "M03",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S37",
+        "S14",
+        "S19"
+      ],
+      "flows": [
+        "WF-34",
+        "WF-07"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-04",
+        "BR-34",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F03-04",
+        "F06-01",
+        "F06-04",
+        "F09-03",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F03-06_shared-access-quan-ly-gui-envelope-thay-owner-khong-ky-thay",
+      "acceptance_ids": [
+        "AC-F03-06-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F03-07",
+      "name": "Chuyển chủ sở hữu/quản lý hồ sơ sau ký",
+      "module": "M03",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S37",
+        "S12",
+        "S19"
+      ],
+      "flows": [
+        "WF-34",
+        "WF-35"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-04",
+        "BR-34",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F03-04",
+        "F05-05",
+        "F09-04",
+        "F14-01",
+        "F14-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F03-07_chuyen-chu-so-huu-quan-ly-ho-so-sau-ky",
+      "acceptance_ids": [
+        "AC-F03-07-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F03-08",
+      "name": "Branding workspace và hồ sơ gửi/ký",
+      "module": "M03",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S37",
+        "S18",
+        "S23"
+      ],
+      "flows": [
+        "WF-34",
+        "WF-07"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-04",
+        "BR-34",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F03-03",
+        "F06-03",
+        "F18-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F03-08_branding-workspace-va-ho-so-gui-ky",
+      "acceptance_ids": [
+        "AC-F03-08-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F04-01",
+      "name": "Tổng quan công việc ký theo workspace và hộp thư ký",
+      "module": "M04",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S06",
+        "S07",
+        "S14"
+      ],
+      "flows": [
+        "WF-28",
+        "WF-10"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-08",
+        "BR-14"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Dashboard tổng hợp SHOULD; inbox/ trạng thái công việc cơ bản đã có ở F06-05 và F10-04.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F03-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F04-01_tong-quan-cong-viec-ky-theo-workspace-va-hop-thu-ky",
+      "acceptance_ids": [
+        "AC-F04-01-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F04-02",
+      "name": "Hoạt động gần đây và thao tác nhanh",
+      "module": "M04",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S06"
+      ],
+      "flows": [
+        "WF-28"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-17"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F03-04"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F04-02_hoat-dong-gan-day-va-thao-tac-nhanh",
+      "acceptance_ids": [
+        "AC-F04-02-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F04-03",
+      "name": "Báo cáo vận hành ký và xuất dữ liệu",
+      "module": "M04",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S40",
+        "S06",
+        "S14"
+      ],
+      "flows": [
+        "WF-35"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F04-01",
+        "F06-05",
+        "F09-04",
+        "F14-01",
+        "F18-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F04-03_bao-cao-van-hanh-ky-va-xuat-du-lieu",
+      "acceptance_ids": [
+        "AC-F04-03-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F05-01",
+      "name": "Tải lên PDF và tạo DocumentVersion đầu tiên",
+      "module": "M05",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "B",
+      "screens": [
+        "S11",
+        "S15"
+      ],
+      "flows": [
+        "WF-05",
+        "WF-06"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-05"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F05-01_tai-len-pdf-va-tao-documentversion-dau-tien",
+      "acceptance_ids": [
+        "AC-F05-01-01"
+      ],
+      "activation_slice": "S03"
+    },
+    {
+      "id": "F05-02",
+      "name": "Danh sách, tìm kiếm và tổ chức tài liệu",
+      "module": "M05",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "B",
+      "screens": [
+        "S11"
+      ],
+      "flows": [
+        "WF-05",
+        "WF-28"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-25"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "List, metadata/search cơ bản; folder/tag SHOULD.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F05-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F05-02_danh-sach-tim-kiem-va-to-chuc-tai-lieu",
+      "acceptance_ids": [
+        "AC-F05-02-01"
+      ],
+      "activation_slice": "S03"
+    },
+    {
+      "id": "F05-03",
+      "name": "Xem trước và tải xuống phiên bản cụ thể",
+      "module": "M05",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "B",
+      "screens": [
+        "S12"
+      ],
+      "flows": [
+        "WF-05",
+        "WF-28"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-05"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F05-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F05-03_xem-truoc-va-tai-xuong-phien-ban-cu-the",
+      "acceptance_ids": [
+        "AC-F05-03-01"
+      ],
+      "activation_slice": "S03"
+    },
+    {
+      "id": "F05-04",
+      "name": "Thêm phiên bản và lịch sử thay đổi",
+      "module": "M05",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "B",
+      "screens": [
+        "S12"
+      ],
+      "flows": [
+        "WF-05",
+        "WF-19"
+      ],
+      "rules": [
+        "BR-05",
+        "BR-06"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F05-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F05-04_them-phien-ban-va-lich-su-thay-doi",
+      "acceptance_ids": [
+        "AC-F05-04-01"
+      ],
+      "activation_slice": "S03"
+    },
+    {
+      "id": "F05-05",
+      "name": "Chia sẻ nội bộ, quyền truy cập và lưu trữ",
+      "module": "M05",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S11",
+        "S12"
+      ],
+      "flows": [
+        "WF-28"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-25"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Backend ACL core P0 via F03-04; archive/restore and advanced grant management P1/P2.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F05-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F05-05_chia-se-noi-bo-quyen-truy-cap-va-luu-tru",
+      "acceptance_ids": [
+        "AC-F05-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F05-06",
+      "name": "Import nhiều định dạng và chuyển sang PDF",
+      "module": "M05",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S11",
+        "S15",
+        "S12"
+      ],
+      "flows": [
+        "WF-29"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-05",
+        "BR-25",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F05-01",
+        "F05-03",
+        "F05-04",
+        "F06-01",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F05-06_import-nhieu-dinh-dang-va-chuyen-sang-pdf",
+      "acceptance_ids": [
+        "AC-F05-06-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F05-07",
+      "name": "Import tài liệu từ kho ngoài có quyền",
+      "module": "M05",
+      "phase": "P3",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S11",
+        "S15"
+      ],
+      "flows": [
+        "WF-29",
+        "WF-36"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-05",
+        "BR-25",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P3 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F05-01",
+        "F05-06",
+        "F03-04",
+        "F06-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F05-07_import-tai-lieu-tu-kho-ngoai-co-quyen",
+      "acceptance_ids": [
+        "AC-F05-07-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F05-08",
+      "name": "Thùng rác logic, khôi phục và chính sách ẩn",
+      "module": "M05",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S11",
+        "S14",
+        "S44"
+      ],
+      "flows": [
+        "WF-35"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-05",
+        "BR-25",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F05-05",
+        "F06-05",
+        "F09-03",
+        "F14-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F05-08_thung-rac-logic-khoi-phuc-va-chinh-sach-an",
+      "acceptance_ids": [
+        "AC-F05-08-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F05-09",
+      "name": "Watermark bản nháp và xem kiểm soát",
+      "module": "M05",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S12",
+        "S17",
+        "S18",
+        "S23"
+      ],
+      "flows": [
+        "WF-06",
+        "WF-09"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-05",
+        "BR-25",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F05-03",
+        "F06-04",
+        "F09-04",
+        "F12-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F05-09_watermark-ban-nhap-va-xem-kiem-soat",
+      "acceptance_ids": [
+        "AC-F05-09-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F06-01",
+      "name": "Khởi tạo nháp, chọn tài liệu và thứ tự hiển thị",
+      "module": "M06",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "C",
+      "screens": [
+        "S15"
+      ],
+      "flows": [
+        "WF-06"
+      ],
+      "rules": [
+        "BR-05",
+        "BR-06"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 one immutable PDF snapshot, P1 multi-document envelope with per-item revision/ACL and explicit assignment.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F05-01",
+        "F05-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F06-01_khoi-tao-nhap-chon-tai-lieu-va-thu-tu-hien-thi",
+      "acceptance_ids": [
+        "AC-F06-01-01"
+      ],
+      "activation_slice": "S04"
+    },
+    {
+      "id": "F06-02",
+      "name": "Người nhận, vai trò, tài liệu và signing order",
+      "module": "M06",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "C",
+      "screens": [
+        "S16"
+      ],
+      "flows": [
+        "WF-07",
+        "WF-08",
+        "WF-10",
+        "WF-11"
+      ],
+      "rules": [
+        "BR-06",
+        "BR-07",
+        "BR-08"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 two signers sequential; P1 multiple docs, viewer/CC/approver simple, P2 complex assignment/conditional routing/groups.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F06-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F06-02_nguoi-nhan-vai-tro-tai-lieu-va-signing-order",
+      "acceptance_ids": [
+        "AC-F06-02-01"
+      ],
+      "activation_slice": "S04"
+    },
+    {
+      "id": "F06-03",
+      "name": "Cấu hình yêu cầu ký và lưu nháp",
+      "module": "M06",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S15",
+        "S16",
+        "S18"
+      ],
+      "flows": [
+        "WF-06",
+        "WF-07"
+      ],
+      "rules": [
+        "BR-06"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Advanced settings/email P1, hard draft persistence belongs F06-01/F07-04; expiry/send defaults F06-04/F09-03.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F06-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F06-03_cau-hinh-yeu-cau-ky-va-luu-nhap",
+      "acceptance_ids": [
+        "AC-F06-03-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F06-04",
+      "name": "Preflight, khóa snapshot và gửi yêu cầu",
+      "module": "M06",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "C",
+      "screens": [
+        "S18"
+      ],
+      "flows": [
+        "WF-07"
+      ],
+      "rules": [
+        "BR-06",
+        "BR-07",
+        "BR-18"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F06-01",
+        "F07-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F06-04_preflight-khoa-snapshot-va-gui-yeu-cau",
+      "acceptance_ids": [
+        "AC-F06-04-01"
+      ],
+      "activation_slice": "S04"
+    },
+    {
+      "id": "F06-05",
+      "name": "Danh sách và chi tiết envelope",
+      "module": "M06",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "C",
+      "screens": [
+        "S14",
+        "S19"
+      ],
+      "flows": [
+        "WF-06",
+        "WF-16",
+        "WF-28"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-14"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F06-04"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F06-05_danh-sach-va-chi-tiet-envelope",
+      "acceptance_ids": [
+        "AC-F06-05-01"
+      ],
+      "activation_slice": "S04"
+    },
+    {
+      "id": "F06-06",
+      "name": "Bulk send và quản lý batch",
+      "module": "M06",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S38",
+        "S14",
+        "S19"
+      ],
+      "flows": [
+        "WF-31"
+      ],
+      "rules": [
+        "BR-06",
+        "BR-07",
+        "BR-29",
+        "BR-30",
+        "BR-32"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F08-03",
+        "F06-04",
+        "F06-05",
+        "F09-03",
+        "F18-01",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F06-06_bulk-send-va-quan-ly-batch",
+      "acceptance_ids": [
+        "AC-F06-06-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F06-07",
+      "name": "Metadata nghiệp vụ cấu hình trên envelope",
+      "module": "M06",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S18",
+        "S19",
+        "S40",
+        "S37"
+      ],
+      "flows": [
+        "WF-07",
+        "WF-35"
+      ],
+      "rules": [
+        "BR-06",
+        "BR-07",
+        "BR-29",
+        "BR-30",
+        "BR-32"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F06-03",
+        "F06-04",
+        "F06-05",
+        "F04-03",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F06-07_metadata-nghiep-vu-cau-hinh-tren-envelope",
+      "acceptance_ids": [
+        "AC-F06-07-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F06-08",
+      "name": "Correct/reissue hồ sơ đang gửi theo revision an toàn",
+      "module": "M06",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S39",
+        "S19",
+        "S18"
+      ],
+      "flows": [
+        "WF-32"
+      ],
+      "rules": [
+        "BR-06",
+        "BR-07",
+        "BR-29",
+        "BR-30",
+        "BR-32"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F06-04",
+        "F06-05",
+        "F09-03",
+        "F12-01",
+        "F12-03",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F06-08_correct-reissue-ho-so-dang-gui-theo-revision-an-toan",
+      "acceptance_ids": [
+        "AC-F06-08-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F06-09",
+      "name": "Tài liệu bổ sung, per-document visibility và acknowledgement",
+      "module": "M06",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S15",
+        "S16",
+        "S18",
+        "S23"
+      ],
+      "flows": [
+        "WF-07",
+        "WF-09"
+      ],
+      "rules": [
+        "BR-06",
+        "BR-07",
+        "BR-29",
+        "BR-30",
+        "BR-32"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F06-01",
+        "F06-02",
+        "F06-04",
+        "F10-02",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F06-09_tai-lieu-bo-sung-per-document-visibility-va-acknowledgement",
+      "acceptance_ids": [
+        "AC-F06-09-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F06-10",
+      "name": "Khóa chỉnh sửa và kiểm soát cộng tác",
+      "module": "M06",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S15",
+        "S17",
+        "S19",
+        "S39"
+      ],
+      "flows": [
+        "WF-07",
+        "WF-32"
+      ],
+      "rules": [
+        "BR-06",
+        "BR-07",
+        "BR-29",
+        "BR-30",
+        "BR-32"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F06-01",
+        "F06-04",
+        "F07-04",
+        "F06-08",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F06-10_khoa-chinh-sua-va-kiem-soat-cong-tac",
+      "acceptance_ids": [
+        "AC-F06-10-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F07-01",
+      "name": "PDF Canvas, điều hướng và chọn recipient/item",
+      "module": "M07",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "C",
+      "screens": [
+        "S17"
+      ],
+      "flows": [
+        "WF-07"
+      ],
+      "rules": [
+        "BR-06",
+        "BR-07"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F06-01",
+        "F05-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F07-01_pdf-canvas-dieu-huong-va-chon-recipient-item",
+      "acceptance_ids": [
+        "AC-F07-01-01"
+      ],
+      "activation_slice": "S04"
+    },
+    {
+      "id": "F07-02",
+      "name": "Đặt và gán trường ký/nhập liệu",
+      "module": "M07",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "C",
+      "screens": [
+        "S17",
+        "S21"
+      ],
+      "flows": [
+        "WF-07",
+        "WF-24"
+      ],
+      "rules": [
+        "BR-07",
+        "BR-12"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Tối thiểu field signature và text; date/checkbox nếu kịp sau core.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F07-01",
+        "F06-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F07-02_dat-va-gan-truong-ky-nhap-lieu",
+      "acceptance_ids": [
+        "AC-F07-02-01"
+      ],
+      "activation_slice": "S04"
+    },
+    {
+      "id": "F07-03",
+      "name": "Field properties, required và constraints",
+      "module": "M07",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "C",
+      "screens": [
+        "S17"
+      ],
+      "flows": [
+        "WF-07"
+      ],
+      "rules": [
+        "BR-07"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Required và geometry/type validation P0; nâng cao constraint SHOULD.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F07-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F07-03_field-properties-required-va-constraints",
+      "acceptance_ids": [
+        "AC-F07-03-01"
+      ],
+      "activation_slice": "S04"
+    },
+    {
+      "id": "F07-04",
+      "name": "Lưu nháp và preview trước gửi",
+      "module": "M07",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "C",
+      "screens": [
+        "S17",
+        "S18"
+      ],
+      "flows": [
+        "WF-07"
+      ],
+      "rules": [
+        "BR-06",
+        "BR-07"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 manual save + draft revision validation; F06-01 is hard; F06-03 advanced send config soft. Autosave and undo advanced P1.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F06-03",
+        "F07-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F07-04_luu-nhap-va-preview-truoc-gui",
+      "acceptance_ids": [
+        "AC-F07-04-01"
+      ],
+      "activation_slice": "S04"
+    },
+    {
+      "id": "F07-05",
+      "name": "Thư viện trường eSign và nhập liệu mở rộng",
+      "module": "M07",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S17",
+        "S21",
+        "S23"
+      ],
+      "flows": [
+        "WF-07",
+        "WF-09"
+      ],
+      "rules": [
+        "BR-07",
+        "BR-12",
+        "BR-31",
+        "BR-33"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F07-02",
+        "F07-03",
+        "F10-02",
+        "F10-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F07-05_thu-vien-truong-esign-va-nhap-lieu-mo-rong",
+      "acceptance_ids": [
+        "AC-F07-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F07-06",
+      "name": "Trường prefill/read-only, custom field library",
+      "module": "M07",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S17",
+        "S21",
+        "S42"
+      ],
+      "flows": [
+        "WF-07",
+        "WF-24"
+      ],
+      "rules": [
+        "BR-07",
+        "BR-12",
+        "BR-31",
+        "BR-33"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F07-02",
+        "F07-03",
+        "F07-05",
+        "F08-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F07-06_truong-prefill-read-only-custom-field-library",
+      "acceptance_ids": [
+        "AC-F07-06-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F07-07",
+      "name": "Vị trí anchor tự động theo văn bản",
+      "module": "M07",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S17",
+        "S42",
+        "S21"
+      ],
+      "flows": [
+        "WF-07",
+        "WF-24"
+      ],
+      "rules": [
+        "BR-07",
+        "BR-12",
+        "BR-31",
+        "BR-33"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F05-03",
+        "F07-02",
+        "F07-04",
+        "F15-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F07-07_vi-tri-anchor-tu-dong-theo-van-ban",
+      "acceptance_ids": [
+        "AC-F07-07-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F07-08",
+      "name": "Phát hiện trường AcroForm và đề xuất chuyển đổi",
+      "module": "M07",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S17",
+        "S42"
+      ],
+      "flows": [
+        "WF-29",
+        "WF-07"
+      ],
+      "rules": [
+        "BR-07",
+        "BR-12",
+        "BR-31",
+        "BR-33"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F05-01",
+        "F05-06",
+        "F07-02",
+        "F07-05"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F07-08_phat-hien-truong-acroform-va-de-xuat-chuyen-doi",
+      "acceptance_ids": [
+        "AC-F07-08-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F07-09",
+      "name": "Conditional, calculated, linked field rules",
+      "module": "M07",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S42",
+        "S17",
+        "S21",
+        "S23"
+      ],
+      "flows": [
+        "WF-07",
+        "WF-33",
+        "WF-09"
+      ],
+      "rules": [
+        "BR-07",
+        "BR-12",
+        "BR-31",
+        "BR-33"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F07-03",
+        "F07-05",
+        "F07-06",
+        "F10-02",
+        "F10-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F07-09_conditional-calculated-linked-field-rules",
+      "acceptance_ids": [
+        "AC-F07-09-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F07-10",
+      "name": "Field/document markup có kiểm soát và phê duyệt sửa",
+      "module": "M07",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S39",
+        "S17",
+        "S23"
+      ],
+      "flows": [
+        "WF-32",
+        "WF-09"
+      ],
+      "rules": [
+        "BR-07",
+        "BR-12",
+        "BR-31",
+        "BR-33"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F06-08",
+        "F07-03",
+        "F09-02",
+        "F10-03",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F07-10_field-document-markup-co-kiem-soat-va-phe-duyet-sua",
+      "acceptance_ids": [
+        "AC-F07-10-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F08-01",
+      "name": "Tạo mẫu, danh sách và quản lý metadata",
+      "module": "M08",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S20"
+      ],
+      "flows": [
+        "WF-24"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-24"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F05-01",
+        "F06-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F08-01_tao-mau-danh-sach-va-quan-ly-metadata",
+      "acceptance_ids": [
+        "AC-F08-01-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F08-02",
+      "name": "Thiết kế mẫu, role slots và xuất bản phiên bản",
+      "module": "M08",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S21"
+      ],
+      "flows": [
+        "WF-24"
+      ],
+      "rules": [
+        "BR-07",
+        "BR-24"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F08-01",
+        "F07-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F08-02_thiet-ke-mau-role-slots-va-xuat-ban-phien-ban",
+      "acceptance_ids": [
+        "AC-F08-02-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F08-03",
+      "name": "Dùng mẫu tạo envelope mới",
+      "module": "M08",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S20",
+        "S21",
+        "S15"
+      ],
+      "flows": [
+        "WF-24",
+        "WF-06"
+      ],
+      "rules": [
+        "BR-24",
+        "BR-06"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F08-01",
+        "F06-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F08-03_dung-mau-tao-envelope-moi",
+      "acceptance_ids": [
+        "AC-F08-03-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F08-04",
+      "name": "Archive, phục hồi và phạm vi sử dụng mẫu",
+      "module": "M08",
+      "phase": "P1",
+      "priority_original": "COULD",
+      "wave": null,
+      "screens": [
+        "S20"
+      ],
+      "flows": [
+        "WF-24"
+      ],
+      "rules": [
+        "BR-24",
+        "BR-25"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F08-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F08-04_archive-phuc-hoi-va-pham-vi-su-dung-mau",
+      "acceptance_ids": [
+        "AC-F08-04-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F08-05",
+      "name": "Ghép nhiều template và tài liệu thành nháp",
+      "module": "M08",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S41",
+        "S20",
+        "S15"
+      ],
+      "flows": [
+        "WF-30",
+        "WF-24"
+      ],
+      "rules": [
+        "BR-24",
+        "BR-33"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F08-02",
+        "F08-03",
+        "F06-01",
+        "F06-02",
+        "F07-04"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F08-05_ghep-nhieu-template-va-tai-lieu-thanh-nhap",
+      "acceptance_ids": [
+        "AC-F08-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F08-06",
+      "name": "Xuất bản mẫu dùng chung có quản lý version và constraints",
+      "module": "M08",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S20",
+        "S21",
+        "S41"
+      ],
+      "flows": [
+        "WF-24",
+        "WF-30"
+      ],
+      "rules": [
+        "BR-24",
+        "BR-33"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F08-01",
+        "F08-02",
+        "F08-03",
+        "F08-04",
+        "F03-05",
+        "F07-06"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F08-06_xuat-ban-mau-dung-chung-co-quan-ly-version-va-constraints",
+      "acceptance_ids": [
+        "AC-F08-06-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F09-01",
+      "name": "Điều phối thứ tự và song song",
+      "module": "M09",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "D",
+      "screens": [
+        "S07",
+        "S16",
+        "S19",
+        "S23"
+      ],
+      "flows": [
+        "WF-10",
+        "WF-11"
+      ],
+      "rules": [
+        "BR-08",
+        "BR-13",
+        "BR-14"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 sequential; P1/P2 parallel business groups, per-document append serialized, new auth for changed digest/revision.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F12-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F09-01_dieu-phoi-thu-tu-va-song-song",
+      "acceptance_ids": [
+        "AC-F09-01-01"
+      ],
+      "activation_slice": "S04"
+    },
+    {
+      "id": "F09-02",
+      "name": "Phê duyệt hoặc từ chối",
+      "module": "M09",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "D",
+      "screens": [
+        "S23",
+        "S19"
+      ],
+      "flows": [
+        "WF-08",
+        "WF-13"
+      ],
+      "rules": [
+        "BR-08",
+        "BR-15"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Decline P0; explicit approver role P1, approval never CMS/PAdES.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F09-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F09-02_phe-duyet-hoac-tu-choi",
+      "acceptance_ids": [
+        "AC-F09-02-01"
+      ],
+      "activation_slice": "S04"
+    },
+    {
+      "id": "F09-03",
+      "name": "Hủy, hết hạn yêu cầu",
+      "module": "M09",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "D",
+      "screens": [
+        "S19",
+        "S25"
+      ],
+      "flows": [
+        "WF-14",
+        "WF-15"
+      ],
+      "rules": [
+        "BR-15",
+        "BR-18"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 backend cancel/expiry blocking new actions, reconcile pending result; scheduler/reminder convenience P1.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F09-01",
+        "F12-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F09-03_huy-het-han-yeu-cau",
+      "acceptance_ids": [
+        "AC-F09-03-01"
+      ],
+      "activation_slice": "S04"
+    },
+    {
+      "id": "F09-04",
+      "name": "Hoàn thành và phân phối",
+      "module": "M09",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "F",
+      "screens": [
+        "S19",
+        "S25",
+        "S29"
+      ],
+      "flows": [
+        "WF-16"
+      ],
+      "rules": [
+        "BR-14",
+        "BR-17",
+        "BR-18"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F12-03",
+        "F14-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F09-04_hoan-thanh-va-phan-phoi",
+      "acceptance_ids": [
+        "AC-F09-04-01"
+      ],
+      "activation_slice": "S06"
+    },
+    {
+      "id": "F09-05",
+      "name": "Vai trò recipient mở rộng: CC, cần xem, điền/điều phối",
+      "module": "M09",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S16",
+        "S43",
+        "S19",
+        "S23"
+      ],
+      "flows": [
+        "WF-33",
+        "WF-08"
+      ],
+      "rules": [
+        "BR-08",
+        "BR-13",
+        "BR-15",
+        "BR-31",
+        "BR-34"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F06-02",
+        "F06-09",
+        "F09-01",
+        "F09-02",
+        "F10-01",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F09-05_vai-tro-recipient-mo-rong-cc-can-xem-dien-dieu-phoi",
+      "acceptance_ids": [
+        "AC-F09-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F09-06",
+      "name": "Điều kiện, lịch gửi, delay và pause/resume bước",
+      "module": "M09",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S43",
+        "S19",
+        "S35"
+      ],
+      "flows": [
+        "WF-33"
+      ],
+      "rules": [
+        "BR-08",
+        "BR-13",
+        "BR-15",
+        "BR-31",
+        "BR-34"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F09-01",
+        "F09-03",
+        "F06-02",
+        "F07-09",
+        "F12-03",
+        "F18-01",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F09-06_dieu-kien-lich-gui-delay-va-pause-resume-buoc",
+      "acceptance_ids": [
+        "AC-F09-06-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F09-07",
+      "name": "Nhóm người ký (any-one-of group)",
+      "module": "M09",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S43",
+        "S16",
+        "S19",
+        "S23"
+      ],
+      "flows": [
+        "WF-33"
+      ],
+      "rules": [
+        "BR-08",
+        "BR-13",
+        "BR-15",
+        "BR-31",
+        "BR-34"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F03-05",
+        "F06-02",
+        "F09-01",
+        "F10-01",
+        "F11-02",
+        "F12-03",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F09-07_nhom-nguoi-ky-any-one-of-group",
+      "acceptance_ids": [
+        "AC-F09-07-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F09-08",
+      "name": "Đổi người chịu trách nhiệm/delegated signer có bằng chứng",
+      "module": "M09",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S39",
+        "S43",
+        "S19",
+        "S23"
+      ],
+      "flows": [
+        "WF-32",
+        "WF-34"
+      ],
+      "rules": [
+        "BR-08",
+        "BR-13",
+        "BR-15",
+        "BR-31",
+        "BR-34"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F06-08",
+        "F09-01",
+        "F09-03",
+        "F10-01",
+        "F11-01",
+        "F12-01",
+        "F14-01",
+        "F18-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F09-08_doi-nguoi-chiu-trach-nhiem-delegated-signer-co-bang-chung",
+      "acceptance_ids": [
+        "AC-F09-08-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F10-01",
+      "name": "Truy cập invite và xác thực recipient",
+      "module": "M10",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "D",
+      "screens": [
+        "S22"
+      ],
+      "flows": [
+        "WF-12"
+      ],
+      "rules": [
+        "BR-09",
+        "BR-11",
+        "BR-41"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 external signer own account, invitation scope exchanged into session/assignment, email verified; no org membership; read assigned only, no sign before active cert.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F11-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F10-01_truy-cap-invite-va-xac-thuc-recipient",
+      "acceptance_ids": [
+        "AC-F10-01-01"
+      ],
+      "activation_slice": "S04"
+    },
+    {
+      "id": "F10-02",
+      "name": "Đọc và điền trường",
+      "module": "M10",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "D",
+      "screens": [
+        "S23"
+      ],
+      "flows": [
+        "WF-09",
+        "WF-12"
+      ],
+      "rules": [
+        "BR-07",
+        "BR-09",
+        "BR-12"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F09-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F10-02_doc-va-dien-truong",
+      "acceptance_ids": [
+        "AC-F10-02-01"
+      ],
+      "activation_slice": "S04"
+    },
+    {
+      "id": "F10-03",
+      "name": "Xác nhận ý chí ký và step-up",
+      "module": "M10",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "E",
+      "screens": [
+        "S24"
+      ],
+      "flows": [
+        "WF-09",
+        "WF-10"
+      ],
+      "rules": [
+        "BR-02",
+        "BR-10",
+        "BR-11",
+        "BR-28"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Explicit consent on exact rendered revision/digest + fresh step-up TOTP, assignment/turn and cert/key version, one-use auth. Not equivalent to login/MFA alone.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F11-02",
+        "F12-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F10-03_xac-nhan-y-chi-ky-va-step-up",
+      "acceptance_ids": [
+        "AC-F10-03-01"
+      ],
+      "activation_slice": "S06"
+    },
+    {
+      "id": "F10-04",
+      "name": "Kết quả và tải bản cuối",
+      "module": "M10",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "F",
+      "screens": [
+        "S25",
+        "S19"
+      ],
+      "flows": [
+        "WF-16"
+      ],
+      "rules": [
+        "BR-09",
+        "BR-14"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F09-04",
+        "F13-01",
+        "F14-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F10-04_ket-qua-va-tai-ban-cuoi",
+      "acceptance_ids": [
+        "AC-F10-04-01"
+      ],
+      "activation_slice": "S06"
+    },
+    {
+      "id": "F10-05",
+      "name": "Signer attachments và drawing có kiểm soát",
+      "module": "M10",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S23",
+        "S17",
+        "S25"
+      ],
+      "flows": [
+        "WF-09"
+      ],
+      "rules": [
+        "BR-09",
+        "BR-10",
+        "BR-41"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F07-05",
+        "F06-09",
+        "F10-02",
+        "F10-03",
+        "F12-01",
+        "F14-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F10-05_signer-attachments-va-drawing-co-kiem-soat",
+      "acceptance_ids": [
+        "AC-F10-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F10-06",
+      "name": "Trao đổi comment trên hồ sơ ký",
+      "module": "M10",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S19",
+        "S23",
+        "S32"
+      ],
+      "flows": [
+        "WF-09",
+        "WF-26"
+      ],
+      "rules": [
+        "BR-09",
+        "BR-10",
+        "BR-41"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F06-05",
+        "F06-09",
+        "F10-01",
+        "F18-03",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F10-06_trao-doi-comment-tren-ho-so-ky",
+      "acceptance_ids": [
+        "AC-F10-06-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F10-07",
+      "name": "Tự ký hồ sơ và trải nghiệm host ký trực tiếp",
+      "module": "M10",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S15",
+        "S22",
+        "S25"
+      ],
+      "flows": [
+        "WF-12",
+        "WF-09"
+      ],
+      "rules": [
+        "BR-09",
+        "BR-10",
+        "BR-41"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F06-01",
+        "F06-02",
+        "F10-01",
+        "F10-03",
+        "F11-02",
+        "F12-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F10-07_tu-ky-ho-so-va-trai-nghiem-host-ky-truc-tiep",
+      "acceptance_ids": [
+        "AC-F10-07-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F10-08",
+      "name": "Guided/responsive signing, accessibility và offline draft",
+      "module": "M10",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S17",
+        "S23",
+        "S24"
+      ],
+      "flows": [
+        "WF-09",
+        "WF-12"
+      ],
+      "rules": [
+        "BR-09",
+        "BR-10",
+        "BR-41"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F10-02",
+        "F10-03",
+        "F07-05",
+        "F07-04"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F10-08_guided-responsive-signing-accessibility-va-offline-draft",
+      "acceptance_ids": [
+        "AC-F10-08-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F10-09",
+      "name": "Access-code bổ sung theo risk policy",
+      "module": "M10",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S16",
+        "S22",
+        "S24"
+      ],
+      "flows": [
+        "WF-12",
+        "WF-09"
+      ],
+      "rules": [
+        "BR-09",
+        "BR-10",
+        "BR-41"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F01-02",
+        "F10-01",
+        "F10-03",
+        "F11-01",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F10-09_access-code-bo-sung-theo-risk-policy",
+      "acceptance_ids": [
+        "AC-F10-09-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F10-10",
+      "name": "Điều khoản sử dụng hồ sơ ký và tái chấp thuận",
+      "module": "M10",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S22",
+        "S24",
+        "S44"
+      ],
+      "flows": [
+        "WF-12",
+        "WF-09"
+      ],
+      "rules": [
+        "BR-09",
+        "BR-10",
+        "BR-41"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F10-03",
+        "F09-02",
+        "F14-01",
+        "F19-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F10-10_dieu-khoan-su-dung-ho-so-ky-va-tai-chap-thuan",
+      "acceptance_ids": [
+        "AC-F10-10-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F10-11",
+      "name": "Embedded portal trong ứng dụng ngoài",
+      "module": "M10",
+      "phase": "P3",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S22",
+        "S25"
+      ],
+      "flows": [
+        "WF-36"
+      ],
+      "rules": [
+        "BR-09",
+        "BR-10",
+        "BR-41"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P3 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F10-01",
+        "F10-03",
+        "F12-01",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F10-11_embedded-portal-trong-ung-dung-ngoai",
+      "acceptance_ids": [
+        "AC-F10-11-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F11-01",
+      "name": "Identity enrollment nội bộ",
+      "module": "M11",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "D",
+      "screens": [
+        "S22",
+        "S26"
+      ],
+      "flows": [
+        "WF-04",
+        "WF-12"
+      ],
+      "rules": [
+        "BR-01",
+        "BR-11",
+        "BR-41"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Separate PKI_OPERATOR manual synthetic identity fixture review; no self approve/actual CCCD/eKYC claim; enrollment independent of email verification.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F11-01_identity-enrollment-noi-bo",
+      "acceptance_ids": [
+        "AC-F11-01-01"
+      ],
+      "activation_slice": "S05"
+    },
+    {
+      "id": "F11-02",
+      "name": "Sinh khóa và cấp chứng thư",
+      "module": "M11",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "D",
+      "screens": [
+        "S26",
+        "S34"
+      ],
+      "flows": [
+        "WF-04"
+      ],
+      "rules": [
+        "BR-11",
+        "BR-26"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Per-person nonexportable Transit key, CSR same key/version, PKI signs CSR, SPKI match before active. Candidate OpenBao API only, D02 PoC NOT_RUN.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F11-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F11-02_sinh-khoa-va-cap-chung-thu",
+      "acceptance_ids": [
+        "AC-F11-02-01"
+      ],
+      "activation_slice": "S05"
+    },
+    {
+      "id": "F11-03",
+      "name": "Trạng thái, thu hồi và gia hạn",
+      "module": "M11",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "D",
+      "screens": [
+        "S26",
+        "S34"
+      ],
+      "flows": [
+        "WF-18"
+      ],
+      "rules": [
+        "BR-11",
+        "BR-27"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 cert eligibility/revoke block new signatures; renewal/re-enroll UI P1, historical status/time reported separately.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F11-02",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F11-03_trang-thai-thu-hoi-va-gia-han",
+      "acceptance_ids": [
+        "AC-F11-03-01"
+      ],
+      "activation_slice": "S05"
+    },
+    {
+      "id": "F11-04",
+      "name": "Trust anchors và public metadata",
+      "module": "M11",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "D",
+      "screens": [
+        "S26",
+        "S28",
+        "S34"
+      ],
+      "flows": [
+        "WF-04",
+        "WF-17"
+      ],
+      "rules": [
+        "BR-16",
+        "BR-22",
+        "BR-27"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 trust pack public root fingerprint+chain+status info via independent channel; trust admin UI P1.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F11-02",
+        "F13-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F11-04_trust-anchors-va-public-metadata",
+      "acceptance_ids": [
+        "AC-F11-04-01"
+      ],
+      "activation_slice": "S05"
+    },
+    {
+      "id": "F11-05",
+      "name": "Hàng đợi enrollment/renewal và duyệt danh tính nội bộ",
+      "module": "M11",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S26",
+        "S34",
+        "S44"
+      ],
+      "flows": [
+        "WF-04",
+        "WF-18"
+      ],
+      "rules": [
+        "BR-11",
+        "BR-22",
+        "BR-27",
+        "BR-40",
+        "BR-41"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F11-01",
+        "F11-02",
+        "F11-03",
+        "F14-01",
+        "F18-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F11-05_hang-doi-enrollment-renewal-va-duyet-danh-tinh-noi-bo",
+      "acceptance_ids": [
+        "AC-F11-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F11-06",
+      "name": "Adapter nhà cung cấp định danh/chứng thư ngoài",
+      "module": "M11",
+      "phase": "P3",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S22",
+        "S26",
+        "S44"
+      ],
+      "flows": [
+        "WF-04",
+        "WF-36"
+      ],
+      "rules": [
+        "BR-11",
+        "BR-22",
+        "BR-27",
+        "BR-40",
+        "BR-41"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P3 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F10-01",
+        "F11-01",
+        "F11-02",
+        "F11-04",
+        "F12-01",
+        "F13-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F11-06_adapter-nha-cung-cap-dinh-danh-chung-thu-ngoai",
+      "acceptance_ids": [
+        "AC-F11-06-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F12-01",
+      "name": "Signature Authorization & Signing Gateway",
+      "module": "M12",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "E",
+      "screens": [
+        "S24"
+      ],
+      "flows": [
+        "WF-09",
+        "WF-10"
+      ],
+      "rules": [
+        "BR-10",
+        "BR-11",
+        "BR-28"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 scoped per-operation intent and key/version/algorithm, validate exact revision, compare-and-set state, no blind retry; D02 PoC required.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F10-03",
+        "F11-02",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F12-01_signature-authorization-signing-gateway",
+      "acceptance_ids": [
+        "AC-F12-01-01"
+      ],
+      "activation_slice": "S06"
+    },
+    {
+      "id": "F12-02",
+      "name": "Tạo CMS/PAdES, multi-sign incremental",
+      "module": "M12",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "E",
+      "screens": [
+        "S24",
+        "S25",
+        "S19"
+      ],
+      "flows": [
+        "WF-09",
+        "WF-10",
+        "WF-11"
+      ],
+      "rules": [
+        "BR-12",
+        "BR-13",
+        "BR-28"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 one PDF two per-signer CMS/PAdES incremental signatures; B-B candidate; multi-doc & parallel P1/P2 serialized per document.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F12-01",
+        "F11-04"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F12-02_tao-cms-pades-multi-sign-incremental",
+      "acceptance_ids": [
+        "AC-F12-02-01"
+      ],
+      "activation_slice": "S06"
+    },
+    {
+      "id": "F12-03",
+      "name": "Verify output, commit và retry an toàn",
+      "module": "M12",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "E",
+      "screens": [
+        "S24",
+        "S25",
+        "S19"
+      ],
+      "flows": [
+        "WF-09",
+        "WF-14",
+        "WF-16"
+      ],
+      "rules": [
+        "BR-14",
+        "BR-15",
+        "BR-17"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 verify candidate, durable commit and reconcile unknown provider result; no duplicate on retries; do not assert exactly-once remote crypto.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F12-02",
+        "F13-02",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F12-03_verify-output-commit-va-retry-an-toan",
+      "acceptance_ids": [
+        "AC-F12-03-01"
+      ],
+      "activation_slice": "S06"
+    },
+    {
+      "id": "F12-04",
+      "name": "Timestamp chuẩn và nâng cấp bằng chứng dài hạn (conditional)",
+      "module": "M12",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S29",
+        "S28",
+        "S34"
+      ],
+      "flows": [
+        "WF-16",
+        "WF-17"
+      ],
+      "rules": [
+        "BR-10",
+        "BR-12",
+        "BR-13",
+        "BR-14",
+        "BR-29"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F11-04",
+        "F12-02",
+        "F12-03",
+        "F13-02",
+        "F14-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F12-04_timestamp-chuan-va-nang-cap-bang-chung-dai-han-conditional",
+      "acceptance_ids": [
+        "AC-F12-04-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F13-01",
+      "name": "Verify độc lập từ PDF",
+      "module": "M13",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "E",
+      "screens": [
+        "S27",
+        "S28"
+      ],
+      "flows": [
+        "WF-17"
+      ],
+      "rules": [
+        "BR-16",
+        "BR-22"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 independent validator using PDF + trusted pack without app DB; if claim full provider outage, local external tool proof separately. Product CLI P2.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F11-04",
+        "F13-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F13-01_verify-doc-lap-tu-pdf",
+      "acceptance_ids": [
+        "AC-F13-01-01"
+      ],
+      "activation_slice": "S06"
+    },
+    {
+      "id": "F13-02",
+      "name": "Chi tiết cert, revision, trust, time",
+      "module": "M13",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "E",
+      "screens": [
+        "S28"
+      ],
+      "flows": [
+        "WF-17",
+        "WF-18"
+      ],
+      "rules": [
+        "BR-16",
+        "BR-27"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 per-axis crypto/integrity/trust/revision/status/time; unknown not green, no legal-grade claim; advanced timestamp/history profile P2/P3 after PoC.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F11-03",
+        "F13-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F13-02_chi-tiet-cert-revision-trust-time",
+      "acceptance_ids": [
+        "AC-F13-02-01"
+      ],
+      "activation_slice": "S06"
+    },
+    {
+      "id": "F13-03",
+      "name": "Xuất report kiểm tra",
+      "module": "M13",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S28"
+      ],
+      "flows": [
+        "WF-17"
+      ],
+      "rules": [
+        "BR-16",
+        "BR-22"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F13-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F13-03_xuat-report-kiem-tra",
+      "acceptance_ids": [
+        "AC-F13-03-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F13-04",
+      "name": "Xác minh bằng bộ công cụ độc lập/offline và package",
+      "module": "M13",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S27",
+        "S28"
+      ],
+      "flows": [
+        "WF-17"
+      ],
+      "rules": [
+        "BR-16",
+        "BR-22",
+        "BR-27",
+        "BR-40"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F13-01",
+        "F13-02",
+        "F13-03",
+        "F11-04",
+        "F14-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F13-04_xac-minh-bang-bo-cong-cu-doc-lap-offline-va-package",
+      "acceptance_ids": [
+        "AC-F13-04-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F14-01",
+      "name": "Audit Trail nghiệp vụ và an toàn",
+      "module": "M14",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "A",
+      "screens": [
+        "S29",
+        "S19"
+      ],
+      "flows": [
+        "WF-09",
+        "WF-16"
+      ],
+      "rules": [
+        "BR-17",
+        "BR-26"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Audit cơ bản MUST, không có dashboard điều tra nâng cao.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F09-01",
+        "F12-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F14-01_audit-trail-nghiep-vu-va-an-toan",
+      "acceptance_ids": [
+        "AC-F14-01-01"
+      ],
+      "activation_slice": "S07",
+      "support_slice": "S01_ONLY_PARTIAL_ENABLEMENT"
+    },
+    {
+      "id": "F14-02",
+      "name": "Signing Evidence và completion manifest",
+      "module": "M14",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "F",
+      "screens": [
+        "S29",
+        "S25"
+      ],
+      "flows": [
+        "WF-16"
+      ],
+      "rules": [
+        "BR-14",
+        "BR-17"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 manifest of file hash/identity/revision/event provenance; unsigned workflow receipt is metadata not signature; optional signed receipt/checkpoint P2.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F12-03",
+        "F09-04",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F14-02_signing-evidence-va-completion-manifest",
+      "acceptance_ids": [
+        "AC-F14-02-01"
+      ],
+      "activation_slice": "S07"
+    },
+    {
+      "id": "F14-03",
+      "name": "Đối soát integrity, retention và điều tra",
+      "module": "M14",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S29",
+        "S34"
+      ],
+      "flows": [
+        "WF-16",
+        "WF-25"
+      ],
+      "rules": [
+        "BR-17",
+        "BR-25",
+        "BR-26"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F14-03_doi-soat-integrity-retention-va-dieu-tra",
+      "acceptance_ids": [
+        "AC-F14-03-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F14-04",
+      "name": "Gói tải hồ sơ ký, chứng từ và dữ liệu form theo lô",
+      "module": "M14",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S19",
+        "S25",
+        "S29",
+        "S40"
+      ],
+      "flows": [
+        "WF-35",
+        "WF-16"
+      ],
+      "rules": [
+        "BR-17",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F09-04",
+        "F13-03",
+        "F14-02",
+        "F06-09",
+        "F04-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F14-04_goi-tai-ho-so-ky-chung-tu-va-du-lieu-form-theo-lo",
+      "acceptance_ids": [
+        "AC-F14-04-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F14-05",
+      "name": "Retention/purge, hold nội bộ và export trước xóa",
+      "module": "M14",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S44",
+        "S29",
+        "S34"
+      ],
+      "flows": [
+        "WF-35"
+      ],
+      "rules": [
+        "BR-17",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F05-08",
+        "F14-01",
+        "F14-03",
+        "F14-04",
+        "F18-02",
+        "F19-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F14-05_retention-purge-hold-noi-bo-va-export-truoc-xoa",
+      "acceptance_ids": [
+        "AC-F14-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F14-06",
+      "name": "Authoritative internal reference và đối soát bản sao",
+      "module": "M14",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S29",
+        "S44",
+        "S28"
+      ],
+      "flows": [
+        "WF-35",
+        "WF-17"
+      ],
+      "rules": [
+        "BR-17",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F03-07",
+        "F12-03",
+        "F13-01",
+        "F14-02",
+        "F14-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F14-06_authoritative-internal-reference-va-doi-soat-ban-sao",
+      "acceptance_ids": [
+        "AC-F14-06-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F15-01",
+      "name": "Trích văn bản PDF theo trang",
+      "module": "M15",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "G",
+      "screens": [
+        "S11",
+        "S12"
+      ],
+      "flows": [
+        "WF-19"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-20"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 native VN PDF 1–10 pages/10 MiB, exact SHA-256 preview bytes+source page/spans; OCR unsupported gracefully until P1 extension.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F15-01_trich-van-ban-pdf-theo-trang",
+      "acceptance_ids": [
+        "AC-F15-01-01",
+        "AC-F15-01-02",
+        "AC-F15-01-03",
+        "AC-F15-01-04"
+      ],
+      "activation_slice": "S08"
+    },
+    {
+      "id": "F15-02",
+      "name": "OCR dự phòng",
+      "module": "M15",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S11",
+        "S12"
+      ],
+      "flows": [
+        "WF-19"
+      ],
+      "rules": [
+        "BR-05",
+        "BR-19",
+        "BR-20"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F15-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F15-02_ocr-du-phong",
+      "acceptance_ids": [
+        "AC-F15-02-01",
+        "AC-F15-02-02",
+        "AC-F15-02-03",
+        "AC-F15-02-04"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F15-03",
+      "name": "Tóm tắt, phân loại, trích xuất có xác nhận",
+      "module": "M15",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "G",
+      "screens": [
+        "S12",
+        "S23",
+        "S30"
+      ],
+      "flows": [
+        "WF-19",
+        "WF-20"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-20",
+        "BR-21",
+        "BR-39",
+        "BR-42"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 grounded summary 3–5 bullets + 4 candidate groups fields parties/amount+unit/time/obligation; ai.metadata.review owner confirms, recipient read-only; OCR optional.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F15-01",
+        "F15-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F15-03_tom-tat-phan-loai-trich-xuat-co-xac-nhan",
+      "acceptance_ids": [
+        "AC-F15-03-01",
+        "AC-F15-03-02",
+        "AC-F15-03-03",
+        "AC-F15-03-04",
+        "AC-F15-03-05"
+      ],
+      "activation_slice": "S08"
+    },
+    {
+      "id": "F15-04",
+      "name": "So sánh nội dung giữa hai phiên bản",
+      "module": "M15",
+      "phase": "P2",
+      "priority_original": "COULD",
+      "wave": null,
+      "screens": [
+        "S13"
+      ],
+      "flows": [
+        "WF-19"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-20",
+        "BR-21"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F15-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F15-04_so-sanh-noi-dung-giua-hai-phien-ban",
+      "acceptance_ids": [
+        "AC-F15-04-01",
+        "AC-F15-04-02",
+        "AC-F15-04-03"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F15-05",
+      "name": "Schema trích xuất trường tùy chỉnh và batch reprocess",
+      "module": "M15",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S60"
+      ],
+      "flows": [
+        "WF-50"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-20",
+        "BR-21",
+        "BR-39",
+        "BR-42"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F15-01",
+        "F15-03",
+        "F03-04",
+        "F15-02",
+        "F17-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F15-05_schema-trich-xuat-truong-tuy-chinh-va-batch-reprocess",
+      "acceptance_ids": [
+        "AC-F15-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F15-06",
+      "name": "AI đề xuất field/loại agreement cho Editor và Template Builder",
+      "module": "M15",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S17",
+        "S21"
+      ],
+      "flows": [
+        "WF-50",
+        "WF-24"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-20",
+        "BR-21",
+        "BR-39",
+        "BR-42"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F05-04",
+        "F07-01",
+        "F08-02",
+        "F15-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F15-06_ai-de-xuat-field-loai-agreement-cho-editor-va-template-builder",
+      "acceptance_ids": [
+        "AC-F15-06-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F15-07",
+      "name": "AI review contract theo playbook phiên bản hóa",
+      "module": "M15",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S61",
+        "S65"
+      ],
+      "flows": [
+        "WF-50",
+        "WF-57"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-20",
+        "BR-21",
+        "BR-39",
+        "BR-42"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F15-01",
+        "F15-03",
+        "F22-02",
+        "F22-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F15-07_ai-review-contract-theo-playbook-phien-ban-hoa",
+      "acceptance_ids": [
+        "AC-F15-07-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F15-08",
+      "name": "Gợi ý sửa clause/redline có nguồn và duyệt từng thay đổi",
+      "module": "M15",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S61",
+        "S65"
+      ],
+      "flows": [
+        "WF-50"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-20",
+        "BR-21",
+        "BR-39",
+        "BR-42"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F15-04",
+        "F15-07",
+        "F22-02",
+        "F22-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F15-08_goi-y-sua-clause-redline-co-nguon-va-duyet-tung-thay-doi",
+      "acceptance_ids": [
+        "AC-F15-08-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F16-01",
+      "name": "Hỏi đáp theo một tài liệu",
+      "module": "M16",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "G",
+      "screens": [
+        "S12",
+        "S30"
+      ],
+      "flows": [
+        "WF-19"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-20",
+        "BR-21",
+        "BR-42"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 one authorized snapshot, local lexical retrieve + local model candidate, citation validated and abstain; no general chatbot; hosted synthetic-only approved fallback.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F15-01",
+        "F15-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F16-01_hoi-dap-theo-mot-tai-lieu",
+      "acceptance_ids": [
+        "AC-F16-01-01",
+        "AC-F16-01-02",
+        "AC-F16-01-03",
+        "AC-F16-01-04",
+        "AC-F16-01-05"
+      ],
+      "activation_slice": "S08"
+    },
+    {
+      "id": "F16-02",
+      "name": "AI trong Signing Portal",
+      "module": "M16",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "G",
+      "screens": [
+        "S23"
+      ],
+      "flows": [
+        "WF-20"
+      ],
+      "rules": [
+        "BR-09",
+        "BR-19",
+        "BR-20",
+        "BR-21",
+        "BR-42"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 S23 read-only exact rendered preview bytes/digest; when fields/revision change disable AI until new snapshot indexed, invalidate context; no persistent guest chat, no signing tool.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F15-01",
+        "F16-01",
+        "F15-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F16-02_ai-trong-signing-portal",
+      "acceptance_ids": [
+        "AC-F16-02-01",
+        "AC-F16-02-02",
+        "AC-F16-02-03",
+        "AC-F16-02-04",
+        "AC-F16-02-05"
+      ],
+      "activation_slice": "S08"
+    },
+    {
+      "id": "F16-03",
+      "name": "Tìm kiếm ngữ nghĩa trên kho được phép",
+      "module": "M16",
+      "phase": "P2",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S11",
+        "S30"
+      ],
+      "flows": [
+        "WF-21"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-20",
+        "BR-25"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F15-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F16-03_tim-kiem-ngu-nghia-tren-kho-duoc-phep",
+      "acceptance_ids": [
+        "AC-F16-03-01",
+        "AC-F16-03-02",
+        "AC-F16-03-03",
+        "AC-F16-03-04"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F16-04",
+      "name": "Hỏi đáp nhiều tài liệu",
+      "module": "M16",
+      "phase": "P2",
+      "priority_original": "COULD",
+      "wave": null,
+      "screens": [
+        "S30"
+      ],
+      "flows": [
+        "WF-21"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-20",
+        "BR-25"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F16-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F16-04_hoi-dap-nhieu-tai-lieu",
+      "acceptance_ids": [
+        "AC-F16-04-01",
+        "AC-F16-04-02",
+        "AC-F16-04-03"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F16-05",
+      "name": "In-context assistant cho request/related agreements và brief",
+      "module": "M16",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S30",
+        "S65"
+      ],
+      "flows": [
+        "WF-51"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-20",
+        "BR-21",
+        "BR-39",
+        "BR-42"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F16-01",
+        "F16-04",
+        "F17-05",
+        "F22-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F16-05_in-context-assistant-cho-request-related-agreements-va-brief",
+      "acceptance_ids": [
+        "AC-F16-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F16-06",
+      "name": "Action proposal và handoff cho human follow-up",
+      "module": "M16",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S30",
+        "S65"
+      ],
+      "flows": [
+        "WF-51",
+        "WF-59"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-20",
+        "BR-21",
+        "BR-39",
+        "BR-42"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F16-01",
+        "F15-03",
+        "F17-02",
+        "F22-01",
+        "F20-06"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F16-06_action-proposal-va-handoff-cho-human-follow-up",
+      "acceptance_ids": [
+        "AC-F16-06-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F17-01",
+      "name": "Kho hợp đồng hoàn tất và metadata",
+      "module": "M17",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S31"
+      ],
+      "flows": [
+        "WF-21",
+        "WF-28"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-25"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P1 complete signed agreement repository; P0 completed signed list M05/M06, advanced graph/worksheet obligations P2.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F15-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F17-01_kho-hop-dong-hoan-tat-va-metadata",
+      "acceptance_ids": [
+        "AC-F17-01-01",
+        "AC-F17-01-02",
+        "AC-F17-01-03",
+        "AC-F17-01-04"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F17-02",
+      "name": "Theo dõi nghĩa vụ đã xác nhận",
+      "module": "M17",
+      "phase": "P2",
+      "priority_original": "COULD",
+      "wave": null,
+      "screens": [
+        "S31"
+      ],
+      "flows": [
+        "WF-22"
+      ],
+      "rules": [
+        "BR-21",
+        "BR-23"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F17-01",
+        "F15-03",
+        "F18-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F17-02_theo-doi-nghia-vu-da-xac-nhan",
+      "acceptance_ids": [
+        "AC-F17-02-01",
+        "AC-F17-02-02",
+        "AC-F17-02-03",
+        "AC-F17-02-04"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F17-03",
+      "name": "Theo dõi ngày hết hạn/gia hạn",
+      "module": "M17",
+      "phase": "P2",
+      "priority_original": "COULD",
+      "wave": null,
+      "screens": [
+        "S31",
+        "S32"
+      ],
+      "flows": [
+        "WF-22"
+      ],
+      "rules": [
+        "BR-18",
+        "BR-23"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F17-01",
+        "F15-03",
+        "F18-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F17-03_theo-doi-ngay-het-han-gia-han",
+      "acceptance_ids": [
+        "AC-F17-03-01",
+        "AC-F17-03-02",
+        "AC-F17-03-03",
+        "AC-F17-03-04"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F17-04",
+      "name": "Import hợp đồng đã thực hiện từ bên ngoài, duplicate & ingestion jobs",
+      "module": "M17",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S62",
+        "S11"
+      ],
+      "flows": [
+        "WF-52"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-23",
+        "BR-36",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F05-01",
+        "F05-04",
+        "F13-01",
+        "F17-01",
+        "F15-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F17-04_import-hop-dong-da-thuc-hien-tu-ben-ngoai-duplicate-ingestion",
+      "acceptance_ids": [
+        "AC-F17-04-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F17-05",
+      "name": "Party registry & agreement hierarchies",
+      "module": "M17",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S62",
+        "S31"
+      ],
+      "flows": [
+        "WF-53"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-23",
+        "BR-36",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F17-01",
+        "F17-04",
+        "F15-03",
+        "F03-04"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F17-05_party-registry-agreement-hierarchies",
+      "acceptance_ids": [
+        "AC-F17-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F17-06",
+      "name": "Agreement sets, smart filters và quyền chia sẻ theo phạm vi",
+      "module": "M17",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S62",
+        "S31"
+      ],
+      "flows": [
+        "WF-53",
+        "WF-28"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-23",
+        "BR-36",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F17-01",
+        "F03-03",
+        "F15-03",
+        "F16-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F17-06_agreement-sets-smart-filters-va-quyen-chia-se-theo-pham-vi",
+      "acceptance_ids": [
+        "AC-F17-06-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F17-07",
+      "name": "Worksheets phân tích danh mục hợp đồng (AI generated columns)",
+      "module": "M17",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S63"
+      ],
+      "flows": [
+        "WF-54"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-23",
+        "BR-36",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F17-01",
+        "F17-06",
+        "F15-05",
+        "F16-04"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F17-07_worksheets-phan-tich-danh-muc-hop-dong-ai-generated-columns",
+      "acceptance_ids": [
+        "AC-F17-07-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F17-08",
+      "name": "Portfolio dashboards, saved reports và CSV/export có quyền",
+      "module": "M17",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S63"
+      ],
+      "flows": [
+        "WF-54"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-23",
+        "BR-36",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F17-01",
+        "F15-03",
+        "F03-04"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F17-08_portfolio-dashboards-saved-reports-va-csv-export-co-quyen",
+      "acceptance_ids": [
+        "AC-F17-08-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F17-09",
+      "name": "Calendar/milestone view và reminder subscriptions",
+      "module": "M17",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S31",
+        "S32",
+        "S63"
+      ],
+      "flows": [
+        "WF-22"
+      ],
+      "rules": [
+        "BR-19",
+        "BR-23",
+        "BR-36",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F17-02",
+        "F18-02",
+        "F15-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F17-09_calendar-milestone-view-va-reminder-subscriptions",
+      "acceptance_ids": [
+        "AC-F17-09-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F18-01",
+      "name": "Email sự kiện ký/hoàn tất",
+      "module": "M18",
+      "phase": "P0",
+      "priority_original": "MUST",
+      "wave": "A",
+      "screens": [
+        "S18",
+        "S19",
+        "S25",
+        "S32"
+      ],
+      "flows": [
+        "WF-26",
+        "WF-16"
+      ],
+      "rules": [
+        "BR-18"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F18-01_email-su-kien-ky-hoan-tat",
+      "acceptance_ids": [
+        "AC-F18-01-01",
+        "AC-F18-01-02",
+        "AC-F18-01-03",
+        "AC-F18-01-04",
+        "AC-F18-01-05"
+      ],
+      "activation_slice": "S07",
+      "support_slice": "S01_ONLY_PARTIAL_ENABLEMENT"
+    },
+    {
+      "id": "F18-02",
+      "name": "Nhắc ký và cảnh báo hết hạn",
+      "module": "M18",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S19",
+        "S32"
+      ],
+      "flows": [
+        "WF-15",
+        "WF-22",
+        "WF-26"
+      ],
+      "rules": [
+        "BR-18",
+        "BR-23"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F18-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F18-02_nhac-ky-va-canh-bao-het-han",
+      "acceptance_ids": [
+        "AC-F18-02-01",
+        "AC-F18-02-02",
+        "AC-F18-02-03",
+        "AC-F18-02-04",
+        "AC-F18-02-05"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F18-03",
+      "name": "Hộp thông báo và thiết lập cá nhân",
+      "module": "M18",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S08",
+        "S32"
+      ],
+      "flows": [
+        "WF-23",
+        "WF-26"
+      ],
+      "rules": [
+        "BR-18",
+        "BR-03"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Giữ nghiệp vụ lõi và giới hạn đã nêu; không thêm biến thể enterprise.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F18-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F18-03_hop-thong-bao-va-thiet-lap-ca-nhan",
+      "acceptance_ids": [
+        "AC-F18-03-01",
+        "AC-F18-03-02",
+        "AC-F18-03-03",
+        "AC-F18-03-04"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F18-04",
+      "name": "Theo dõi delivery, bounce và xử lý gửi lại an toàn",
+      "module": "M18",
+      "phase": "P1",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S19",
+        "S32",
+        "S34"
+      ],
+      "flows": [
+        "WF-26",
+        "WF-32"
+      ],
+      "rules": [
+        "BR-18",
+        "BR-37"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P1 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F18-01",
+        "F18-02",
+        "F06-08",
+        "F09-01",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F18-04_theo-doi-delivery-bounce-va-xu-ly-gui-lai-an-toan",
+      "acceptance_ids": [
+        "AC-F18-04-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F18-05",
+      "name": "Delivery nhiều kênh SMS/WhatsApp và fallback email",
+      "module": "M18",
+      "phase": "P3",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S18",
+        "S19",
+        "S32",
+        "S44"
+      ],
+      "flows": [
+        "WF-36",
+        "WF-26"
+      ],
+      "rules": [
+        "BR-18",
+        "BR-37"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P3 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F18-01",
+        "F18-02",
+        "F18-04",
+        "F10-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F18-05_delivery-nhieu-kenh-sms-whatsapp-va-fallback-email",
+      "acceptance_ids": [
+        "AC-F18-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F18-06",
+      "name": "Lưu trữ email có kiểm soát",
+      "module": "M18",
+      "phase": "P3",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S44",
+        "S34",
+        "S29"
+      ],
+      "flows": [
+        "WF-35",
+        "WF-36"
+      ],
+      "rules": [
+        "BR-18",
+        "BR-37"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P3 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F18-04",
+        "F14-01",
+        "F14-05",
+        "F03-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F18-06_luu-tru-email-co-kiem-soat",
+      "acceptance_ids": [
+        "AC-F18-06-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F19-01",
+      "name": "Quản trị trạng thái tài khoản",
+      "module": "M19",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S33"
+      ],
+      "flows": [
+        "WF-25"
+      ],
+      "rules": [
+        "BR-02",
+        "BR-26"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Backend disable/revoke must P0; full admin UI P1.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F01-04",
+        "F03-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F19-01_quan-tri-trang-thai-tai-khoan",
+      "acceptance_ids": [
+        "AC-F19-01-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F19-02",
+      "name": "Theo dõi vận hành và xử lý sự cố tối thiểu",
+      "module": "M19",
+      "phase": "P1",
+      "priority_original": "SHOULD",
+      "wave": null,
+      "screens": [
+        "S34"
+      ],
+      "flows": [
+        "WF-25"
+      ],
+      "rules": [
+        "BR-17",
+        "BR-26"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 safe metrics/log and recovery mechanisms; monitoring UI P1.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F19-02_theo-doi-van-hanh-va-xu-ly-su-co-toi-thieu",
+      "acceptance_ids": [
+        "AC-F19-02-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F19-03",
+      "name": "Thiết lập chính sách an toàn toàn hệ thống",
+      "module": "M19",
+      "phase": "P2",
+      "priority_original": "COULD",
+      "wave": null,
+      "screens": [
+        "S34"
+      ],
+      "flows": [
+        "WF-25"
+      ],
+      "rules": [
+        "BR-02",
+        "BR-26"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P0 safe versioned config; policy editor UI P2.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F01-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F19-03_thiet-lap-chinh-sach-an-toan-toan-he-thong",
+      "acceptance_ids": [
+        "AC-F19-03-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F19-04",
+      "name": "Phân cấp quản trị và feature access policy",
+      "module": "M19",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S37",
+        "S44",
+        "S34"
+      ],
+      "flows": [
+        "WF-34",
+        "WF-25"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-26",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F03-03",
+        "F03-05",
+        "F19-03",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F19-04_phan-cap-quan-tri-va-feature-access-policy",
+      "acceptance_ids": [
+        "AC-F19-04-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F19-05",
+      "name": "Quản lý nhiều workspace/account được ủy quyền và thao tác quản trị theo lô",
+      "module": "M19",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S37",
+        "S33",
+        "S44"
+      ],
+      "flows": [
+        "WF-34",
+        "WF-25"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-26",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F03-01",
+        "F03-02",
+        "F03-03",
+        "F19-01",
+        "F19-04"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F19-05_quan-ly-nhieu-workspace-account-duoc-uy-quyen-va-thao-tac-quan",
+      "acceptance_ids": [
+        "AC-F19-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F19-06",
+      "name": "Trang trạng thái công khai và thông báo sự cố",
+      "module": "M19",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S45",
+        "S34"
+      ],
+      "flows": [
+        "WF-25",
+        "WF-26"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-26",
+        "BR-38"
+      ],
+      "source_group": "D01 expansion esign (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "esign",
+      "explicit_dependency_refs": [
+        "F19-02",
+        "F19-03",
+        "F18-03",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F19-06_trang-trang-thai-cong-khai-va-thong-bao-su-co",
+      "acceptance_ids": [
+        "AC-F19-06-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F20-01",
+      "name": "Quy tắc chuyển bước nghiệp vụ có cấu hình",
+      "module": "M20",
+      "phase": "P2",
+      "priority_original": "COULD",
+      "wave": null,
+      "screens": [
+        "S35"
+      ],
+      "flows": [
+        "WF-27"
+      ],
+      "rules": [
+        "BR-21",
+        "BR-26"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "Phase 2 only; không được cấp AI tool để ký.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F18-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F20-01_quy-tac-chuyen-buoc-nghiep-vu-co-cau-hinh",
+      "acceptance_ids": [
+        "AC-F20-01-01",
+        "AC-F20-01-02",
+        "AC-F20-01-03",
+        "AC-F20-01-04"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F20-02",
+      "name": "Tự động hóa hậu ký/ tích hợp webhook",
+      "module": "M20",
+      "phase": "P3",
+      "priority_original": "WON’T",
+      "wave": null,
+      "screens": [
+        "S35",
+        "S72"
+      ],
+      "flows": [
+        "WF-27",
+        "WF-60"
+      ],
+      "rules": [
+        "BR-18",
+        "BR-21",
+        "BR-26",
+        "BR-37"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P3 signed/scoped webhooks/adapter only with egress allowlist, explicit configuration and provider authorization; no content by default; no AI direct action.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [
+        "F18-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F20-02_tu-dong-hoa-hau-ky-tich-hop-webhook",
+      "acceptance_ids": [
+        "AC-F20-02-01",
+        "AC-F20-02-02"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F20-03",
+      "name": "No-code designer/agent thao tác tự động",
+      "module": "M20",
+      "phase": "P3",
+      "priority_original": "WON’T",
+      "wave": null,
+      "screens": [
+        "S35",
+        "S70"
+      ],
+      "flows": [
+        "WF-27",
+        "WF-58"
+      ],
+      "rules": [
+        "BR-21",
+        "BR-26",
+        "BR-35"
+      ],
+      "source_group": "D01-v0.9 + D01 review (baseline user-approved decisions)",
+      "scope": "P3 advanced no-code editor / orchestration with human review; limited deterministic rule editor P2 links F20-05. AI autonomous sensitive actions remain OUT; proposal-only agent F20-06. Do not interpret prior WON’T MVP as removing controlled roadmap scope.",
+      "origin": "baseline",
+      "explicit_dependency_refs": [],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F20-03_no-code-designer-agent-thao-tac-tu-dong",
+      "acceptance_ids": [
+        "AC-F20-03-01",
+        "AC-F20-03-02",
+        "AC-F20-03-03"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F20-04",
+      "name": "Workflow instance monitoring, pause/resume/cancel/reconcile",
+      "module": "M20",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S71"
+      ],
+      "flows": [
+        "WF-58"
+      ],
+      "rules": [
+        "BR-21",
+        "BR-35",
+        "BR-37"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F20-01",
+        "F14-01",
+        "F09-03",
+        "F18-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F20-04_workflow-instance-monitoring-pause-resume-cancel-reconcile",
+      "acceptance_ids": [
+        "AC-F20-04-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F20-05",
+      "name": "Workflow trigger và step data mapping/allowlist",
+      "module": "M20",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S70",
+        "S71"
+      ],
+      "flows": [
+        "WF-58"
+      ],
+      "rules": [
+        "BR-21",
+        "BR-35",
+        "BR-37"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F20-01",
+        "F20-04",
+        "F21-03",
+        "F22-01",
+        "F22-05"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F20-05_workflow-trigger-va-step-data-mapping-allowlist",
+      "acceptance_ids": [
+        "AC-F20-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F20-06",
+      "name": "Agent Studio mô phỏng: cấu hình playbook, multi-step proposal, human review",
+      "module": "M20",
+      "phase": "P3",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S73"
+      ],
+      "flows": [
+        "WF-59"
+      ],
+      "rules": [
+        "BR-21",
+        "BR-35",
+        "BR-37"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P3 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F16-05",
+        "F15-07",
+        "F20-03",
+        "F22-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F20-06_agent-studio-mo-phong-cau-hinh-playbook-multi-step-proposal-hu",
+      "acceptance_ids": [
+        "AC-F20-06-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F20-07",
+      "name": "Automation execution analytics và audit/reliability views",
+      "module": "M20",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S71"
+      ],
+      "flows": [
+        "WF-58"
+      ],
+      "rules": [
+        "BR-21",
+        "BR-35",
+        "BR-37"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F20-04",
+        "F14-01",
+        "F19-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F20-07_automation-execution-analytics-va-audit-reliability-views",
+      "acceptance_ids": [
+        "AC-F20-07-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F21-01",
+      "name": "Web Forms builder, schema nhiều trang và điều kiện hiển thị",
+      "module": "M21",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S67"
+      ],
+      "flows": [
+        "WF-55"
+      ],
+      "rules": [
+        "BR-05",
+        "BR-06",
+        "BR-33",
+        "BR-35"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F01-02",
+        "F03-03",
+        "F08-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F21-01_web-forms-builder-schema-nhieu-trang-va-dieu-kien-hien-thi",
+      "acceptance_ids": [
+        "AC-F21-01-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F21-02",
+      "name": "Tạo form từ template/native PDF và AI schema proposal",
+      "module": "M21",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S67"
+      ],
+      "flows": [
+        "WF-55"
+      ],
+      "rules": [
+        "BR-05",
+        "BR-06",
+        "BR-33",
+        "BR-35"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F21-01",
+        "F15-01",
+        "F15-06",
+        "F08-02"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F21-02_tao-form-tu-template-native-pdf-va-ai-schema-proposal",
+      "acceptance_ids": [
+        "AC-F21-02-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F21-03",
+      "name": "Form instances, link/email, prefill và standalone submissions",
+      "module": "M21",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S68",
+        "S67"
+      ],
+      "flows": [
+        "WF-55"
+      ],
+      "rules": [
+        "BR-05",
+        "BR-06",
+        "BR-33",
+        "BR-35"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F21-01",
+        "F01-04",
+        "F18-01",
+        "F03-04"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F21-03_form-instances-link-email-prefill-va-standalone-submissions",
+      "acceptance_ids": [
+        "AC-F21-03-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F21-04",
+      "name": "Map dữ liệu form sang envelope/template draft và handoff signing",
+      "module": "M21",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S68",
+        "S15",
+        "S16",
+        "S18"
+      ],
+      "flows": [
+        "WF-55",
+        "WF-56"
+      ],
+      "rules": [
+        "BR-05",
+        "BR-06",
+        "BR-33",
+        "BR-35"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F21-03",
+        "F08-02",
+        "F06-01",
+        "F10-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F21-04_map-du-lieu-form-sang-envelope-template-draft-va-handoff-signi",
+      "acceptance_ids": [
+        "AC-F21-04-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F21-05",
+      "name": "Dynamic Document Generation template, typed placeholders và tables",
+      "module": "M21",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S69"
+      ],
+      "flows": [
+        "WF-56"
+      ],
+      "rules": [
+        "BR-05",
+        "BR-06",
+        "BR-33",
+        "BR-35"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F05-01",
+        "F08-01",
+        "F21-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F21-05_dynamic-document-generation-template-typed-placeholders-va-tab",
+      "acceptance_ids": [
+        "AC-F21-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F21-06",
+      "name": "DocGen render jobs & preview to immutable version",
+      "module": "M21",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S69",
+        "S15",
+        "S17"
+      ],
+      "flows": [
+        "WF-56"
+      ],
+      "rules": [
+        "BR-05",
+        "BR-06",
+        "BR-33",
+        "BR-35"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F21-05",
+        "F05-01",
+        "F06-01",
+        "F07-01",
+        "F21-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F21-06_docgen-render-jobs-preview-to-immutable-version",
+      "acceptance_ids": [
+        "AC-F21-06-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F22-01",
+      "name": "Agreement Desk request intake, task board và assignment",
+      "module": "M22",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S64",
+        "S65"
+      ],
+      "flows": [
+        "WF-57"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-32",
+        "BR-35",
+        "BR-36",
+        "BR-37",
+        "BR-40"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F05-01",
+        "F03-03",
+        "F18-01",
+        "F21-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F22-01_agreement-desk-request-intake-task-board-va-assignment",
+      "acceptance_ids": [
+        "AC-F22-01-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F22-02",
+      "name": "Clause library & versioned review playbooks",
+      "module": "M22",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S66"
+      ],
+      "flows": [
+        "WF-57"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-32",
+        "BR-35",
+        "BR-36",
+        "BR-37",
+        "BR-40"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F03-03",
+        "F05-04",
+        "F15-01",
+        "F15-03"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F22-02_clause-library-versioned-review-playbooks",
+      "acceptance_ids": [
+        "AC-F22-02-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F22-03",
+      "name": "Negotiation workspace, comment/redline và revision comparison",
+      "module": "M22",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S65",
+        "S13"
+      ],
+      "flows": [
+        "WF-57"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-32",
+        "BR-35",
+        "BR-36",
+        "BR-37",
+        "BR-40"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F22-01",
+        "F05-04",
+        "F15-04",
+        "F03-04",
+        "F15-08"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F22-03_negotiation-workspace-comment-redline-va-revision-comparison",
+      "acceptance_ids": [
+        "AC-F22-03-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F22-04",
+      "name": "Human approvals, finalization & handoff to signing lifecycle",
+      "module": "M22",
+      "phase": "P2",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S64",
+        "S65",
+        "S18"
+      ],
+      "flows": [
+        "WF-57"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-32",
+        "BR-35",
+        "BR-36",
+        "BR-37",
+        "BR-40"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P2 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F22-01",
+        "F09-02",
+        "F06-01",
+        "F14-01"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F22-04_human-approvals-finalization-handoff-to-signing-lifecycle",
+      "acceptance_ids": [
+        "AC-F22-04-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F22-05",
+      "name": "Connector/Connected Fields & extension adapter (source data snapshot + export control)",
+      "module": "M22",
+      "phase": "P3",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S72"
+      ],
+      "flows": [
+        "WF-60"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-32",
+        "BR-35",
+        "BR-36",
+        "BR-37",
+        "BR-40"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P3 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F21-06",
+        "F22-01",
+        "F20-02",
+        "F14-01",
+        "F03-04"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F22-05_connector-connected-fields-extension-adapter-source-data-snaps",
+      "acceptance_ids": [
+        "AC-F22-05-01"
+      ],
+      "activation_slice": "S09"
+    },
+    {
+      "id": "F22-06",
+      "name": "Scoped Agreement APIs / MCP-compatible read/proposal adapter",
+      "module": "M22",
+      "phase": "P3",
+      "priority_original": "NEW",
+      "wave": null,
+      "screens": [
+        "S72",
+        "S73"
+      ],
+      "flows": [
+        "WF-60"
+      ],
+      "rules": [
+        "BR-03",
+        "BR-32",
+        "BR-35",
+        "BR-36",
+        "BR-37",
+        "BR-40"
+      ],
+      "source_group": "D01 expansion iam (public reference + proposed design)",
+      "scope": "P3 target capability; phase-specific requirements below; no legal/provider parity claim.",
+      "origin": "iam",
+      "explicit_dependency_refs": [
+        "F22-05",
+        "F20-05",
+        "F16-06",
+        "F01-04",
+        "F03-04"
+      ],
+      "unresolved_dependency_refs": [],
+      "dependency_status": "OPEN_TYPED_CLOSURE_AND_D03_CONTRACT",
+      "dir": "features/F22-06_scoped-agreement-apis-mcp-compatible-read-proposal-adapter",
+      "acceptance_ids": [
+        "AC-F22-06-01"
+      ],
+      "activation_slice": "S09"
+    }
+  ]
+}

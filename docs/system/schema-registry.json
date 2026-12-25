@@ -1,0 +1,1251 @@
+{
+  "status": "CURRENT_S01_CONTRACT_CANDIDATE_NOT_EXECUTED",
+  "active_slice": "S01",
+  "table_count": 10,
+  "tables": [
+    {
+      "name": "iam.users",
+      "phase": "P0",
+      "purpose": "Tài khoản toàn hệ thống; email ownership không chứng minh danh tính pháp lý.",
+      "features": [
+        "F01-01",
+        "F01-02",
+        "F01-03",
+        "F01-04",
+        "F02-01",
+        "F03-01",
+        "F18-01",
+        "F19-01"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "email_display",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "email_normalized",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "display_name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "email_verified_at",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "name": "auth_version",
+          "type": "bigint",
+          "nullable": false,
+          "default": "1"
+        },
+        {
+          "name": "disabled_at",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "name": "disabled_reason_code",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        "UNIQUE(email_normalized); S01 normalized email preserves ASCII local-part exactly, lowercases ASCII domain (A-label), no alias folding; syntax/byte limits in IAM protocol (clean start; prior-data migration out of scope).",
+        "check status IN (PENDING_EMAIL, ACTIVE, DISABLED); ACTIVE requires email_verified_at",
+        "disable increments auth_version; account deletion anonymizes under retention, never deletes historical signer references",
+        "CHECK (auth_version>=1)",
+        "P0 users.display_name authoritative display field only; cert subject is immutable independent enrollment/certificate snapshot. No profile relation or P1 profile columns before P1 activation.",
+        "Email proof consume, fresh password credential insertion, final display name, ACTIVE/email_verified_at, personal workspace and OWNER membership commit atomically in verifyEmailProof; cross-row obligation enforced by service transaction, not a CHECK. Register inserts only PENDING_EMAIL user (untrusted provisional display name), typed EMAIL_VERIFY challenge, one delivery intent (durable transactional outbox) and audit in the same transaction; no credential, membership or session.",
+        "CHECK ((status<>'PENDING_EMAIL') OR email_verified_at IS NULL); CHECK ((status='DISABLED') = (disabled_at IS NOT NULL)); ACTIVE requires verified timestamp."
+      ],
+      "indexes": [
+        "UNIQUE normalized email constraint supplies lookup index (do not add duplicate)"
+      ],
+      "security": "Account self or explicit system-admin capability only; no list of all users from ORG_ADMIN.",
+      "status": "CURRENT_S01_CANDIDATE_NOT_EXECUTED",
+      "introduced_slice": "S01",
+      "owner": "M01"
+    },
+    {
+      "name": "iam.workspaces",
+      "phase": "P0",
+      "purpose": "Tenant/root scope for personal or organizational operation.",
+      "features": [
+        "F01-01",
+        "F03-01",
+        "F03-03",
+        "F03-08",
+        "F19-04",
+        "F19-05"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "personal_owner_user_id",
+          "type": "uuid",
+          "nullable": true,
+          "fk": "iam.users.id"
+        },
+        {
+          "name": "display_name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "slug",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "policy_revision",
+          "type": "bigint",
+          "nullable": false,
+          "default": "1"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        "check kind IN (PERSONAL,ORGANIZATION); personal owner present iff PERSONAL",
+        "partial unique(personal_owner_user_id) where kind=PERSONAL; optional workspace slug unique among active scopes; owner membership atomically created",
+        "check state IN (ACTIVE,SUSPENDED,ARCHIVED); no cascade to signed artifacts/evidence",
+        "CHECK policy_revision>=1; personal root immutable owner, no unauthenticated creation; only IAM verification can bootstrap PERSONAL in S01. S02 organization create requires ACTIVE account+session and atomic OWNER membership.",
+        "Unique(personal_owner_user_id) WHERE kind=PERSONAL; optional active slug partial unique only if slug nonnull."
+      ],
+      "indexes": [
+        "Partial unique personal_owner_user_id supplies lookup; (state,created_at,id)"
+      ],
+      "security": "Tenant context resolved only from live membership or explicit recipient assignment; ORG_ADMIN not automatic doc access.",
+      "status": "CURRENT_S01_CANDIDATE_NOT_EXECUTED",
+      "introduced_slice": "S01",
+      "owner": "M03"
+    },
+    {
+      "name": "iam.memberships",
+      "phase": "P0",
+      "purpose": "Explicit membership with tenant role baseline.",
+      "features": [
+        "F01-01",
+        "F03-01",
+        "F03-02",
+        "F03-03",
+        "F03-04",
+        "F03-05",
+        "F19-04",
+        "F19-05"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "workspace_id",
+          "type": "uuid",
+          "nullable": false,
+          "fk": "iam.workspaces.id"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "fk": "iam.users.id"
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "revision",
+          "type": "bigint",
+          "nullable": false,
+          "default": "1"
+        },
+        {
+          "name": "activated_at",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "name": "revoked_at",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        "unique(workspace_id,id); same-workspace FKs or locked domain guard",
+        "unique(workspace_id,user_id)",
+        "check role IN (OWNER,ORG_ADMIN,MEMBER,VIEWER); lifecycle state IN (ACTIVE,SUSPENDED,REVOKED); no role escalations without effective capability",
+        "state/revision changes effective on next live membership read/operation; no S01 authorization cache, historical rows retained. Future cache requires separate invalidation proof.",
+        "CHECK revision>=1. S01 only PERSONAL verified owner bootstrap; S02 org create atomically with ACTIVE OWNER. No member invite/role change P1 routes until feature and fresh target-specific step-up activated.",
+        "Recommend REV-DEC-08 last ACTIVE role=OWNER under workspace lock, not ORG_ADMIN; until approval role/removal route inactive. Personal OWNER cannot be removed/changed. No external signer membership inferred."
+      ],
+      "indexes": [
+        "(user_id,state,workspace_id)",
+        "(workspace_id,role,state)"
+      ],
+      "security": "Actor administrative mutation scoped to workspace, membership state checked at request; external signer account receives no membership merely by invite.",
+      "status": "CURRENT_S01_CANDIDATE_NOT_EXECUTED",
+      "introduced_slice": "S01",
+      "owner": "M03"
+    },
+    {
+      "name": "iam.password_credentials",
+      "phase": "P0",
+      "purpose": "Password verifier and version; credentials separate from profile.",
+      "features": [
+        "F01-01",
+        "F01-02",
+        "F01-03"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "fk": "iam.users.id"
+        },
+        {
+          "name": "password_hash",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "algorithm",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "changed_at",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "name": "credential_version",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "failed_attempt_count",
+          "type": "integer",
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "name": "failure_window_started_at",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "name": "blocked_until",
+          "type": "timestamptz",
+          "nullable": true
+        }
+      ],
+      "constraints": [
+        "unique(user_id); Argon2id password hash with salt/parameters, no plaintext; version monotonically increases. First row only from successful current OTP + registration nonce + fresh password in verifyEmailProof transaction. Never activate or retain a password from pending registration. No legacy credential imports in greenfield; if existing data is found stop and reconcile separately, never silently activate.",
+        "reset consumes challenge atomically, rotates auth_version and sessions",
+        "CHECK failed_attempt_count>=0; lock credential row to update bounded fixed-window attempts and cooldown under current account auth version. Commit failed attempt before generic denial; cap count to configured bound. Do not reset on worker/app restart; rate-limit unknown account via edge/IP and perform dummy Argon2id verification to avoid enumeration. Password success resets window only under lock; do not override MFA challenge expiry or counter. No lock extension or notification from duplicate registration.",
+        "CHECK (credential_version>=1); fixed failure window under user+credential lock, blocked_until never extended by requests already denied within block; reset only after current proof or window expiry."
+      ],
+      "indexes": [
+        "Unique(user_id) supplies password lookup; avoid duplicate btree"
+      ],
+      "security": "Restricted identity service, never included in DTO/log.",
+      "status": "CURRENT_S01_CANDIDATE_NOT_EXECUTED",
+      "introduced_slice": "S01",
+      "owner": "M01"
+    },
+    {
+      "name": "iam.sessions",
+      "phase": "P0",
+      "purpose": "Opaque revocable session global to account, not a tenant entitlement.",
+      "features": [
+        "F01-02",
+        "F01-03",
+        "F01-04",
+        "F19-01"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "fk": "iam.users.id"
+        },
+        {
+          "name": "token_hash",
+          "type": "char(64)",
+          "nullable": false
+        },
+        {
+          "name": "auth_version",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "authentication_level",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "authenticated_at",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "name": "mfa_at",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "name": "idle_expires_at",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "name": "revoked_at",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "name": "device_label",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "last_seen_at",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        "unique(token_hash); session locator high entropy stored hash only",
+        "check authentication_level IN (PASSWORD,MFA); MFA requires mfa_at",
+        "expires_at>=authenticated_at and idle_expires_at<=expires_at; rotate on elevation and login; validate user ACTIVE/auth_version plus revoked/expiry every request",
+        "cookie Secure HttpOnly SameSite, CSRF origin/token checks for mutation; user-scoped revoke CAS, revoke all increments auth version or all matching locked rows",
+        "UNIQUE(user_id,id) supports same-account FK from pending enrollment and step-up; CHECK auth_version>=1; CHECK mfa_at IS NULL iff authentication_level=PASSWORD (MFA requires mfa_at timestamp).",
+        "SessionId is safe locator only; raw cookie never stored. Session expiry/revocation and account auth_version checked synchronously, not by an eventual notification.",
+        "Session idle refresh uses server/DB time under CAS only for currently live same-auth_version nonrevoked session: last_seen_at monotonic, idle_expires_at=min(expires_at, now+idle TTL); expired session never revived.",
+        "Check revoke/idle/absolute expiry and auth_version using fresh authoritative UTC after locks and again after KDF as applicable; no stale CURRENT_TIMESTAMP/now() snapshot may revive expired state."
+      ],
+      "indexes": [
+        "user_id,revoked_at,expires_at",
+        "(user_id,created_at DESC,id) for own-session cursor, add if actual query requires"
+      ],
+      "security": "No raw token logged or DTO; self list sanitized, disable immediate via live state; no implicit membership.",
+      "status": "CURRENT_S01_CANDIDATE_NOT_EXECUTED",
+      "introduced_slice": "S01",
+      "owner": "M01"
+    },
+    {
+      "name": "iam.auth_challenges",
+      "phase": "P0",
+      "purpose": "One-time email proof and login pre-auth second-factor challenge; later password reset gated, action-specific step-up is separate.",
+      "features": [
+        "F01-01",
+        "F01-02",
+        "F01-03",
+        "F01-04",
+        "F18-01"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "fk": "iam.users.id"
+        },
+        {
+          "name": "purpose",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "target_email_normalized",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "verifier_hmac",
+          "type": "char(64)",
+          "nullable": true
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "name": "consumed_at",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "name": "attempt_count",
+          "type": "integer",
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "name": "attempt_limit",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "nonce_hash",
+          "type": "char(64)",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "auth_version_at_issue",
+          "type": "bigint",
+          "nullable": false,
+          "description": "Account auth_version snapshot; invalidate all old login/step-up/verification challenges on account version/security change; re-evaluate email target."
+        },
+        {
+          "name": "otp_derivation_key_version",
+          "type": "text",
+          "nullable": true,
+          "description": "Required for active EMAIL_VERIFY challenge; non-secret key ID. Key material remains in restricted secret store."
+        },
+        {
+          "name": "verifier_key_version",
+          "type": "text",
+          "nullable": true,
+          "description": "Required for active EMAIL_VERIFY challenge; independent key ID for HMAC verifier."
+        }
+      ],
+      "constraints": [
+        "CHECK purpose in (EMAIL_VERIFY,LOGIN_MFA) in S01; add PASSWORD_RESET only at F01-03 P1. A later action-specific step-up proof requires its own reviewed lifecycle (S02b/PKI/signing gates), not repurposed S01 challenge rows.",
+        "CHECK state IN (ISSUED,CONSUMED,REVOKED,EXPIRED); CHECK attempt_count>=0 AND attempt_limit>0 AND attempt_count<=attempt_limit; CHECK expires_at>created_at; stale ISSUED row transitioned EXPIRED under lock before issuance; no dynamic NOW() index predicate.",
+        "UNIQUE(user_id,id) supports same-account challenge reference. Partial UNIQUE(user_id,purpose) WHERE purpose=EMAIL_VERIFY AND state=ISSUED; lock users row to rotate one active challenge on resend/expiry.",
+        "EMAIL_VERIFY ISSUED requires user_id, matching target_email_normalized, verifier_hmac, otp_derivation_key_version, verifier_key_version; non-null nonce_hash of high-entropy __Host-ts-register cookie. target matches current pending user under lock; compare registration nonce hash and HMAC constant-time with bounded attempts; generic response on disabled/verified.",
+        "LOGIN_MFA ISSUED requires nonce_hash HMAC/hash of high entropy preauth cookie, target_email_normalized, verifier_hmac and OTP derivation/verifier version fields NULL. Created only after correct password, binds user+auth_version_at_issue and fresh deadline; challengeId not sufficient.",
+        "Consume verification/login under challenge+account/factor lock and CAS state ISSUED; enforce attempts and current account version. Wrong/expired code responses do not mutate valid session. Scrub transient verifier/nonce/key-version metadata after terminal state as retention allows; retained proof/audit IDs not hard-deleted until references expire.",
+        "Wrong-code attempt increments/limit transition are committed before generic denial HTTP; never roll back rate counter. EMAIL_VERIFY/LOGIN_MFA nonce_hash unique when present; new login attempt revokes prior pending challenge bound to same observed preauth cookie, not unrelated devices.",
+        "CHECK ((state='CONSUMED') = (consumed_at IS NOT NULL)); eligible failed code reaches attempt_limit -> REVOKED, commit before denial; aggregate LOGIN_MFA issue/attempt quotas per account across challenge rows under user lock; preserve terminal rows for quota window.",
+        "CHECK (auth_version_at_issue>=1); CHECK (state<>'ISSUED' OR (nonce_hash IS NOT NULL AND ((purpose='EMAIL_VERIFY' AND target_email_normalized IS NOT NULL AND verifier_hmac IS NOT NULL AND otp_derivation_key_version IS NOT NULL AND verifier_key_version IS NOT NULL) OR (purpose='LOGIN_MFA' AND target_email_normalized IS NULL AND verifier_hmac IS NULL AND otp_derivation_key_version IS NULL AND verifier_key_version IS NULL)))); CHECK (state<>'ISSUED' OR attempt_count<attempt_limit). Terminal nonce/key scrub permitted.",
+        "S01 conservative LOGIN_MFA cumulative attempts under user lock: include possible-failure window expires_at > fresh_time - 15 min; fixed TTL, retain until expires_at + 15 min; may over-throttle, never undercount. Evaluate proof TTL with fresh authoritative UTC after locks, not transaction-start timestamp."
+      ],
+      "indexes": [
+        "(user_id,purpose,state,expires_at)",
+        "(target_email_normalized,purpose,expires_at)",
+        "(state,expires_at) for bounded expiration; no duplicate partial UNIQUE index",
+        "UNIQUE(nonce_hash) WHERE nonce_hash IS NOT NULL"
+      ],
+      "security": "Public enumeration-safe start, verifier only via auth service; short TTL/retention and no raw token logs.",
+      "status": "CURRENT_S01_CANDIDATE_NOT_EXECUTED",
+      "introduced_slice": "S01",
+      "owner": "M01"
+    },
+    {
+      "name": "iam.mfa_credentials",
+      "phase": "P0",
+      "purpose": "TOTP factors, secret held in restricted vault.",
+      "features": [
+        "F01-02",
+        "F01-04",
+        "F02-03"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "fk": "iam.users.id"
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "vault_secret_ref",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "verified_at",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "last_accepted_counter",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "revoked_at",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "enrollment_session_id",
+          "type": "uuid",
+          "nullable": true,
+          "description": "Pending factor bound to same live session after fresh password reauth; scrub when terminal if no retained need."
+        },
+        {
+          "name": "enrollment_expires_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "description": "Required on PENDING; server bounded enrollment TTL."
+        },
+        {
+          "name": "failed_attempt_count",
+          "type": "integer",
+          "nullable": false,
+          "default": "0"
+        }
+      ],
+      "constraints": [
+        "check kind=TOTP and state IN (PENDING,ACTIVE,REVOKED)",
+        "one ACTIVE per user/kind in P0; factor enrollment activated by actual TOTP verification",
+        "accept only counter not previously consumed; atomic under lock, short window; ACTIVE factor revoke increments auth_version at future recovery; pending replacement/exhaustion does NOT rotate account/session version; no disabling signer MFA requirement",
+        "UNIQUE(user_id,id); FK(user_id,enrollment_session_id) REFERENCES iam.sessions(user_id,id); PENDING requires enrollment session and expires_at; activate under factor+account lock only from same valid session and before deadline.",
+        "Partial UNIQUE(user_id,kind) WHERE state=ACTIVE; partial UNIQUE(user_id,kind) WHERE state=PENDING. New allowed pending enrollment revokes previous pending in same transaction; cannot replace active factor via enrollment endpoint unless reviewed recovery/replacement policy enabled.",
+        "Initial successful confirmation consumes TOTP counter as part of activation; concurrent confirms or login with same counter denied. Vault seed nonexportable beyond one-time provisioning response; delete unusable staged secret if DB creation fails/expired pending.",
+        "CHECK failed_attempt_count>=0; pending confirmation uses durable counter under user+factor lock. Five eligible invalid TOTP submissions exhaust factor, commit REVOKED before denial and retire secret; do not rotate on invalid request. Keep terminal factor rows at least quota window; account-wide staging limit across sessions/restarts.",
+        "Enrollment start password reauth shares durable password failure policy; PENDING creation limited under user lock (3 starts per 15 min). Exact rate/TTL profile in iam-account-delivery.md.",
+        "CHECK (last_accepted_counter IS NULL OR last_accepted_counter>=0); CHECK ((state='REVOKED') = (revoked_at IS NOT NULL)); CHECK (state<>'ACTIVE' OR (verified_at IS NOT NULL AND last_accepted_counter IS NOT NULL)); CHECK (state<>'PENDING' OR (verified_at IS NULL AND last_accepted_counter IS NULL AND enrollment_session_id IS NOT NULL AND enrollment_expires_at IS NOT NULL)).",
+        "Do not duplicate enrollment_session_id simple FK. Optional absent session has MATCH SIMPLE behavior; PENDING check requires non-null enrollment_session_id and mandatory composite FK(user_id,enrollment_session_id) proves exact session and same user. Future purpose/lifecycle widening requires explicit review."
+      ],
+      "indexes": [
+        "user_id,state"
+      ],
+      "security": "Auth service only can read secret via vault; QR seed exposed one time only to current self after password reauth; excluded from standard storage/logs.",
+      "status": "CURRENT_S01_CANDIDATE_NOT_EXECUTED",
+      "introduced_slice": "S01",
+      "owner": "M01"
+    },
+    {
+      "name": "ops.audit_events",
+      "phase": "P0",
+      "purpose": "Append-only sanitized actor/target/provenance/outcome audit events shared by Core transaction, platform-global events nullable workspace",
+      "features": [
+        "F01-01",
+        "F01-02",
+        "F01-04",
+        "F03-01",
+        "F14-01",
+        "F14-02",
+        "F14-03",
+        "F14-04",
+        "F14-05",
+        "F18-01"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "description": "opaque generated UUID",
+          "pk": true
+        },
+        {
+          "name": "workspace_id",
+          "type": "uuid",
+          "nullable": true,
+          "description": "platform events nullable",
+          "fk": "iam.workspaces.id"
+        },
+        {
+          "name": "actor_user_id",
+          "type": "uuid",
+          "nullable": true,
+          "description": "",
+          "fk": "iam.users.id"
+        },
+        {
+          "name": "actor_kind",
+          "type": "text",
+          "nullable": false,
+          "description": "S01 VISITOR/PREAUTH/ACCOUNT/SERVICE; SYSTEM is scope, not human actor; later actor labels gated."
+        },
+        {
+          "name": "actor_role",
+          "type": "text",
+          "nullable": false,
+          "description": "S01 ANONYMOUS/PREAUTH/SELF/SERVICE respectively; not client-supplied membership role."
+        },
+        {
+          "name": "service_principal_ref",
+          "type": "text",
+          "nullable": true,
+          "description": "S01 exact internal service names iam.core or notifications.email only when actor_kind=SERVICE."
+        },
+        {
+          "name": "correlation_id",
+          "type": "uuid",
+          "nullable": false,
+          "description": ""
+        },
+        {
+          "name": "event_type",
+          "type": "text",
+          "nullable": false,
+          "description": ""
+        },
+        {
+          "name": "resource_type",
+          "type": "text",
+          "nullable": false,
+          "description": ""
+        },
+        {
+          "name": "resource_id",
+          "type": "uuid",
+          "nullable": true,
+          "description": "polymorphic subject; resolve by scope, no generalized read by ID"
+        },
+        {
+          "name": "resource_version_ref",
+          "type": "text",
+          "nullable": true,
+          "description": ""
+        },
+        {
+          "name": "outcome",
+          "type": "text",
+          "nullable": false,
+          "description": "REQUESTED/SUCCESS/DENIED/FAILED/PENDING/UNKNOWN"
+        },
+        {
+          "name": "occurred_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "description": ""
+        },
+        {
+          "name": "reason_code",
+          "type": "text",
+          "nullable": true,
+          "description": ""
+        },
+        {
+          "name": "safe_metadata",
+          "type": "jsonb",
+          "nullable": false,
+          "description": "allowlisted non-secret minimized references"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "description": "authoritative server UTC timestamp",
+          "default": "now()"
+        },
+        {
+          "name": "scope_kind",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "scope_ref",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "account_user_id",
+          "type": "uuid",
+          "nullable": true,
+          "fk": "iam.users.id"
+        }
+      ],
+      "constraints": [
+        "events immutable INSERT-only through service policy; no user update/delete; actor correlation, service and tenant determined server-side.",
+        "Events that evidence durable transition appended atomically with authoritative command; log failure high-risk operation fail closed; denied/failed outcomes distinguished. Corrections new event referencing previous.",
+        "Hash chain/checkpoint is a future S07 or later design; no columns/claim in S01.",
+        "UNIQUE(workspace_id,id) for same-workspace tenant evidence foreign keys; null global rows cannot be used as tenant evidence source.",
+        "CHECK ((scope_kind='ACCOUNT' AND workspace_id IS NULL AND account_user_id IS NOT NULL AND scope_ref='account:'||account_user_id::text) OR (scope_kind='SYSTEM' AND workspace_id IS NULL AND account_user_id IS NULL AND scope_ref='system')) in S01; WORKSPACE scope added only at S02. Known pending user verified by server may be account subject; actor may be VISITOR or SERVICE, not implicitly account-authenticated.",
+        "No cross-scope inspection; ACCOUNT account owner/internal purpose operator only, SYSTEM internal operator; no workspace admin access or tenant evidence from account/global row. Safe correlation IDs only; no raw OTP or email in metadata.",
+        "S01 row-local authorization audit CHECK exactly one permitted branch: (scope_kind='ACCOUNT' AND actor_kind='VISITOR' AND actor_role='ANONYMOUS' AND actor_user_id IS NULL AND service_principal_ref IS NULL) OR (scope_kind='ACCOUNT' AND actor_kind='PREAUTH' AND actor_role='PREAUTH' AND actor_user_id IS NULL AND service_principal_ref IS NULL) OR (scope_kind='ACCOUNT' AND actor_kind='ACCOUNT' AND actor_role='SELF' AND actor_user_id IS NOT NULL AND actor_user_id=account_user_id AND service_principal_ref IS NULL) OR (scope_kind IN ('ACCOUNT','SYSTEM') AND actor_kind='SERVICE' AND actor_role='SERVICE' AND actor_user_id IS NULL AND service_principal_ref IS NOT NULL AND service_principal_ref IN ('iam.core','notifications.email')).",
+        "Visitor register/resend and pre-auth proof/login audit use distinct actor labels without a human actor id; ACCOUNT subject is resolved server-side and never implies authenticated self. Successful authenticated self mutations use ACCOUNT/SELF. Unknown-account events, if persisted, use SYSTEM/SERVICE with iam.core and sanitized reason, no fabricated subject. Worker service uses notifications.email. Allowlisted event/outcome/metadata determined by owner command, not client.",
+        "CHECK(outcome IN ('REQUESTED','SUCCESS','DENIED','FAILED','PENDING','UNKNOWN')); apply INSERT-only ordinary runtime privileges and verify negative actor/mutation tests against real PostgreSQL; no DBA/host tamper-proof claim."
+      ],
+      "indexes": [
+        "Future S02/S07 only, do not create in S01: (workspace_id,occurred_at DESC,id)",
+        "Future S02/S07 only, do not create in S01: (workspace_id,resource_type,resource_id,occurred_at,id)",
+        "(correlation_id)",
+        "(actor_user_id,occurred_at DESC)"
+      ],
+      "security": "Append service only, read actor/resource-scoped; global audit privileged platform auditor only; no default system admin raw logs/doc access. Null workspace NOT public.",
+      "status": "CURRENT_S01_CANDIDATE_NOT_EXECUTED",
+      "introduced_slice": "S01",
+      "owner": "M14"
+    },
+    {
+      "name": "ops.delivery_intents",
+      "phase": "P0",
+      "purpose": "One typed durable email delivery intent per committed EMAIL_VERIFY challenge; sole S01 transactional outbox and dispatch authority.",
+      "features": [
+        "F01-01",
+        "F18-01",
+        "F18-02",
+        "F18-03",
+        "F18-04",
+        "F18-05",
+        "F18-06"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "workspace_id",
+          "type": "uuid",
+          "nullable": true,
+          "fk": "iam.workspaces.id"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "recipient_user_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "target_scope_key",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "channel",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "template_key",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "logical_key",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "next_attempt_at",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "name": "attempt_count",
+          "type": "integer",
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "name": "last_error_code",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "scope_kind",
+          "type": "text",
+          "nullable": false,
+          "description": "ACCOUNT or WORKSPACE; derived server-side, null workspace never wildcard."
+        },
+        {
+          "name": "scope_ref",
+          "type": "text",
+          "nullable": false,
+          "description": "Non-null canonical account:<uuid> / workspace:<uuid>; exact check; no client-selected scope."
+        },
+        {
+          "name": "account_user_id",
+          "type": "uuid",
+          "nullable": true,
+          "description": "Account subject only in ACCOUNT branch; separate actor/recipient fields retain own role."
+        },
+        {
+          "name": "auth_challenge_id",
+          "type": "uuid",
+          "nullable": true,
+          "description": "Typed email OTP challenge ref; required when template_key=EMAIL_VERIFY; only ACCOUNT branch."
+        },
+        {
+          "name": "state_version",
+          "type": "bigint",
+          "nullable": false,
+          "default": "1",
+          "description": "Monotonic CAS for claim/reconcile, reconcile DTO stateVersion."
+        }
+      ],
+      "constraints": [
+        "S01 owner creates exactly one EMAIL_VERIFY intent atomically with the new challenge and append-only audit in register/explicit resend. No separate materialized event, payload, relay, or dispatch table. No credential/workspace/session created at registration.",
+        "S01 CHECK channel=EMAIL; P3 activate SMS/WHATSAPP only after provider approval and migration.",
+        "S01 CHECK state IN ('QUEUED','SENDING','ACCEPTED','FAILED','UNKNOWN','CANCELLED'); DELIVERED/BOUNCED deferred until verified receipt integration.",
+        "S01 DB CHECK(scope_kind='ACCOUNT' AND workspace_id IS NULL AND account_user_id IS NOT NULL AND scope_ref='account:'||account_user_id::text); widen only by reviewed migration when workspace workflows activate (not merely workspace creation). No SYSTEM or WORKSPACE execution in S01.",
+        "UNIQUE(scope_kind,scope_ref,id) is required by non-null scoped attempt FK; nullable workspace is not parent scope identity. UNIQUE(workspace_id,id) retained only for tenant-scoped child FK when a later WORKSPACE branch is activated. Scope identity immutable.",
+        "Composite FK(account_user_id,auth_challenge_id) REFERENCES iam.auth_challenges(user_id,id), both non-null for ACCOUNT EMAIL_VERIFY. Never MATCH SIMPLE bypass by missing mandatory subject/challenge. Preserve exact user, purpose, target, auth epoch, status, and current unexpired challenge guards under the ACCOUNT owner lock; FK alone does not prove purpose.",
+        "S01 DB CHECK(template_key='EMAIL_VERIFY' AND channel='EMAIL' AND auth_challenge_id IS NOT NULL AND recipient_user_id IS NOT NULL AND recipient_user_id=account_user_id). No future workspace-recipient scope/routes.",
+        "S01 DB CHECK(target_scope_key=scope_ref AND logical_key='email-verify:'||auth_challenge_id::text); auth_challenge_id and scope identity are server-derived, never request-supplied. UUID text is canonical lower-case. UNIQUE(auth_challenge_id) ensures one EMAIL_VERIFY intent per challenge; no redundant generic logical-key unique index in S01 (a later template/channel may introduce scoped uniqueness deliberately).",
+        "S01 owner creates intent from its exact new challenge, never accepts a caller-provided existing challenge/recipient binding. Treat scope, recipient, challenge, channel, template and both keys immutable after INSERT; worker has no privilege to update binding fields. Worker claim/preflight derive from exact typed intent row under user-first lock; recheck matching locked user/challenge, EMAIL_VERIFY purpose, pending account's normalized target, auth epoch, ISSUED state and fresh expiry. Wrong-purpose or changed-binding attempts denied/quarantined, not SMTP.",
+        "CHECK state_version>=1; claim increments state_version and creates durable attempt/fence in same transaction. No attempt/send for expired/revoked/consumed proof. Explicit resend chooses new challenge/intent; predecessor QUEUED cancelled atomically. Never cancel or retry old SENDING/UNKNOWN as known no-send; old mail cannot reactivate invalidated code.",
+        "S01 dispatch transitions: QUEUED -> SENDING with persisted attempt/fence; SENDING -> ACCEPTED only on known provider acceptance; known no-send -> QUEUED with next_attempt_at if current proof/attempt budget remains, otherwise FAILED; ambiguous or expired lease -> UNKNOWN, no automatic resend; superseded/expired QUEUED -> CANCELLED. In-flight old mail may arrive but code invalid.",
+        "CHECK (attempt_count>=0); CHECK ((state='QUEUED')=(next_attempt_at IS NOT NULL)); initial QUEUED next_attempt_at=fresh server/DB UTC.",
+        "No duplicate simple recipient_user_id/account_user_id/auth_challenge_id FKs: mandatory composite FK(account_user_id,auth_challenge_id) resolves existing challenge, challenge.user_id FK proves account existence, and non-null recipient equality proves recipient existence. Any future template or nullable/WORKSPACE scope widening must add needed keys/checks in the same migration and prove no null bypass."
+      ],
+      "indexes": [
+        "(state,next_attempt_at)"
+      ],
+      "security": "Restricted notification worker; ACCOUNT EMAIL_VERIFY resolves exact pending user and challenge, never detached payload. Owner binding is insert-only; worker column-update privileges limited to dispatch state/attempt metadata. OTP rendered in worker memory only using scoped derivation key; no raw OTP or destination/message body in intent, attempt, audit, logs or claim response. SMTP recipient address read from the validated authoritative user/challenge in worker memory. Cross-scope read/write denied. Mailpit is synthetic-only, never logs real mail.",
+      "status": "CURRENT_S01_CANDIDATE_NOT_EXECUTED",
+      "introduced_slice": "S01",
+      "owner": "M18"
+    },
+    {
+      "name": "ops.delivery_attempts",
+      "phase": "P0",
+      "purpose": "Provider attempt evidence and uncertainty",
+      "features": [
+        "F01-01",
+        "F18-01",
+        "F18-02",
+        "F18-03",
+        "F18-04",
+        "F18-05",
+        "F18-06"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "workspace_id",
+          "type": "uuid",
+          "nullable": true,
+          "fk": "iam.workspaces.id"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "intent_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "attempt_no",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "provider",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "provider_message_ref",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "attempt_state",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "fence",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "started_at",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "name": "completed_at",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "name": "error_code",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "scope_kind",
+          "type": "text",
+          "nullable": false,
+          "description": "ACCOUNT or WORKSPACE; derived server-side, null workspace never wildcard."
+        },
+        {
+          "name": "scope_ref",
+          "type": "text",
+          "nullable": false,
+          "description": "Non-null canonical account:<uuid> / workspace:<uuid>; exact check; no client-selected scope."
+        },
+        {
+          "name": "account_user_id",
+          "type": "uuid",
+          "nullable": true,
+          "description": "Account subject only in ACCOUNT branch; separate actor/recipient fields retain own role."
+        },
+        {
+          "name": "lease_expires_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "description": "Durable lease deadline; expired SENDING becomes UNKNOWN and never reclaims blindly."
+        },
+        {
+          "name": "provider_account_ref",
+          "type": "text",
+          "nullable": false,
+          "description": "Non-secret configured adapter account logical namespace; S01 synthetic adapter only, no raw provider credential."
+        }
+      ],
+      "constraints": [
+        "Durable SENDING marker before provider call; UNKNOWN after ambiguous timeout, reconcile before retry; no exactly-once guarantee external provider",
+        "S01 CHECK(scope_kind='ACCOUNT' AND workspace_id IS NULL AND account_user_id IS NOT NULL AND scope_ref='account:'||account_user_id::text). Future WORKSPACE dispatch requires an explicit migration.",
+        "UNIQUE(scope_kind,scope_ref,id); non-null parent FK binding; UNIQUE(workspace_id,id) retained only for tenant-scoped child FK, whose workspace_id is NOT NULL. Scope identity immutable.",
+        "FK(scope_kind,scope_ref,intent_id) REFERENCES ops.delivery_intents(scope_kind,scope_ref,id); UNIQUE(scope_kind,scope_ref,intent_id,attempt_no); UNIQUE(fence) where fence is opaque persisted UUID string.",
+        "CHECK attempt_no>0; CHECK lease_expires_at>started_at; state transition CAS exact intent+scope+attempt fence. Only active lease worker records known result; late/uncertain result routed to explicit privileged reconciliation, no second send while ambiguity remains. Exact provider receipt namespace remains gated.",
+        "Known no-send failure allows controlled retry while challenge active and cooldown/limit met; timeout/ambiguous completion UNKNOWN. Compare equivalent duplicate result to immutable terminal result, reject mismatched payload.",
+        "Partial UNIQUE(provider,provider_account_ref,provider_message_ref) WHERE provider_message_ref IS NOT NULL; one provider message may bind only one attempt across scopes. Receipt callback event ref and receipt lifecycle deferred until P3 actual provider gate.",
+        "S01 CHECK attempt_state IN ('SENDING','ACCEPTED','FAILED','UNKNOWN'); no delivered/bounced receipt state yet. UNKNOWN never requeues S01 old intent; privileged exact verified late evidence may annotate/resolve but no second send. Partial UNIQUE(intent_id) WHERE attempt_state='SENDING'; CHECK ((attempt_state='SENDING')=(completed_at IS NULL)); attempt_no assigned by incremented intent attempt_count under same lock; new distinct fence per attempt.",
+        "S01 DB CHECK(scope_kind='ACCOUNT' AND workspace_id IS NULL AND account_user_id IS NOT NULL); widen only by reviewed migration when workspace workflows activate (not merely workspace creation). No SYSTEM or WORKSPACE execution in S01.",
+        "Eligibility/fence/lease uses fresh UTC after lock and immediate provider preflight, not transaction-start time. No DB transaction over SMTP. Unknown on lost lease, no second auto dispatch; late response cannot publish known acceptance without current fence.",
+        "No duplicate simple intent_id/account_user_id FKs. Mandatory composite FK(scope_kind,scope_ref,intent_id) proves existing parent with exact non-null ACCOUNT scope; CHECK(scope_ref='account:'||account_user_id::text) and parent's own same-account guards prove subject existence. All fields involved are non-null in S01; future scope widening requires review and added FK/check if needed."
+      ],
+      "indexes": [
+        "UNIQUE(scope_kind,scope_ref,intent_id,attempt_no) supplies lookup; no duplicate index",
+        "(attempt_state,lease_expires_at)",
+        "Partial unique provider namespace + message ref lookup, no duplicate index"
+      ],
+      "security": "Store provider status not raw callback body, destination/contact secret; old assignment revoked prevents new attempts. Retention policy GATE.",
+      "status": "CURRENT_S01_CANDIDATE_NOT_EXECUTED",
+      "introduced_slice": "S01",
+      "owner": "M18"
+    }
+  ],
+  "foreign_key_candidates": [
+    {
+      "from_table": "iam.workspaces",
+      "from_column": "personal_owner_user_id",
+      "to_table": "iam.users",
+      "to_column": "id",
+      "nullable": true,
+      "guard": "See table composite scope/subject guards; no outside-slice FK."
+    },
+    {
+      "from_table": "iam.memberships",
+      "from_column": "workspace_id",
+      "to_table": "iam.workspaces",
+      "to_column": "id",
+      "nullable": false,
+      "guard": "See table composite scope/subject guards; no outside-slice FK."
+    },
+    {
+      "from_table": "iam.memberships",
+      "from_column": "user_id",
+      "to_table": "iam.users",
+      "to_column": "id",
+      "nullable": false,
+      "guard": "See table composite scope/subject guards; no outside-slice FK."
+    },
+    {
+      "from_table": "iam.password_credentials",
+      "from_column": "user_id",
+      "to_table": "iam.users",
+      "to_column": "id",
+      "nullable": false,
+      "guard": "See table composite scope/subject guards; no outside-slice FK."
+    },
+    {
+      "from_table": "iam.sessions",
+      "from_column": "user_id",
+      "to_table": "iam.users",
+      "to_column": "id",
+      "nullable": false,
+      "guard": "See table composite scope/subject guards; no outside-slice FK."
+    },
+    {
+      "from_table": "iam.auth_challenges",
+      "from_column": "user_id",
+      "to_table": "iam.users",
+      "to_column": "id",
+      "nullable": false,
+      "guard": "See table composite scope/subject guards; no outside-slice FK."
+    },
+    {
+      "from_table": "iam.mfa_credentials",
+      "from_column": "user_id",
+      "to_table": "iam.users",
+      "to_column": "id",
+      "nullable": false,
+      "guard": "See table composite scope/subject guards; no outside-slice FK."
+    },
+    {
+      "from_table": "ops.audit_events",
+      "from_column": "workspace_id",
+      "to_table": "iam.workspaces",
+      "to_column": "id",
+      "nullable": true,
+      "guard": "See table composite scope/subject guards; no outside-slice FK."
+    },
+    {
+      "from_table": "ops.audit_events",
+      "from_column": "actor_user_id",
+      "to_table": "iam.users",
+      "to_column": "id",
+      "nullable": true,
+      "guard": "See table composite scope/subject guards; no outside-slice FK."
+    },
+    {
+      "from_table": "ops.audit_events",
+      "from_column": "account_user_id",
+      "to_table": "iam.users",
+      "to_column": "id",
+      "nullable": true,
+      "guard": "See table composite scope/subject guards; no outside-slice FK."
+    },
+    {
+      "from_table": "ops.delivery_intents",
+      "from_column": "workspace_id",
+      "to_table": "iam.workspaces",
+      "to_column": "id",
+      "nullable": true,
+      "guard": "See table composite scope/subject guards; no outside-slice FK."
+    },
+    {
+      "from_table": "ops.delivery_attempts",
+      "from_column": "workspace_id",
+      "to_table": "iam.workspaces",
+      "to_column": "id",
+      "nullable": true,
+      "guard": "See table composite scope/subject guards; no outside-slice FK."
+    }
+  ],
+  "dependency_order": [
+    [
+      "iam.users"
+    ],
+    [
+      "iam.auth_challenges"
+    ],
+    [
+      "iam.password_credentials"
+    ],
+    [
+      "iam.sessions"
+    ],
+    [
+      "iam.workspaces"
+    ],
+    [
+      "iam.memberships"
+    ],
+    [
+      "iam.mfa_credentials"
+    ],
+    [
+      "ops.audit_events"
+    ],
+    [
+      "ops.delivery_intents"
+    ],
+    [
+      "ops.delivery_attempts"
+    ]
+  ],
+  "notes": [
+    "Current S01 only; future physical designs retired to historical ZIP, never create full catalog.",
+    "S01 includes minimal personal workspace and owner support needed atomically at email verification; organization operations not active.",
+    "All FK anchors resolve within current migration; composite guards need real SQL and race tests.",
+    "No SQL generated or applied.",
+    "Generic ops.idempotency_records deferred; no S01 operation requires stored request/response replay. Unique account/challenge/delivery intent, state CAS and one-use token/attempt fences suffice. Introduce only when a concrete later command requires scoped request replay.",
+    "Greenfield S01=10 tables/138 columns/12 simple FK anchors plus 3 explicitly required composite FK constraints in constraints. The old 11-table materialized event design is historical, not a migration instruction. Typed delivery intent is itself the transactional outbox; proof of atomic owner write/audit and single-current-claim fencing, no blind retry after ambiguous send, and no stale proof (no transport exactly-once guarantee) remains mandatory P01a/b. No runtime claimed.",
+    "No redundant simple FKs for typed bindings already proven by mandatory composite FK and S01 exact non-null checks; future branch/nullable changes require explicit FK/check re-evaluation. 12 simple + 3 composite FKs, not 12 total constraints.",
+    "S01 physical candidate. All simple and composite FKs use ON UPDATE NO ACTION ON DELETE NO ACTION, immediate, non-deferrable. No implicit cascade. Absent default means no DB default. Primary UUIDs are supplied by the owner. See database-schema.md for access paths and retention boundaries.",
+    "Column nullable describes base SQL nullability. Current branch CHECKs may be stricter. Only ACCOUNT may be dispatched. KEY values and checks are evaluated on the current row. Purpose, freshness, exact-one child and current membership invariants also require owner transactions."
+  ]
+}

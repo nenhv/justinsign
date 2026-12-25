@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrustSign — Nền tảng Ký kết và Xác minh Tài liệu Điện tử</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#260559',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDE8F7',
+        'on-primary-container': '#260559',
+        'secondary': '#4A14D4',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFEAFF',
+        'on-secondary-container': '#2B009E',
+        'tertiary': '#0053DB',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#EEF0FF',
+        'on-tertiary-container': '#002A78',
+        'amber-action': '#FFC82C',
+        'on-amber-action': '#1E1B2E',
+        'stamp-red': '#E03E2D',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'background': '#F4F4F6',
+        'on-background': '#1E1B2E',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F7F7F9',
+        'surface-panel': '#E4E5EC',
+        'surface-container': '#ECECF1',
+        'on-surface': '#1E1B2E',
+        'on-surface-variant': '#5B586B',
+        'outline': '#8C899C',
+        'outline-variant': '#D9DBE4',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Public Site Header -->
+  <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-gutter-md sm:px-gutter-xl py-gutter-sm min-h-16 flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-xl">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm min-h-[44px] rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary shrink-0">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="16" height="16" rx="4" fill="#4A14D4"></rect>
+            <rect x="10" y="10" width="16" height="16" rx="4" fill="#260559"></rect>
+            <path d="M14.5 18L17 20.5L22 15.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary tracking-tight">TrustSign</span>
+        </a>
+
+        <nav aria-label="Điều hướng chính" class="flex flex-wrap items-center gap-gutter-sm sm:gap-gutter-lg">
+          <a href="#quy-trinh" class="inline-flex items-center min-h-[44px] px-gutter-xs text-on-surface-variant hover:text-on-surface font-label text-label-md rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Quy trình</span>
+          </a>
+          <a href="#tinh-nang" class="inline-flex items-center min-h-[44px] px-gutter-xs text-on-surface-variant hover:text-on-surface font-label text-label-md rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Tính năng</span>
+          </a>
+          <a href="#phong-ban" class="inline-flex items-center min-h-[44px] px-gutter-xs text-on-surface-variant hover:text-on-surface font-label text-label-md rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Giải pháp</span>
+          </a>
+          <a href="#bao-mat" class="inline-flex items-center min-h-[44px] px-gutter-xs text-on-surface-variant hover:text-on-surface font-label text-label-md rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Bảo mật PKI</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <a href="../signin/SignIn.html" class="inline-flex items-center justify-center px-gutter-md min-h-[44px] rounded-full border border-outline-variant bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Đăng nhập</span>
+        </a>
+        <a data-component-id="button-primary-pill" data-component-type="button" data-component-variant="primary" href="../signup-start/SignupStart.html" class="inline-flex items-center justify-center px-gutter-lg min-h-[44px] rounded-full bg-primary text-on-primary hover:bg-secondary font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Tạo tài khoản</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1 flex flex-col">
+    <!-- Hero Section -->
+    <section class="bg-primary text-on-primary">
+      <div class="max-w-[1440px] mx-auto px-gutter-md sm:px-gutter-xl py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm w-fit">
+            Nền tảng Ký số PKI Nội bộ &amp; Trợ lý AI Tài liệu
+          </span>
+
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-primary text-balance">
+            Ký kết và xác minh tài liệu điện tử
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-primary-container max-w-prose text-pretty">
+            Gửi, ký số bằng hạ tầng PKI nội bộ, xác minh tính toàn vẹn và rà soát điều khoản hợp đồng cùng trợ lý AI trên một nền tảng thống nhất, minh bạch và dễ sử dụng.
+          </p>
+
+          <!-- Primary & Secondary Actions -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a data-component-id="button-amber-toolbar" data-component-type="button" data-component-variant="amber" href="../signup-start/SignupStart.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg min-h-[44px] rounded-sm bg-amber-action text-on-amber-action font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Tạo tài khoản miễn phí</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="../signin/SignIn.html" class="inline-flex items-center justify-center px-gutter-lg min-h-[44px] rounded-sm border border-primary-container text-on-primary hover:bg-secondary font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Đăng nhập</span>
+              </a>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-container">
+              Hệ thống đồ án tốt nghiệp sử dụng chứng thư số CA nội bộ và trợ lý AI phân tích tài liệu an toàn.
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Right: Live Workspace Preview Card -->
+        <div class="lg:col-span-6 bg-surface text-on-surface rounded-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Không gian làm việc TrustSign</span>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Trợ lý AI sẵn sàng</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <div class="p-gutter-md rounded-sm bg-surface-subtle border border-outline-variant flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Người ký đại diện</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Minh Nguyễn</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">minh@example.test</span>
+            </div>
+            <div class="p-gutter-md rounded-sm bg-surface-subtle border border-outline-variant flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Dấu vân tay chứng thư</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary">SHA-256: 9F4A••••E31B</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Cấp bởi TrustSign Internal CA</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md rounded-sm bg-primary-container/40 border border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">verified</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Hợp đồng dịch vụ — Hồ sơ #TS-2026</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">2/2 chữ ký hợp lệ · Lưu trữ và lập chỉ mục tự động</span>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Đã ký số</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities Strip -->
+    <section class="bg-surface border-b border-outline-variant py-gutter-lg">
+      <div class="max-w-[1440px] mx-auto px-gutter-md sm:px-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant shrink-0">
+          Kiến trúc cốt lõi của nền tảng TrustSign
+        </span>
+        <div class="flex flex-wrap items-center gap-gutter-lg text-on-surface">
+          <span data-design-text-token="title-md" class="font-headline text-title-md">Quản lý tài liệu</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md">PKI nội bộ</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md">Xác minh SHA-256</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md">Trợ lý AI an toàn</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md">Nhật ký kiểm toán</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Pillars: Create, Sign, Verify & Manage -->
+    <section id="quy-trinh" class="max-w-[1440px] w-full mx-auto px-gutter-md sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs max-w-2xl">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+          Chu trình ký kết khép kín với TrustSign
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Kết nối liền mạch từ khâu chuẩn bị tài liệu, ký số điện tử đến xác minh tính toàn vẹn và quản lý lưu trữ tập trung.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
+          <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">edit_document</span>
+          </div>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">1. Khởi tạo &amp; Quản lý</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Tải lên tài liệu PDF, thiết lập danh sách người nhận, gán trường ký trực quan và theo dõi tiến độ xử lý theo thời gian thực.
+          </p>
+        </article>
+
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
+          <div class="w-11 h-11 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">draw</span>
+          </div>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">2. Ký số PKI nội bộ</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Thực hiện ký điện tử nhanh chóng trên trình duyệt với cặp khóa và chứng thư số được cấp phát từ hệ thống Internal CA.
+          </p>
+        </article>
+
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
+          <div class="w-11 h-11 rounded-md bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">verified_user</span>
+          </div>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">3. Xác minh &amp; Trợ lý AI</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Kiểm tra tính toàn vẹn tài liệu qua mã băm SHA-256 và sử dụng AI để tóm tắt điều khoản, phát hiện rủi ro trước khi ký.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Core Platform Suite Grid (6 Cards) -->
+    <section id="tinh-nang" class="bg-surface border-y border-outline-variant py-gutter-xl">
+      <div class="max-w-[1440px] mx-auto px-gutter-md sm:px-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Hệ sinh thái tính năng TrustSign</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Các mô-đun được thiết kế đồng bộ để đáp ứng nhu cầu ký kết, xác minh và quản trị tài liệu an toàn.
+            </p>
+          </div>
+          <a href="../signup-start/SignupStart.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-md text-tertiary hover:underline rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span>Bắt đầu trải nghiệm</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <div class="p-gutter-lg rounded-md border border-outline-variant bg-surface-subtle flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ký số điện tử (eSignature)</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Hỗ trợ tạo chữ ký, chọn con dấu, đặt trường thông tin và hoàn tất ký kết trên cả máy tính lẫn thiết bị di động.
+              </p>
+            </div>
+            <a href="../signup-start/SignupStart.html" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-tertiary hover:underline w-fit">Tìm hiểu Ký số →</a>
+          </div>
+
+          <div class="p-gutter-lg rounded-md border border-outline-variant bg-surface-subtle flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kho lưu trữ &amp; Quản lý hồ sơ</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Tập trung toàn bộ tài liệu chờ ký, đã hoàn tất và bản nháp với bộ lọc thông minh theo trạng thái và người tham gia.
+              </p>
+            </div>
+            <a href="../signin/SignIn.html" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-tertiary hover:underline w-fit">Truy cập Kho tài liệu →</a>
+          </div>
+
+          <div class="p-gutter-lg rounded-md border border-outline-variant bg-surface-subtle flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Hạ tầng PKI nội bộ</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Tự động hóa quy trình cấp phát, gia hạn và thu hồi chứng thư số nội bộ phục vụ ký kết trong phạm vi tổ chức.
+              </p>
+            </div>
+            <a href="#bao-mat" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-tertiary hover:underline w-fit">Xem kiến trúc PKI →</a>
+          </div>
+
+          <div class="p-gutter-lg rounded-md border border-outline-variant bg-surface-subtle flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Xác minh tính toàn vẹn</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Đối chiếu mã băm SHA-256 và chuỗi chứng thư số để phát hiện tức thì mọi thay đổi trái phép sau khi ký.
+              </p>
+            </div>
+            <a href="#quy-trinh" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-tertiary hover:underline w-fit">Quy trình xác minh →</a>
+          </div>
+
+          <div class="p-gutter-lg rounded-md border border-outline-variant bg-surface-subtle flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Trợ lý AI tài liệu an toàn</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Tóm tắt nội dung hợp đồng, trích xuất nghĩa vụ quan trọng và hỗ trợ hỏi đáp trực tiếp trong quá trình xem xét tài liệu.
+              </p>
+            </div>
+            <a href="#phong-ban" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-tertiary hover:underline w-fit">Ứng dụng Trợ lý AI →</a>
+          </div>
+
+          <div class="p-gutter-lg rounded-md border border-outline-variant bg-surface-subtle flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Nhật ký kiểm toán (Audit Trail)</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Lưu vết đầy đủ từng sự kiện khởi tạo, gửi, xem và ký tài liệu kèm dấu thời gian phục vụ đối soát minh bạch.
+              </p>
+            </div>
+            <a href="../signin/SignIn.html" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-tertiary hover:underline w-fit">Xem lịch sử hồ sơ →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solutions by Team (Interactive Tabs matching DocuSign Landing) -->
+    <section id="phong-ban" class="max-w-[1440px] w-full mx-auto px-gutter-md sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Phù hợp cho mọi phòng ban</h2>
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Giải pháp theo phòng ban">
+          <button type="button" role="tab" aria-selected="true" onclick="selectTeam(&#39;legal&#39;, this)" class="team-tab min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">Pháp chế</button>
+          <button type="button" role="tab" aria-selected="false" onclick="selectTeam(&#39;hr&#39;, this)" class="team-tab min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">Nhân sự</button>
+          <button type="button" role="tab" aria-selected="false" onclick="selectTeam(&#39;sales&#39;, this)" class="team-tab min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">Kinh doanh</button>
+          <button type="button" role="tab" aria-selected="false" onclick="selectTeam(&#39;ops&#39;, this)" class="team-tab min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">Vận hành</button>
+        </div>
+      </div>
+
+      <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <span id="team-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm w-fit">TrustSign cho Pháp chế</span>
+          <h3 id="team-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Rà soát điều khoản nhanh chóng và kiểm soát toàn vẹn hồ sơ
+          </h3>
+          <p id="team-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Sử dụng trợ lý AI để tóm tắt hợp đồng dài, phát hiện các điều khoản bất lợi và lưu trữ bản đã ký với chữ ký số PKI nội bộ kèm nhật ký kiểm toán chi tiết.
+          </p>
+        </div>
+        <div class="lg:col-span-5 grid grid-cols-2 gap-gutter-md">
+          <div class="p-gutter-md rounded-sm bg-surface-subtle border border-outline-variant flex flex-col gap-gutter-xs">
+            <span id="team-stat1" data-design-text-token="display-lg" class="font-headline text-display-lg text-primary tabular-nums">78%</span>
+            <span id="team-stat1-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Rút ngắn thời gian rà soát</span>
+          </div>
+          <div class="p-gutter-md rounded-sm bg-surface-subtle border border-outline-variant flex flex-col gap-gutter-xs">
+            <span id="team-stat2" data-design-text-token="display-lg" class="font-headline text-display-lg text-primary tabular-nums">100%</span>
+            <span id="team-stat2-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Lưu vết băm SHA-256</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & PKI Strip -->
+    <section id="bao-mat" class="bg-surface-subtle border-y border-outline-variant py-gutter-lg">
+      <div class="max-w-[1440px] mx-auto px-gutter-md sm:px-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">shield_lock</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Bảo mật Hạ tầng PKI Nội bộ &amp; Kiểm soát Truy cập</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-label text-label-sm text-on-surface">Internal Root CA</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-label text-label-sm text-on-surface">Toàn vẹn SHA-256</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-label text-label-sm text-on-surface">Phân quyền RBAC</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-label text-label-sm text-on-surface">Audit Log</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Conversion Banner -->
+    <section class="bg-primary text-on-primary py-gutter-xl">
+      <div class="max-w-[1440px] mx-auto px-gutter-md sm:px-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary">
+            Sẵn sàng số hóa quy trình ký kết của bạn?
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container">
+            Tạo tài khoản hoặc đăng nhập để trải nghiệm không gian quản lý tài liệu và ký số PKI nội bộ.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+          <a data-component-id="button-amber-toolbar" data-component-type="button" data-component-variant="amber" href="../signup-start/SignupStart.html" class="inline-flex items-center justify-center px-gutter-lg min-h-[44px] rounded-sm bg-amber-action text-on-amber-action font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Tạo tài khoản</span>
+          </a>
+          <a href="../signin/SignIn.html" class="inline-flex items-center justify-center px-gutter-lg min-h-[44px] rounded-sm border border-primary-container text-on-primary hover:bg-secondary font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Đăng nhập</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full Site Footer -->
+  <footer class="bg-surface border-t border-outline-variant py-gutter-xl">
+    <div class="max-w-[1440px] mx-auto px-gutter-md sm:px-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Sản phẩm</span>
+          <a href="#tinh-nang" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Ký số điện tử</a>
+          <a href="#tinh-nang" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Kho lưu trữ tài liệu</a>
+          <a href="#bao-mat" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">PKI nội bộ (Internal CA)</a>
+          <a href="#tinh-nang" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Trợ lý AI tài liệu</a>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Giải pháp</span>
+          <a href="#phong-ban" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Pháp chế &amp; Tuân thủ</a>
+          <a href="#phong-ban" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Nhân sự (HR)</a>
+          <a href="#phong-ban" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Kinh doanh</a>
+          <a href="#phong-ban" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Vận hành nội bộ</a>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Tài khoản</span>
+          <a href="../signup-start/SignupStart.html" class="font-body text-body-sm text-tertiary hover:underline">Tạo tài khoản</a>
+          <a href="../signin/SignIn.html" class="font-body text-body-sm text-tertiary hover:underline">Đăng nhập</a>
+          <a href="#quy-trinh" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Quy trình ký kết</a>
+          <a href="#bao-mat" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Kiến trúc bảo mật</a>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Thông tin đồ án</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Hệ thống nguyên mẫu (Prototype)</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Chứng thư CA nội bộ thử nghiệm</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Không phải CA công cộng</span>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          TrustSign © 2026 · Đồ án tốt nghiệp Ký kết &amp; Quản lý Tài liệu Điện tử · CA nội bộ không thay thế CA công cộng.
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+          Tiếng Việt
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TEAM_DATA = {
+      legal: {
+        badge: 'TrustSign cho Pháp chế',
+        title: 'Rà soát điều khoản nhanh chóng và kiểm soát toàn vẹn hồ sơ',
+        desc: 'Sử dụng trợ lý AI để tóm tắt hợp đồng dài, phát hiện các điều khoản bất lợi và lưu trữ bản đã ký với chữ ký số PKI nội bộ kèm nhật ký kiểm toán chi tiết.',
+        stat1: '78%',
+        stat1Label: 'Rút ngắn thời gian rà soát',
+        stat2: '100%',
+        stat2Label: 'Lưu vết băm SHA-256'
+      },
+      hr: {
+        badge: 'TrustSign cho Nhân sự',
+        title: 'Số hóa hợp đồng lao động và hồ sơ tiếp nhận nhân sự mới',
+        desc: 'Gửi hàng loạt thư mời nhận việc, thỏa thuận bảo mật và theo dõi trạng thái hoàn tất của từng ứng viên ngay trên bảng điều khiển tập trung.',
+        stat1: '3x',
+        stat1Label: 'Tốc độ hoàn tất hồ sơ',
+        stat2: '24/7',
+        stat2Label: 'Ký mọi lúc trên di động'
+      },
+      sales: {
+        badge: 'TrustSign cho Kinh doanh',
+        title: 'Chốt hợp đồng dịch vụ nhanh hơn với quy trình ký liền mạch',
+        desc: 'Khởi tạo hợp đồng từ mẫu chuẩn, gửi liên kết ký trực tiếp và nhận thông báo tức thì ngay khi đối tác hoàn tất ký kết.',
+        stat1: '82%',
+        stat1Label: 'Hoàn tất ký trong 15 phút',
+        stat2: '0',
+        stat2Label: 'Thất lạc bản cứng'
+      },
+      ops: {
+        badge: 'TrustSign cho Vận hành',
+        title: 'Chuẩn hóa phê duyệt nội bộ với chứng thư PKI riêng biệt',
+        desc: 'Quản lý vòng đời chứng thư số cho từng phòng ban, phân quyền truy cập rõ ràng và xác minh tính hợp lệ của tài liệu nội bộ bất kỳ lúc nào.',
+        stat1: 'SHA-256',
+        stat1Label: 'Chuẩn băm kiểm tra toàn vẹn',
+        stat2: 'RBAC',
+        stat2Label: 'Phân quyền theo vai trò'
+      }
+    };
+
+    function selectTeam(key, btn) {
+      const data = TEAM_DATA[key];
+      if (!data) return;
+      document.querySelectorAll('.team-tab').forEach(tab => {
+        tab.setAttribute('aria-selected', 'false');
+        tab.className = 'team-tab min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary';
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'team-tab min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary';
+
+      document.getElementById('team-badge').textContent = data.badge;
+      document.getElementById('team-title').textContent = data.title;
+      document.getElementById('team-desc').textContent = data.desc;
+      document.getElementById('team-stat1').textContent = data.stat1;
+      document.getElementById('team-stat1-label').textContent = data.stat1Label;
+      document.getElementById('team-stat2').textContent = data.stat2;
+      document.getElementById('team-stat2-label').textContent = data.stat2Label;
+    }
+  </script>
+
+
+</body></html>

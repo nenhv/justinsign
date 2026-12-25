@@ -1,0 +1,1546 @@
+{
+  "status": "CURRENT_S01_ONLY_FUTURE_ROADMAP",
+  "features": [
+    {
+      "feature_id": "F01-01",
+      "phase": "P0",
+      "activation_slice": "S01",
+      "status": "PRIMARY_CURRENT_SCOPE",
+      "current_table_ids": [
+        "iam.users",
+        "iam.password_credentials",
+        "iam.auth_challenges",
+        "iam.workspaces",
+        "iam.memberships",
+        "ops.delivery_intents",
+        "ops.delivery_attempts",
+        "ops.audit_events"
+      ],
+      "current_operation_ids": [
+        "registerAccount",
+        "resendEmailVerification",
+        "verifyEmailProof"
+      ],
+      "current_event_ids": [
+        "iam.email_verification_requested.v1",
+        "iam.account_verified.v1"
+      ],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F01-02",
+      "phase": "P0",
+      "activation_slice": "S01",
+      "status": "PRIMARY_CURRENT_SCOPE",
+      "current_table_ids": [
+        "iam.users",
+        "iam.password_credentials",
+        "iam.sessions",
+        "iam.auth_challenges",
+        "iam.mfa_credentials",
+        "ops.audit_events"
+      ],
+      "current_operation_ids": [
+        "loginPassword",
+        "verifyLoginMfa",
+        "beginMfaEnrollment",
+        "confirmMfaEnrollment",
+        "getAccountSessions"
+      ],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F01-03",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F01-04",
+      "phase": "P0",
+      "activation_slice": "S01",
+      "status": "PRIMARY_CURRENT_SCOPE",
+      "current_table_ids": [
+        "iam.users",
+        "iam.sessions",
+        "iam.auth_challenges",
+        "iam.mfa_credentials",
+        "ops.audit_events"
+      ],
+      "current_operation_ids": [
+        "loginPassword",
+        "getAccountSessions",
+        "revokeAccountSession",
+        "logout"
+      ],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F01-05",
+      "phase": "P3",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F02-01",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F02-02",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F02-03",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN",
+      "related_current_operation_refs": [
+        "beginMfaEnrollment"
+      ],
+      "related_current_operation_note": "Navigation/reference to F01-02 current MFA capability only; F02-03 future preferences have no active physical/API contract."
+    },
+    {
+      "feature_id": "F02-04",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F03-01",
+      "phase": "P0",
+      "activation_slice": "S02",
+      "status": "PARTIAL_S01_SUPPORT",
+      "current_table_ids": [
+        "iam.users",
+        "iam.workspaces",
+        "iam.memberships",
+        "ops.audit_events"
+      ],
+      "current_operation_ids": [
+        "verifyEmailProof"
+      ],
+      "current_event_ids": [
+        "iam.account_verified.v1"
+      ],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F03-02",
+      "phase": "P1",
+      "activation_slice": "S02",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F03-03",
+      "phase": "P1",
+      "activation_slice": "S02",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F03-04",
+      "phase": "P0",
+      "activation_slice": "S03",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F03-05",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F03-06",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F03-07",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F03-08",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F04-01",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F04-02",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F04-03",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F05-01",
+      "phase": "P0",
+      "activation_slice": "S03",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F05-02",
+      "phase": "P0",
+      "activation_slice": "S03",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F05-03",
+      "phase": "P0",
+      "activation_slice": "S03",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F05-04",
+      "phase": "P0",
+      "activation_slice": "S03",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F05-05",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F05-06",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F05-07",
+      "phase": "P3",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F05-08",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F05-09",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F06-01",
+      "phase": "P0",
+      "activation_slice": "S04",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F06-02",
+      "phase": "P0",
+      "activation_slice": "S04",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F06-03",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F06-04",
+      "phase": "P0",
+      "activation_slice": "S04",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F06-05",
+      "phase": "P0",
+      "activation_slice": "S04",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F06-06",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F06-07",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F06-08",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F06-09",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F06-10",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F07-01",
+      "phase": "P0",
+      "activation_slice": "S04",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F07-02",
+      "phase": "P0",
+      "activation_slice": "S04",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F07-03",
+      "phase": "P0",
+      "activation_slice": "S04",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F07-04",
+      "phase": "P0",
+      "activation_slice": "S04",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F07-05",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F07-06",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F07-07",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F07-08",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F07-09",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F07-10",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F08-01",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F08-02",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F08-03",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F08-04",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F08-05",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F08-06",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F09-01",
+      "phase": "P0",
+      "activation_slice": "S04",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F09-02",
+      "phase": "P0",
+      "activation_slice": "S04",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F09-03",
+      "phase": "P0",
+      "activation_slice": "S04",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F09-04",
+      "phase": "P0",
+      "activation_slice": "S06",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F09-05",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F09-06",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F09-07",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F09-08",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F10-01",
+      "phase": "P0",
+      "activation_slice": "S04",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F10-02",
+      "phase": "P0",
+      "activation_slice": "S04",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F10-03",
+      "phase": "P0",
+      "activation_slice": "S06",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F10-04",
+      "phase": "P0",
+      "activation_slice": "S06",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F10-05",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F10-06",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F10-07",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F10-08",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F10-09",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F10-10",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F10-11",
+      "phase": "P3",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F11-01",
+      "phase": "P0",
+      "activation_slice": "S05",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F11-02",
+      "phase": "P0",
+      "activation_slice": "S05",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F11-03",
+      "phase": "P0",
+      "activation_slice": "S05",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F11-04",
+      "phase": "P0",
+      "activation_slice": "S05",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F11-05",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F11-06",
+      "phase": "P3",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F12-01",
+      "phase": "P0",
+      "activation_slice": "S06",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F12-02",
+      "phase": "P0",
+      "activation_slice": "S06",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F12-03",
+      "phase": "P0",
+      "activation_slice": "S06",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F12-04",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F13-01",
+      "phase": "P0",
+      "activation_slice": "S06",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F13-02",
+      "phase": "P0",
+      "activation_slice": "S06",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F13-03",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F13-04",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F14-01",
+      "phase": "P0",
+      "activation_slice": "S07",
+      "status": "PARTIAL_S01_SUPPORT",
+      "current_table_ids": [
+        "ops.audit_events"
+      ],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F14-02",
+      "phase": "P0",
+      "activation_slice": "S07",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F14-03",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F14-04",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F14-05",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F14-06",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F15-01",
+      "phase": "P0",
+      "activation_slice": "S08",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F15-02",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F15-03",
+      "phase": "P0",
+      "activation_slice": "S08",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F15-04",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F15-05",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F15-06",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F15-07",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F15-08",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F16-01",
+      "phase": "P0",
+      "activation_slice": "S08",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F16-02",
+      "phase": "P0",
+      "activation_slice": "S08",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F16-03",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F16-04",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F16-05",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F16-06",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F17-01",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F17-02",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F17-03",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F17-04",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F17-05",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F17-06",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F17-07",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F17-08",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F17-09",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F18-01",
+      "phase": "P0",
+      "activation_slice": "S07",
+      "status": "PARTIAL_S01_SUPPORT",
+      "current_table_ids": [
+        "ops.delivery_intents",
+        "ops.delivery_attempts",
+        "iam.auth_challenges",
+        "iam.users",
+        "ops.audit_events"
+      ],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F18-02",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F18-03",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F18-04",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F18-05",
+      "phase": "P3",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F18-06",
+      "phase": "P3",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F19-01",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F19-02",
+      "phase": "P1",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F19-03",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F19-04",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F19-05",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F19-06",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F20-01",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F20-02",
+      "phase": "P3",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F20-03",
+      "phase": "P3",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F20-04",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F20-05",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F20-06",
+      "phase": "P3",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F20-07",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F21-01",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F21-02",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F21-03",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F21-04",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F21-05",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F21-06",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F22-01",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F22-02",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F22-03",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F22-04",
+      "phase": "P2",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F22-05",
+      "phase": "P3",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    },
+    {
+      "feature_id": "F22-06",
+      "phase": "P3",
+      "activation_slice": "S09",
+      "status": "ROADMAP",
+      "current_table_ids": [],
+      "current_operation_ids": [],
+      "current_event_ids": [],
+      "future_physical_contract": "NOT_FROZEN"
+    }
+  ]
+}

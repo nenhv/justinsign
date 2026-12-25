@@ -1,0 +1,33 @@
+{
+  "name": "@trustsign/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=../../.env src/server.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "db:migrate": "node --env-file=../../.env scripts/migrate.mjs up",
+    "db:rollback": "node --env-file=../../.env scripts/migrate.mjs down",
+    "test:p01a": "node --env-file=../../.env --test test/p01a.test.mjs",
+    "test:registration-issue": "node --env-file=../../.env --test test/registration-issue.test.mjs",
+    "test:p01b": "node --env-file=../../.env --test test/p01b.test.mjs test/registration-boundaries.test.mjs",
+    "test:p01c": "node --env-file=../../.env --test test/authentication.test.mjs test/totp.test.mjs test/p01c.test.mjs"
+  },
+  "dependencies": {
+    "express": "5.1.0",
+    "pg": "8.16.3",
+    "argon2": "0.44.0",
+    "nodemailer": "8.0.0",
+    "otplib": "13.6.0"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.3",
+    "@types/node": "24.10.1",
+    "@types/pg": "8.15.5",
+    "typescript": "5.9.3",
+    "eslint": "9.39.1",
+    "typescript-eslint": "8.46.4"
+  }
+}

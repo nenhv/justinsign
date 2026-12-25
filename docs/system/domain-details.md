@@ -1,0 +1,342 @@
+# Domain modeling review — PROPOSED: conceptual ownership only
+
+One modular monolith; named schemas are ownership labels, not microservices. Isolated verifier trust boundary unchanged. Aggregates use commands; not table CRUD. All dotted labels (e.g. trust.*, intel.*), logical value objects and future event names here are conversation vocabulary, not a proposed physical schema or migration list. Only current S01 database-schema.md / schema-registry.json own physical candidates. At each activation choose minimal representations based on actual queries, lifecycle and constraints; do not materialize every aggregate/value object/table-shaped name. Trust consent, authorization, remote job/fence, key/cert, verified evidence remain distinct security responsibilities; merging needs proven equivalence, not fewer tables.
+
+## iam
+- - **context**: Identity & Access
+  - **aggregate_roots**: - User
+    - Session
+    - AuthChallenge
+    - MfaCredential
+    - StepUpProof
+    - FederationConnection
+  - **entities**: - password credential
+    - recovery code
+    - external subject binding
+    - federation transaction
+  - **value_objects**: - normalized email
+    - purpose-bound proof
+    - opaque session token digest
+    - factor counter
+    - identity-provider config version
+  - **domain_events**: - iam.email_verification_requested.v1
+    - iam.account_verified.v1
+    - iam.password_reset_requested.v1
+    - iam.session_revoked.v1
+    - iam.factor_state_changed.v1
+    - iam.account_state_changed.v1
+  - **note**: User display/profile scalar P1 extension; password and factor remain independent auth access boundaries. SignatureAuthorization owned by trust, not IAM.
+- - **context**: Organization & Workspace
+  - **aggregate_roots**: - Workspace
+    - Membership
+    - MemberInvitation
+    - PermissionProfileVersion
+    - MemberGroup
+    - DelegationGrant
+    - BrandVersion
+    - SecurityPolicyVersion
+    - Contact
+    - ContactGroup
+  - **entities**: - contact group link
+    - member group link
+    - profile assignment
+    - federated identity
+  - **value_objects**: - scoped role
+    - finite capability set
+    - effective period
+    - brand configuration
+    - policy version
+  - **domain_events**: - iam.membership_invited.v1
+    - iam.membership_changed.v1
+    - iam.permission_policy_changed.v1
+  - **note**: Personal and organization share workspace root; separate membership from external signer.
+- - **context**: Operations & reporting
+  - **aggregate_roots**: - OperationalReportJob
+    - ReportSchedule
+    - AdminBatchJob
+    - StatusIncident
+  - **entities**: - AdminBatchItem
+    - ComponentStatusSample
+  - **value_objects**: - normalized filter
+    - review digest
+    - bounded cadence
+    - sanitized component status
+  - **domain_events**: - ops.report_requested.v1
+    - ops.admin_batch_confirmed.v1
+    - ops.public_incident_published.v1
+  - **note**: Existing S01 typed delivery intent and audit stay shared infrastructure; a generic event record is future-only if an actual consumer justifies it; do not collapse authorization-specific jobs into one generic payload.
+
+## document
+- - **root**: doc.documents
+  - **entities**: - doc.document_versions
+    - doc.document_grants
+  - **value_objects**: - title
+    - version ordinal
+    - page geometry
+    - content digest
+  - **events**: - document.version.published
+    - document.access.revoked
+  - **note**: doc.artifacts is separate content boundary; folders and tag vocabulary independent P1 lookup.
+- - **root**: doc.upload_sessions
+  - **entities**: 
+  - **value_objects**: - source selector
+    - expected current version
+    - import job facade status
+  - **events**: - document upload validated
+    - document version published
+  - **note**: proposed P1 import subtype; provider job retries separate from logical command.
+- - **root**: env.envelopes
+  - **entities**: - env.envelope_snapshots
+    - env.envelope_items
+    - env.recipients
+    - env.field_definitions
+    - env.field_values
+    - env.recipient_item_grants
+  - **value_objects**: - ordered intent
+    - bounded field rule AST
+    - recipient role
+    - normalized CropBox geometry
+  - **events**: - envelope preflight prepared
+    - envelope sent
+    - envelope correction/reissue
+  - **note**: Route assignments and signed PDF revision heads own independent runtime and trust aggregates.
+- - **root**: env.templates
+  - **entities**: - env.template_versions
+    - env.template_items
+    - env.template_grants
+  - **value_objects**: - version-local role slots
+    - abstract fields
+    - canonical manifest hash
+  - **events**: - template.version.published.v1
+  - **note**: No actual recipients or signed values; instantiate copies.
+- - **root**: env.batches
+  - **entities**: - env.batch_rows
+  - **value_objects**: - row digest
+    - normalized role mapping
+    - dry-run manifest
+  - **events**: - bulk batch confirmed
+    - batch row materialized
+  - **note**: No shared envelope; stable row outcome.
+- - **root**: env.metadata_schemas
+  - **entities**: 
+  - **value_objects**: - bounded typed schema
+  - **events**: - metadata schema published
+  - **note**: env.metadata_records append envelope records pinned to schema.
+- - **root**: env.correction_proposals
+  - **entities**: 
+  - **value_objects**: - canonical diff
+    - snapshot CAS
+    - lease fence
+  - **events**: - correction committed / envelope reissued
+  - **note**: lease root separate, markup and field suggestion proposal review not universal action.
+
+## workflow
+- - **root**: env.envelopes (document domain)
+  - **entities**: - env.envelope_snapshots
+    - env.route_steps
+    - env.route_dependencies
+    - env.route_decisions
+    - env.route_assignments
+    - env.assignment_items
+    - env.recipient_actions
+  - **value_objects**: - route ordinal/pinned condition AST, route schedule generation, permission bits, action type and committed digest
+  - **events**: - workflow.step.ready.v1
+    - workflow.route.timer-fired.v1
+    - workflow.action.committed.v1
+  - **boundary**: Core transaction; document authoring and workflow role/state kept separate; trust append verifies committed revision; lock order envelope→assignment→item head.
+- - **root**: env.route_assignments
+  - **entities**: - env.recipient_invites
+    - env.recipient_access_grants
+    - env.recipient_access_codes
+    - env.consent_reviews
+    - env.delegation_requests
+    - env.recipient_attachments
+    - env.embedded_recipient_bootstraps
+  - **value_objects**: - verified email hash, scoped epoch/session binding, gate acceptance, consent exact artifact hash
+  - **events**: - workflow.review.invalidated.v1
+    - workflow.action.committed.v1
+  - **boundary**: External signer never becomes workspace member; private key/crypto authorization is outside workflow aggregate, no user-selected key/DER.
+- - **root**: env.signing_groups
+  - **entities**: - env.signing_group_versions
+    - env.signing_group_members
+    - env.group_assignment_claims
+  - **value_objects**: - member set digest, claim lease epoch and reconcile outcome
+  - **events**: - group eligibility publication and claim outcomes (typed event names to confirm in D05)
+  - **boundary**: P2 pinned member version + live eligibility, one claim, no shared cert/key.
+- - **root**: env.comment_threads
+  - **entities**: - env.comment_thread_audiences
+    - env.recipient_comments
+  - **value_objects**: - revision anchor, sanitized body, audience kind
+  - **events**: - scoped comment notification reference; no signature/approval effect
+  - **boundary**: P1 ACL enforcement with live assignment/item authorization.
+- - **root**: env.disclosure_versions
+  - **entities**: - env.disclosure_acceptances
+  - **value_objects**: - locale, policy edition content hash and explicit decision
+  - **events**: - audited acceptance; existing F10-10 contract, no fabricated event ID
+  - **boundary**: Policy publication separate from crypto consent and exact signed document.
+
+## trust
+- - **root**: trust.identity_enrollments
+  - **entities**: - final review value tuple
+    - trust.identity_provider_attempts (P3)
+  - **value_objects**: - synthetic identity claim
+    - review policy and claim digest
+    - assurance label
+  - **events**: - IdentityEnrollmentRequested
+    - IdentityEnrollmentReviewed
+- - **root**: trust.certificates
+  - **entities**: - trust.key_refs
+    - trust.certificate_issuance_jobs
+    - trust.certificate_revocation_requests
+  - **value_objects**: - opaque key version binding
+    - leaf fingerprint+issuer/serial
+    - CSR digest
+    - local block vs CA revocation
+  - **events**: - CertificateIssued
+    - CertificateBlocked
+    - CertificateRevocationConfirmed
+- - **root**: trust.trust_pack_versions
+  - **entities**: - trust.trust_pack_entries
+    - trust.issuer_versions
+    - trust.status_artifacts
+  - **value_objects**: - pinned public issuer DER/fingerprint
+    - CRL digest and freshness
+    - pack manifest digest
+  - **events**: - TrustPackPublished
+  - **note**: issuer and CRL own versioned public identities reused across pack aggregate, not mutable children
+- - **root**: trust.item_revision_heads
+  - **entities**: - trust.pdf_revisions
+    - trust.signing_preparations
+    - trust.signature_authorizations
+    - trust.signing_jobs
+    - trust.signature_validation_results
+    - trust.signatures
+    - trust.timestamp_evidence (P2)
+  - **value_objects**: - exact prepared digest tuple
+    - single-use authorization nonce
+    - fence and epoch
+    - independent verifier axes
+  - **events**: - SigningAuthorizationConsumed
+    - SigningDispatchRecorded
+    - SigningRevisionCommitted
+  - **note**: Separate logical roots per authorization/job/validation with one local transaction across module operation; external calls out of tx.
+- - **root**: trust.public_verification_requests
+  - **entities**: - immutable final report value tuple
+  - **value_objects**: - receipt digest
+    - exact submitted file digest
+    - trust pack version+manifest digest
+    - status/time axes
+  - **events**: - PublicVerificationCompleted (isolated internal lifecycle; no app event bridge)
+- - **root**: trust.evidence_manifests
+  - **entities**: - trust.evidence_manifest_entries
+    - trust.evidence_exports (P1)
+    - trust.integrity_checks (P1)
+    - trust.authoritative_refs (P2)
+  - **value_objects**: - manifest version/digest
+    - typed evidence target ref
+    - bounded export scope hash
+  - **events**: - EvidenceManifestCommitted
+    - EvidenceExportReady
+- - **root**: ops.retention_policy_versions (P2)
+  - **entities**: - ops.record_holds
+    - ops.purge_requests
+  - **value_objects**: - exact selection hash
+    - retention effective date
+    - backup dependency verdict
+  - **events**: - RetentionPolicyPublished
+    - RecordHoldPlaced
+    - PurgeCompleted
+  - **note**: ops.audit_events remains independently append-only cross-domain, different from generic domain events.
+
+## intel
+- - **root**: intel.workspace_policies
+  - **ownership**: workspace AI policy configuration and revision
+  - **entities**: policy revision; immutable model/config ref
+  - **value_objects**: source/model/config digest; quota bounds
+  - **events**: intel.policy.updated (conceptual; existing registry event names must be retained)
+- - **root**: intel.source_scopes
+  - **ownership**: exact authorized bytes reference
+  - **entities**: source scope and authorized preview reference
+  - **value_objects**: kind, artifact hash/length, PDF revision/head, consent/assignment generation
+  - **events**: intel.scope.invalidated.v1
+- - **root**: intel.jobs
+  - **ownership**: durable derivative orchestration
+  - **entities**: job, job_sources; lease/CAS
+  - **value_objects**: idempotency digest/config/attempt fence
+  - **events**: intel.job.requested.v1
+- - **root**: intel.extractions / intel.index_instances
+  - **ownership**: immutable parse + independently published retrieval generation
+  - **entities**: page_texts, chunks, index instance, chunk_embeddings P2
+  - **value_objects**: physical page span, raw offsets, canonical chunk-manifest digest
+  - **events**: intel.derivative.committed.v1
+- - **root**: intel.analyses
+  - **ownership**: immutable generated analysis; human decisions separate
+  - **entities**: analysis_findings, citations, review_decisions
+  - **value_objects**: typed finding/citation evidence, bounded schema, source config
+  - **events**: intel.candidate.reviewed.v1
+- - **root**: agreement.records
+  - **ownership**: agreement reference and confirmed facts
+  - **entities**: metadata_facts, party links, graph edges
+  - **value_objects**: immutable source, typed value/currency/timezone, source provenance
+  - **events**: existing agreement record/fact event registry (unchanged)
+- - **root**: agreement.parties
+  - **ownership**: independently confirmed party registry
+  - **entities**: record_parties link
+  - **value_objects**: normalized name, identifier
+  - **events**: business confirmation audit; no legal capacity claim
+- - **root**: agreement.saved_view_versions
+  - **ownership**: kind-qualified versioned definitions
+  - **entities**: set_items, saved_view_grants, worksheet_cells, export_jobs
+  - **value_objects**: typed filter/dimensions, schema digest, immutable row manifest
+  - **events**: agreement.export.requested.v1
+- - **root**: agreement.obligations / agreement.milestone_versions
+  - **ownership**: human confirmed work and date revisions
+  - **entities**: reminder_subscriptions
+  - **value_objects**: confirmed date/timezone and reason, source fact, lead days
+  - **events**: existing milestone/subscription event registry, dispatch M18
+- - **root**: agreement.ingestion_jobs
+  - **ownership**: historical import state/explicit record registration
+  - **entities**: ingestion_items
+  - **value_objects**: exact file hash, sanitized verification report digest and time/policy
+  - **events**: existing ingestion/record event registry
+
+## automation
+- - **root**: logical external delivery intent / request deduplication (future candidate, not physical ops.outbox_events/idempotency_records)
+  - **entities**: committed event / scoped idempotency record
+  - **value_objects**: event type, canonical hash, lease/fence, principal scope
+  - **events**: committed domain event; no audit authority
+- - **root**: ops.delivery_intents
+  - **entities**: delivery_attempts; reminder schedule separate
+  - **value_objects**: channel, target logical key, provider reference
+  - **events**: notification queued/delivery reconciled
+- - **root**: flow.workflow_definitions
+  - **entities**: workflow_definition_versions; workflow_instances separately own step_runs
+  - **value_objects**: bounded validated graph and revision digest, trigger key
+  - **events**: workflow published, instance started, step result
+- - **root**: flow.agent_definitions
+  - **entities**: agent_definition_versions; agent_runs own inert proposals
+  - **value_objects**: capability manifest, source digest, limits
+  - **events**: proposal ready/reviewed; no sensitive domain action
+- - **root**: flow.form_definitions
+  - **entities**: form versions; instances and form grants/submissions; form-to-template mappings and handoffs separate
+  - **value_objects**: schema, typed submitted values, submission digest, mapping digest
+  - **events**: form submitted/draft created (not signed)
+- - **root**: flow.docgen_templates
+  - **entities**: template versions; generation jobs separately own output provenance
+  - **value_objects**: typed placeholder rules and immutable artifact hash
+  - **events**: generation ready
+- - **root**: flow.agreement_requests
+  - **entities**: participants, attachments, negotiation revisions, comments, approval tasks+decisions, draft handoff
+  - **value_objects**: exact revision digest, requested role, immutable approval facts
+  - **events**: approval recorded, draft handoff, request state changed
+- - **root**: flow.clauses / flow.playbooks
+  - **entities**: immutable clause/playbook versions
+  - **value_objects**: text/category/fallback/rule graph and digest
+  - **events**: published version
+- - **root**: integration.connector_configs
+  - **entities**: grants, mappings, webhook subscriptions; connector runs own attempts/receipts; external snapshots
+  - **value_objects**: provider origin, audience, approved scope, mapping and payload digest
+  - **events**: integration run state/verified receipt; no envelope transition
+ 
+## Distinct concepts that must not collapse
+Document identity/version ≠ prepared/signed PDF revision; envelope intent ≠ assignment ACL ≠ consent ≠ authorization ≠ signature. Account ≠ workspace membership ≠ certificate subject. AI source pin ≠ index ≠ citation ≠ confirmed business fact. Public independent verification reads uploaded bytes and trust material, not app DB. Evidence/audit not interchangeable with delivery/outbox.
